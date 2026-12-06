@@ -1,0 +1,2 @@
+# A pasta docs/ é só documentação: nunca deve ser servida pelo servidor web.
+Require all denied

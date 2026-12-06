@@ -1,0 +1,6 @@
+# ---------------------------------------------------------------
+# docs/ — documentação do sistema
+# A pasta docs/ DEVE ser versionada no Git (não a ignore aqui),
+# mas NÃO pode ser enviada ao servidor web. Exclua docs/ de todo
+# processo de deploy (FTP, rsync, CI/CD, build, Docker etc.).
+# ---------------------------------------------------------------
