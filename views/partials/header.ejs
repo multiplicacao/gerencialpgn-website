@@ -33,7 +33,7 @@
             <% menu.forEach(function (item) { const ativo = paginaAtual === item.slug; %>
             <% if (item.submenu) { %>
             <div class="relative" @mouseenter="cursos = true" @mouseleave="cursos = false">
-              <a href="<%= item.href %>" class="group relative flex items-center gap-1 rounded-lg px-3.5 py-2 text-[0.88rem] font-medium transition-colors <%= ativo ? 'text-pgn-vinho' : 'text-pgn-grafite hover:text-pgn-vinho' %>" <% if (ativo) { %>aria-current="page"<% } %> @focus="cursos = true" :aria-expanded="cursos">
+              <a href="<%= item.href %>" class="group relative flex items-center gap-1 rounded-lg px-3.5 py-2 text-[0.9425rem] font-medium transition-colors <%= ativo ? 'text-pgn-vinho' : 'text-pgn-grafite hover:text-pgn-vinho' %>" <% if (ativo) { %>aria-current="page"<% } %> @focus="cursos = true" :aria-expanded="cursos">
                 <%= item.label %>
                 <%- svg('chevron-baixo', 'h-3.5 w-3.5 transition-transform duration-300', 2.2) %>
                 <span class="absolute inset-x-3.5 -bottom-0.5 h-[2px] origin-left rounded-full bg-pgn-vinho transition-transform duration-300 <%= ativo ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100' %>"></span>
@@ -63,7 +63,7 @@
               </div>
             </div>
             <% } else { %>
-            <a href="<%= item.href %>" class="group relative rounded-lg px-3.5 py-2 text-[0.88rem] font-medium transition-colors <%= ativo ? 'text-pgn-vinho' : 'text-pgn-grafite hover:text-pgn-vinho' %>" <% if (ativo) { %>aria-current="page"<% } %>>
+            <a href="<%= item.href %>" class="group relative rounded-lg px-3.5 py-2 text-[0.9425rem] font-medium transition-colors <%= ativo ? 'text-pgn-vinho' : 'text-pgn-grafite hover:text-pgn-vinho' %>" <% if (ativo) { %>aria-current="page"<% } %>>
               <%= item.label %>
               <span class="absolute inset-x-3.5 -bottom-0.5 h-[2px] origin-left rounded-full bg-pgn-vinho transition-transform duration-300 <%= ativo ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100' %>"></span>
             </a>

@@ -1,6 +1,6 @@
 # Documentação — Gerencial PGN Website
 
-Site institucional da Gerencial PGN (cursos, consultoria, mentoria, materiais e blog sobre planejamento e controle de obras com Oracle Primavera P6), conectado ao banco do **Big CRM**.
+Site institucional da Gerencial PGN (cursos, treinamento in company, consultoria, mentoria, materiais e blog sobre planejamento e controle de obras com Oracle Primavera P6), conectado ao banco do **Big CRM**.
 
 Esta pasta é **versionada no Git**, mas **não vai para o servidor web**: está em `.dockerignore` (ver [Deploy](#deploy)).
 
@@ -39,7 +39,7 @@ routes/                uma rota por arquivo (ver mapa de navegação)
 views/
   partials/            head, header, footer, logo, cards, formulários
   ilustracoes/         cenas SVG animadas (obra, Gantt, capas de curso)
-  paginas/             home, cursos, consultoria, mentoria, materiais, contato
+  paginas/             home, cursos, in company, consultoria, mentoria, materiais, contato
   blog/                capa e artigo
   erros/               404 e 500
 public/imagens/marca/  logotipo (versões para fundo claro e escuro)

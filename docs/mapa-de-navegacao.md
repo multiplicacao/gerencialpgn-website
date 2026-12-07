@@ -10,12 +10,13 @@ flowchart TD
     C --> C3[/cursos/controle-de-prazos-custos-e-recursos]
     H --> CO[/consultoria]
     H --> ME[/mentoria]
+    C -->|card in company| IC[/in-company]
     H --> MA[/materiais]
     H --> B[/blog]
     B --> BA[/blog/:id-slug]
     H --> CT[/contato]
     CT -->|POST sem JS| OB[/contato/obrigado]
-    C1 & CO & ME & MA & CT -.->|form via fetch| API[(POST /contato → lead conta 10)]
+    C1 & CO & ME & IC & MA & CT -.->|form via fetch| API[(POST /contato → lead conta 10)]
     H & B -.->|newsletter| NL[(POST /newsletter → lead conta 10)]
     H -.->|rodapé| MS[/mapa-do-site]
     SM[(/sitemap.xml)] --> SP[(/sitemap-paginas.xml)] & SB[(/sitemap-blog.xml)]
@@ -26,10 +27,11 @@ flowchart TD
 | Método | Rota | Página / resposta | Arquivo da rota | View |
 |---|---|---|---|---|
 | GET | `/` | Home: banner com 3 slides, serviços, cursos, benefícios, consultoria/mentoria, materiais, últimos do blog, newsletter | `routes/inicio.js` | `paginas/inicio.ejs` |
-| GET | `/cursos` | Vitrine de cursos + in company | `routes/cursos.js` | `paginas/cursos.ejs` |
+| GET | `/cursos` | Vitrine de cursos + card in company (→ `/in-company`) | `routes/cursos.js` | `paginas/cursos.ejs` |
 | GET | `/cursos/:slug` | Página do curso com inscrição (404 se o slug não existir) | `routes/cursos.js` | `paginas/curso.ejs` |
 | GET | `/consultoria` | Método, entregas, formulário de diagnóstico | `routes/servicos.js` | `paginas/consultoria.ejs` |
 | GET | `/mentoria` | Formatos, jornada, formulário | `routes/servicos.js` | `paginas/mentoria.ejs` |
+| GET | `/in-company` | Treinamento in company: números, o que é, por que, trilhas, formatos, etapas, entregas e público, FAQ e formulário de proposta (`#proposta`, interesse `in-company`) | `routes/servicos.js` | `paginas/in-company.ejs` |
 | GET | `/materiais` | Materiais gratuitos com filtro por tipo; pedido pelo modal | `routes/materiais.js` | `paginas/materiais.ejs` |
 | GET | `/blog` | Capa do blog. Aceita `?q=` (busca, noindex), `?categoria=<id>-<slug>` e `?pagina=` | `routes/blog.js` | `blog/inicio.ejs` |
 | GET | `/blog/:id-slug` | Artigo. Slug diferente → 301 para a URL canônica | `routes/blog.js` | `blog/artigo.ejs` |
@@ -59,7 +61,7 @@ flowchart TD
 ### Rodapé (`views/partials/footer.ejs`)
 
 - Faixa "Vamos conversar sobre o seu projeto?" (oculta com `ocultarCta: true` em contato, obrigado, 404 e 500)
-- Colunas: marca e redes · Navegação · Cursos (+ in company → `/contato?interesse=in-company`) · Newsletter e contatos
+- Colunas: marca e redes · Navegação · Cursos (+ in company → `/in-company`) · Newsletter e contatos
 - Linha final: copyright, Feed RSS, Mapa do site (`/mapa-do-site`), crédito Big CRM
 - Elementos globais: modal de pedido rápido (`abrir-lead`), botão flutuante de WhatsApp (se `EMPRESA_WHATSAPP` estiver definido) e voltar ao topo
 

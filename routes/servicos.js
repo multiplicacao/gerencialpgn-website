@@ -3,7 +3,7 @@ const router = express.Router();
 const site = require('../lib/conteudo/site');
 const leads = require('../lib/leads');
 
-// Páginas de serviço: /consultoria e /mentoria, cada uma com formulário (lead na conta 10).
+// Páginas de serviço: /consultoria, /mentoria e /in-company, cada uma com formulário (lead na conta 10).
 router.get('/consultoria', (req, res) => {
   res.render('paginas/consultoria', {
     pagina: 'consultoria',
@@ -23,6 +23,17 @@ router.get('/mentoria', (req, res) => {
     descricao: 'Mentoria individual e para equipes de planejamento: evolução técnica no Primavera P6, carreira e acompanhamento de projetos reais.',
     canonical: '/mentoria',
     mentoria: site.MENTORIA,
+    perfis: leads.PERFIS,
+  });
+});
+
+router.get('/in-company', (req, res) => {
+  res.render('paginas/in-company', {
+    pagina: 'in-company',
+    titulo: 'Treinamento in company em planejamento e Primavera P6',
+    descricao: 'Treinamento in company em Oracle Primavera P6, planejamento e controle de obras: turmas fechadas online, presenciais ou híbridas, com conteúdo adaptado aos projetos da sua empresa.',
+    canonical: '/in-company',
+    inCompany: site.IN_COMPANY,
     perfis: leads.PERFIS,
   });
 });

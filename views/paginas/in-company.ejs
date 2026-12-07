@@ -1,0 +1,224 @@
+<%- include('../partials/header') %>
+
+<%- include('../partials/cabecalho-pagina', {
+  migalhas: [{ label: 'Cursos', href: '/cursos' }, { label: 'Treinamento in company' }],
+  sobretitulo: 'Para empresas',
+  tituloH1: 'Treinamento in company<br class="hidden sm:block" /> com os <span class="text-pgn-salmao">projetos da sua empresa</span>',
+  texto: 'Turmas fechadas em Oracle Primavera P6, planejamento e controle de obras, online, presenciais ou híbridas, com conteúdo, exercícios e padrões construídos a partir da realidade da sua equipe.',
+  extra: '<div class="flex flex-wrap gap-4"><a href="#proposta" class="botao-primario">Solicitar proposta ' + svg('seta', 'seta', 2.2) + '</a><a href="#trilhas" class="botao bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20">Ver conteúdos</a></div>',
+}) %>
+
+<!-- Números -->
+<section class="relative -mt-10 pb-4">
+  <div class="mx-auto max-w-site px-6">
+    <div class="grid gap-px overflow-hidden rounded-[1.75rem] border border-pgn-linha bg-pgn-linha shadow-card-hover sm:grid-cols-3" data-revelar>
+      <% inCompany.numeros.forEach(function (n) { %>
+      <div class="bg-white px-8 py-7">
+        <p class="font-titulo text-[2rem] font-extrabold leading-none text-pgn-vinho"><%= n.valor %></p>
+        <p class="mt-2 text-[0.9rem] text-pgn-suave"><%= n.rotulo %></p>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- O que é -->
+<section class="py-24">
+  <div class="mx-auto grid max-w-site gap-14 px-6 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+    <div data-revelar="esquerda">
+      <span class="traco"></span>
+      <h2 class="titulo-secao mt-5">O que é um treinamento in company</h2>
+      <div class="mt-6 space-y-4 text-[1rem] leading-relaxed text-pgn-suave">
+        <p>É uma turma exclusiva para a sua empresa. Em vez de enviar profissionais para cursos abertos, com colegas de outros setores e exemplos genéricos, a capacitação é desenhada para o seu contexto: o tipo de obra, o contrato, o nível da equipe e o padrão de planejamento que a empresa quer adotar.</p>
+        <p>O resultado é uma equipe que sai da sala aplicando o que aprendeu nos próprios cronogramas, falando a mesma língua e entregando relatórios no mesmo formato, para a diretoria, o cliente e a fiscalização.</p>
+      </div>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2" data-revelar="direita">
+      <div class="rounded-2xl border border-pgn-linha bg-pgn-nevoa p-7">
+        <p class="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-pgn-suave">Curso aberto</p>
+        <ul class="mt-5 space-y-3 text-[0.9rem] text-pgn-grafite">
+          <% ['Ementa padrão para todos', 'Exemplos genéricos', 'Datas fixas', 'Inscrição individual'].forEach(function (t) { %>
+          <li class="flex items-start gap-2.5"><span class="mt-0.5 text-pgn-suave/70"><%- svg('mais', 'h-4 w-4 rotate-45', 2.2) %></span><%= t %></li>
+          <% }) %>
+        </ul>
+      </div>
+      <div class="rounded-2xl bg-pgn-vinho p-7 text-white shadow-vinho">
+        <p class="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-white/70">In company</p>
+        <ul class="mt-5 space-y-3 text-[0.9rem]">
+          <% ['Conteúdo sob medida', 'Exercícios com os seus projetos', 'Agenda da empresa', 'Turma fechada e nivelada'].forEach(function (t) { %>
+          <li class="flex items-start gap-2.5"><span class="mt-0.5 text-pgn-salmao"><%- svg('check', 'h-4 w-4', 2.6) %></span><%= t %></li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Por que -->
+<section class="relative bg-pgn-nevoa py-24">
+  <div class="grade-tecnica pointer-events-none absolute inset-0 opacity-70"></div>
+  <div class="relative mx-auto max-w-site px-6">
+    <div class="mx-auto max-w-2xl text-center" data-revelar>
+      <span class="traco mx-auto"></span>
+      <h2 class="titulo-secao mt-5">Por que treinar a equipe in company</h2>
+      <p class="mt-4 text-[1rem] text-pgn-suave">Os ganhos vão além do conhecimento técnico: a empresa ganha padrão, previsibilidade e autonomia.</p>
+    </div>
+    <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <% inCompany.porQue.forEach(function (p, idx) { %>
+      <div class="group relative overflow-hidden rounded-2xl border border-pgn-linha bg-white p-7 shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:shadow-card-hover" data-revelar style="--atraso: <%= (idx % 3 * 0.1).toFixed(2) %>s">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-pgn-rosa-claro text-pgn-vinho transition-all duration-500 group-hover:bg-pgn-vinho group-hover:text-white"><%- svg(p.icone, 'h-6 w-6') %></span>
+        <h3 class="mt-5 font-titulo text-[1.1rem] font-bold text-pgn-grafite"><%= p.titulo %></h3>
+        <p class="mt-2 text-[0.88rem] leading-relaxed text-pgn-suave"><%= p.texto %></p>
+        <span class="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-pgn-vinho to-pgn-salmao transition-transform duration-500 group-hover:scale-x-100"></span>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Trilhas -->
+<section id="trilhas" class="scroll-mt-24 py-24">
+  <div class="mx-auto max-w-site px-6">
+    <div class="max-w-2xl" data-revelar>
+      <span class="traco"></span>
+      <h2 class="titulo-secao mt-5">Conteúdos que podem compor a turma</h2>
+      <p class="mt-4 text-[1rem] leading-relaxed text-pgn-suave">Três trilhas de base que combinamos, aprofundamos ou resumimos conforme o objetivo da empresa. A ementa final é sempre validada com a gestão antes do início.</p>
+    </div>
+    <div class="mt-14 grid gap-7 lg:grid-cols-3">
+      <% inCompany.trilhas.forEach(function (t, idx) { %>
+      <div class="flex flex-col rounded-[1.75rem] border border-pgn-linha bg-white p-8 shadow-card" data-revelar style="--atraso: <%= (idx * 0.12).toFixed(2) %>s">
+        <div class="flex items-center gap-4">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-pgn-vinho text-white shadow-vinho"><%- svg(t.icone, 'h-6 w-6') %></span>
+          <h3 class="font-titulo text-[1.2rem] font-bold leading-tight text-pgn-grafite"><%= t.titulo %></h3>
+        </div>
+        <p class="mt-4 text-[0.9rem] leading-relaxed text-pgn-suave"><%= t.texto %></p>
+        <ul class="mt-6 space-y-2.5 border-t border-pgn-linha pt-6">
+          <% t.topicos.forEach(function (tp) { %>
+          <li class="flex items-start gap-2.5 text-[0.88rem] text-pgn-grafite"><span class="mt-0.5 text-pgn-vinho"><%- svg('check', 'h-4 w-4', 2.6) %></span><%= tp %></li>
+          <% }) %>
+        </ul>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Formatos -->
+<section class="relative overflow-hidden bg-pgn-vinho py-24 text-white">
+  <div class="absolute inset-0 bg-gradient-to-br from-pgn-vinho-escuro via-pgn-vinho to-pgn-vinho-medio"></div>
+  <div class="grade-tecnica-clara absolute inset-0 opacity-50"></div>
+  <div class="relative mx-auto max-w-site px-6">
+    <div class="max-w-2xl" data-revelar>
+      <span class="sobretitulo text-white/70">Formatos</span>
+      <h2 class="mt-5 font-titulo text-[2rem] font-bold leading-tight sm:text-[2.4rem]">Onde e como a turma acontece</h2>
+    </div>
+    <div class="mt-14 grid gap-6 lg:grid-cols-3">
+      <% inCompany.formatos.forEach(function (f, idx) { %>
+      <div class="rounded-[1.5rem] bg-white/[0.07] p-8 ring-1 ring-white/15 backdrop-blur-sm" data-revelar style="--atraso: <%= (idx * 0.12).toFixed(2) %>s">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-pgn-salmao text-pgn-vinho-profundo"><%- svg(f.icone, 'h-6 w-6') %></span>
+        <h3 class="mt-5 font-titulo text-[1.3rem] font-bold"><%= f.titulo %></h3>
+        <p class="mt-2 text-[0.9rem] leading-relaxed text-white/70"><%= f.texto %></p>
+        <ul class="mt-6 space-y-2.5">
+          <% f.itens.forEach(function (it) { %>
+          <li class="flex items-center gap-2.5 text-[0.88rem] text-white/90"><span class="text-pgn-salmao"><%- svg('check', 'h-4 w-4', 2.6) %></span><%= it %></li>
+          <% }) %>
+        </ul>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Etapas -->
+<section class="py-24" data-desenhar>
+  <div class="mx-auto max-w-site px-6">
+    <div class="mx-auto max-w-2xl text-center" data-revelar>
+      <span class="traco mx-auto"></span>
+      <h2 class="titulo-secao mt-5">Do primeiro contato ao certificado</h2>
+      <p class="mt-4 text-[1rem] text-pgn-suave">Um processo claro, com a gestão envolvida em cada decisão.</p>
+    </div>
+    <ol class="relative mt-16 grid gap-10 md:grid-cols-5">
+      <svg class="pointer-events-none absolute left-0 right-0 top-7 hidden h-4 w-full md:block" viewBox="0 0 1000 16" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M100 8H900" stroke="#e8787c" stroke-width="2" stroke-dasharray="6 8" class="traco-desenho" style="--comprimento:800" />
+      </svg>
+      <% inCompany.etapas.forEach(function (e, idx) { %>
+      <li class="relative text-center" data-revelar style="--atraso: <%= (idx * 0.12).toFixed(2) %>s">
+        <span class="relative mx-auto grid h-14 w-14 place-items-center rounded-full bg-white font-titulo text-lg font-bold text-pgn-vinho shadow-card ring-1 ring-pgn-linha"><%= idx + 1 %></span>
+        <h3 class="mt-5 font-titulo text-[1.05rem] font-bold text-pgn-grafite"><%= e.titulo %></h3>
+        <p class="mx-auto mt-2 max-w-[220px] text-[0.86rem] leading-relaxed text-pgn-suave"><%= e.texto %></p>
+      </li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+
+<!-- Entregas e público -->
+<section class="relative bg-pgn-nevoa py-24">
+  <div class="mx-auto grid max-w-site gap-8 px-6 lg:grid-cols-[1.3fr_1fr]">
+    <div class="rounded-[1.75rem] border border-pgn-linha bg-white p-8 shadow-card sm:p-10" data-revelar="esquerda">
+      <span class="traco"></span>
+      <h2 class="mt-5 font-titulo text-[1.6rem] font-bold text-pgn-grafite">O que a empresa recebe</h2>
+      <ul class="mt-7 grid gap-4 sm:grid-cols-2">
+        <% inCompany.entregas.forEach(function (e) { %>
+        <li class="flex items-start gap-3 text-[0.9rem] leading-relaxed text-pgn-grafite"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-pgn-rosa-claro text-pgn-vinho"><%- svg('check', 'h-3.5 w-3.5', 2.8) %></span><%= e %></li>
+        <% }) %>
+      </ul>
+    </div>
+    <div class="rounded-[1.75rem] bg-pgn-grafite p-8 text-white shadow-card sm:p-10" data-revelar="direita">
+      <span class="text-pgn-salmao"><%- svg('predio', 'h-9 w-9', 1.5) %></span>
+      <h2 class="mt-5 font-titulo text-[1.6rem] font-bold">Para quem é</h2>
+      <ul class="mt-6 space-y-3">
+        <% inCompany.paraQuem.forEach(function (p) { %>
+        <li class="flex items-center gap-2.5 text-[0.92rem] text-white/85"><span class="text-pgn-salmao"><%- svg('check', 'h-4 w-4', 2.6) %></span><%= p %></li>
+        <% }) %>
+      </ul>
+      <p class="mt-7 border-t border-white/10 pt-6 text-[0.85rem] leading-relaxed text-white/60">Equipes de planejamento, engenheiros de obra, coordenadores, gestores de contrato e lideranças que precisam ler e cobrar o cronograma.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-24">
+  <div class="mx-auto max-w-3xl px-6">
+    <div class="text-center" data-revelar>
+      <span class="traco mx-auto"></span>
+      <h2 class="titulo-secao mt-5">Perguntas frequentes</h2>
+    </div>
+    <div class="mt-10 divide-y divide-pgn-linha rounded-[1.75rem] border border-pgn-linha bg-white px-7 shadow-card" x-data="{ f: 0 }" data-revelar>
+      <% inCompany.faq.forEach(function (q, idx) { %>
+      <div class="py-5">
+        <button type="button" @click="f = f === <%= idx %> ? null : <%= idx %>" :aria-expanded="f === <%= idx %>" class="flex w-full items-start justify-between gap-4 text-left font-titulo text-[1rem] font-semibold text-pgn-grafite">
+          <%= q.pergunta %><span class="mt-0.5 shrink-0 text-pgn-vinho transition-transform duration-300" :class="f === <%= idx %> && 'rotate-45'"><%- svg('mais', 'h-5 w-5', 2.2) %></span>
+        </button>
+        <p x-show="f === <%= idx %>" x-collapse <%= idx === 0 ? '' : 'x-cloak' %> class="pt-3 text-[0.92rem] leading-relaxed text-pgn-suave"><%= q.resposta %></p>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Formulário -->
+<section id="proposta" class="scroll-mt-24 bg-pgn-nevoa py-24 pb-36">
+  <div class="mx-auto grid max-w-site items-center gap-14 px-6 lg:grid-cols-2">
+    <div data-revelar="esquerda">
+      <span class="traco"></span>
+      <h2 class="titulo-secao mt-5">Solicite uma proposta para a sua equipe</h2>
+      <p class="mt-4 text-[1rem] leading-relaxed text-pgn-suave">Conte quantas pessoas querem treinar, o nível atual da equipe e o que a empresa espera ao final. Um especialista retorna para entender o cenário e montar a proposta, sem compromisso.</p>
+      <div class="mt-10 space-y-5">
+        <% [['pessoas', 'Quantas pessoas e quais cargos', 'Ajuda a definir o número de turmas e o nível de partida.'], ['alvo', 'Objetivo da capacitação', 'Implantar o P6, padronizar relatórios, nivelar a equipe…'], ['calendario', 'Prazo e formato desejados', 'Online, presencial ou híbrido, e quando a turma deve começar.']].forEach(function (it, idx) { %>
+        <div class="flex gap-4" data-revelar style="--atraso: <%= (0.1 + idx * 0.1).toFixed(2) %>s">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-pgn-vinho text-white shadow-vinho"><%- svg(it[0], 'h-6 w-6') %></span>
+          <div><p class="font-titulo font-semibold text-pgn-grafite"><%= it[1] %></p><p class="mt-0.5 text-[0.88rem] text-pgn-suave"><%= it[2] %></p></div>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+    <div class="rounded-[1.75rem] border border-pgn-linha bg-white p-7 shadow-card-hover sm:p-10" data-revelar="direita">
+      <p class="font-titulo text-[1.3rem] font-bold text-pgn-grafite">Fale com um especialista</p>
+      <p class="mb-7 mt-1 text-[0.88rem] text-pgn-suave">Responderemos em até 1 dia útil.</p>
+      <%- include('../partials/form-lead', { interesse: 'in-company', botao: 'Solicitar proposta' }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

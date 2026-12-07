@@ -10,10 +10,10 @@ Textos fixos do site (sem banco) e as rotas que montam as páginas institucionai
 |---|---|
 | `lib/conteudo/cursos.js` | `CURSOS` (3 cursos) e `buscar(slug)` |
 | `lib/conteudo/materiais.js` | `TIPOS` (e-book, planilha, template, ferramenta), `MATERIAIS`, `buscar`, `tipo` |
-| `lib/conteudo/site.js` | `SLIDES`, `SERVICOS`, `BENEFICIOS`, `TEMAS`, `METODO`, `CONSULTORIA`, `MENTORIA`, `FAQ` |
+| `lib/conteudo/site.js` | `SLIDES`, `SERVICOS`, `BENEFICIOS`, `TEMAS`, `METODO`, `CONSULTORIA`, `MENTORIA`, `IN_COMPANY`, `FAQ` |
 | `routes/inicio.js` | `GET /` |
 | `routes/cursos.js` | `GET /cursos`, `GET /cursos/:slug` |
-| `routes/servicos.js` | `GET /consultoria`, `GET /mentoria` |
+| `routes/servicos.js` | `GET /consultoria`, `GET /mentoria`, `GET /in-company` |
 | `routes/materiais.js` | `GET /materiais` |
 
 ## Estrutura de um curso
@@ -33,6 +33,18 @@ Para **adicionar um curso**, inclua um objeto em `CURSOS`. Ele aparece automatic
 
 `{ sobretitulo, titulo, texto, botoes: [{ rotulo, href, tipo: 'primario'|'claro', icone? }], cena: 'gantt'|'p6'|'kpi' }`. O primeiro slide é o `<h1>` da home.
 
+## Treinamento in company (`IN_COMPANY`)
+
+Usado em `GET /in-company` (`views/paginas/in-company.ejs`):
+
+```js
+{ numeros: [{ valor, rotulo }], porQue: [{ titulo, texto, icone }],
+  trilhas: [{ titulo, texto, topicos[], icone }], formatos: [{ titulo, texto, itens[], icone }],
+  etapas: [{ titulo, texto }], entregas: [string], paraQuem: [string], faq: [{ pergunta, resposta }] }
+```
+
+O formulário da página envia o interesse `in-company` (lead na conta 10). O card in company de `/cursos` e o link do rodapé apontam para esta página.
+
 ## Funções
 
 - `cursos.buscar(slug)`, `materiais.buscar(slug)`, `materiais.tipo(slug)`: busca por slug e retorna `null` se não encontrar.
@@ -40,4 +52,4 @@ Para **adicionar um curso**, inclua um objeto em `CURSOS`. Ele aparece automatic
 
 ## Observações
 
-Os textos foram criados a partir do layout de referência e **devem ser revisados pela Gerencial PGN**: cargas horárias, níveis, módulos, materiais e FAQ.
+Os textos foram criados a partir do layout de referência e **devem ser revisados pela Gerencial PGN**: cargas horárias, níveis, módulos, materiais, FAQ e o conteúdo de `IN_COMPANY` (turma mínima de 5 e máxima recomendada de 20, cargas de 16 a 42 h, formatos).
