@@ -42,6 +42,7 @@ views/
   paginas/             home, cursos, consultoria, mentoria, materiais, contato
   blog/                capa e artigo
   erros/               404 e 500
+public/imagens/marca/  logotipo (versões para fundo claro e escuro)
 public/js/site.js      componentes Alpine e animações
 public/js/rastreio.js  pageviews → /api/rastreio
 src/input.css          fonte do Tailwind (design system)

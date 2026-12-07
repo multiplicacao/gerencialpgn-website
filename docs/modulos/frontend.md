@@ -13,7 +13,8 @@ Design system, layout (cabeçalho, rodapé), componentes interativos e animaçõ
 | `public/js/site.js` | Componentes Alpine e animações de rolagem |
 | `views/partials/header.ejs` | Cabeçalho fixo que encolhe ao rolar, mega menu de cursos, busca e menu mobile |
 | `views/partials/footer.ejs` | Faixa de CTA, rodapé, modal de lead, WhatsApp flutuante e voltar ao topo |
-| `views/partials/logo.ejs` | Logotipo em texto (`tamanho`, `claro`, `slogan`) |
+| `views/partials/logo.ejs` | Logotipo em imagem (`tamanho`: altura = tamanho × 1,55 px; `claro`: versão branca/salmão para fundos escuros) |
+| `public/imagens/marca/` | `gerencialpgn-logo.png` (fundo claro) e `gerencialpgn-logo-claro.png` (fundo escuro), recortadas de `docs/gerencialpgn-logo.png` |
 | `views/partials/cabecalho-pagina.ejs` | Topo das páginas internas (migalhas, título, cenário) |
 | `views/partials/card-curso.ejs`, `card-artigo.ejs` | Cards |
 | `views/ilustracoes/cenario-obra.ejs` | Obra ao pôr do sol com guindastes animados (`compacto`) |
