@@ -6,6 +6,7 @@
       const menu = [
         { label: 'Início', href: '/', slug: 'inicio' },
         { label: 'Cursos', href: '/cursos', slug: 'cursos', submenu: true },
+        { label: 'In company', href: '/in-company', slug: 'in-company' },
         { label: 'Consultoria', href: '/consultoria', slug: 'consultoria' },
         { label: 'Mentoria', href: '/mentoria', slug: 'mentoria' },
         { label: 'Materiais', href: '/materiais', slug: 'materiais' },
@@ -24,16 +25,16 @@
         class="fixed inset-x-0 top-0 z-[1000] transition-all duration-500"
         :class="rolou || menu ? 'bg-white/90 shadow-[0_10px_30px_-18px_rgba(42,6,7,.35)] backdrop-blur-xl' : 'bg-white'"
       >
-        <div class="mx-auto flex max-w-site items-center gap-6 px-6 transition-all duration-500" :class="rolou ? 'h-[68px]' : 'h-[84px]'">
+        <div class="mx-auto flex max-w-site items-center gap-4 px-6 transition-all xl:gap-6 duration-500" :class="rolou ? 'h-[68px]' : 'h-[84px]'">
           <a href="/" class="shrink-0 transition-transform duration-500" :class="rolou && 'scale-[.92] origin-left'" aria-label="<%= site.titulo %> – início">
             <%- include('logo', { tamanho: 27 }) %>
           </a>
 
-          <nav class="mx-auto hidden items-center gap-1 lg:flex" aria-label="Principal">
+          <nav class="mx-auto hidden items-center gap-0 lg:flex xl:gap-1" aria-label="Principal">
             <% menu.forEach(function (item) { const ativo = paginaAtual === item.slug; %>
             <% if (item.submenu) { %>
             <div class="relative" @mouseenter="cursos = true" @mouseleave="cursos = false">
-              <a href="<%= item.href %>" class="group relative flex items-center gap-1 rounded-lg px-3.5 py-2 text-[0.9425rem] font-medium transition-colors <%= ativo ? 'text-pgn-vinho' : 'text-pgn-grafite hover:text-pgn-vinho' %>" <% if (ativo) { %>aria-current="page"<% } %> @focus="cursos = true" :aria-expanded="cursos">
+              <a href="<%= item.href %>" class="group relative flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-[0.9425rem] xl:px-3.5 font-medium transition-colors <%= ativo ? 'text-pgn-vinho' : 'text-pgn-grafite hover:text-pgn-vinho' %>" <% if (ativo) { %>aria-current="page"<% } %> @focus="cursos = true" :aria-expanded="cursos">
                 <%= item.label %>
                 <%- svg('chevron-baixo', 'h-3.5 w-3.5 transition-transform duration-300', 2.2) %>
                 <span class="absolute inset-x-3.5 -bottom-0.5 h-[2px] origin-left rounded-full bg-pgn-vinho transition-transform duration-300 <%= ativo ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100' %>"></span>
@@ -63,7 +64,7 @@
               </div>
             </div>
             <% } else { %>
-            <a href="<%= item.href %>" class="group relative rounded-lg px-3.5 py-2 text-[0.9425rem] font-medium transition-colors <%= ativo ? 'text-pgn-vinho' : 'text-pgn-grafite hover:text-pgn-vinho' %>" <% if (ativo) { %>aria-current="page"<% } %>>
+            <a href="<%= item.href %>" class="group relative whitespace-nowrap rounded-lg px-2 py-2 text-[0.9425rem] xl:px-3.5 font-medium transition-colors <%= ativo ? 'text-pgn-vinho' : 'text-pgn-grafite hover:text-pgn-vinho' %>" <% if (ativo) { %>aria-current="page"<% } %>>
               <%= item.label %>
               <span class="absolute inset-x-3.5 -bottom-0.5 h-[2px] origin-left rounded-full bg-pgn-vinho transition-transform duration-300 <%= ativo ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100' %>"></span>
             </a>

@@ -10,6 +10,7 @@ flowchart TD
     C --> C3[/cursos/controle-de-prazos-custos-e-recursos]
     H --> CO[/consultoria]
     H --> ME[/mentoria]
+    H --> IC
     C -->|card in company| IC[/in-company]
     H --> MA[/materiais]
     H --> B[/blog]
@@ -52,7 +53,7 @@ flowchart TD
 
 ### Cabeçalho (`views/partials/header.ejs`)
 
-- Início · **Cursos** (mega menu com os 3 cursos + "Ver todos") · Consultoria · Mentoria · Materiais · Blog
+- Início · **Cursos** (mega menu com os 3 cursos + "Ver todos") · In company · Consultoria · Mentoria · Materiais · Blog
 - Lupa: abre uma sobreposição de busca, que envia para `/blog?q=`
 - Botão **Fale conosco** → `/contato`
 - Mobile: menu hambúrguer em tela cheia, com os cursos como subitens
