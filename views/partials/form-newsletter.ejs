@@ -1,0 +1,24 @@
+<%#
+  Newsletter (POST /newsletter → lead na conta 10 com interesse "newsletter").
+  Parâmetros: escuro (fundo escuro), compacto (rodapé).
+%>
+<% const nEscuro = typeof escuro !== 'undefined' && escuro; %>
+<div x-data="formLead">
+  <form x-show="!sucesso" action="/newsletter" method="post" @submit.prevent="enviar($el, '/newsletter')" novalidate>
+    <input type="hidden" name="origem" value="<%= caminho %>" />
+    <div class="absolute -left-[9999px]" aria-hidden="true"><input type="text" name="site" tabindex="-1" autocomplete="off" /></div>
+    <div class="flex items-center gap-2 rounded-xl p-1.5 pl-4 transition focus-within:ring-4 <%= nEscuro ? 'bg-white/10 ring-pgn-salmao/30 focus-within:bg-white/15' : 'bg-white ring-pgn-vinho/10 shadow-card' %>">
+      <%- svg('email', 'h-5 w-5 shrink-0 ' + (nEscuro ? 'text-white/50' : 'text-pgn-suave')) %>
+      <input type="email" name="email" required placeholder="Seu e-mail" aria-label="Seu e-mail"
+        class="h-10 min-w-0 flex-1 bg-transparent text-[0.9rem] focus:outline-none <%= nEscuro ? 'text-white placeholder:text-white/45' : 'text-pgn-grafite placeholder:text-pgn-suave' %>" />
+      <button type="submit" class="grid h-10 w-11 shrink-0 place-items-center rounded-lg bg-pgn-vinho text-white transition hover:bg-pgn-vinho-medio" :class="enviando && 'opacity-70'" aria-label="Assinar">
+        <span x-show="!enviando"><%- svg('seta', 'h-5 w-5', 2.2) %></span>
+        <svg x-show="enviando" x-cloak class="h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".25" stroke-width="3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="mt-2 text-[0.75rem] font-medium <%= nEscuro ? 'text-pgn-rosa' : 'text-pgn-vinho' %>" x-show="erros.email || erro" x-text="erros.email || erro" x-cloak></p>
+  </form>
+  <p x-show="sucesso" x-cloak x-transition class="flex items-center gap-2 rounded-xl px-4 py-3 text-[0.88rem] font-medium <%= nEscuro ? 'bg-white/10 text-white' : 'bg-pgn-rosa-claro text-pgn-vinho' %>">
+    <%- svg('check', 'h-5 w-5 text-pgn-salmao', 2.6) %> Pronto! Você vai receber nossas novidades.
+  </p>
+</div>

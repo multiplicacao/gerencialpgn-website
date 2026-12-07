@@ -1,0 +1,247 @@
+<%- include('../partials/header') %>
+
+<!-- ============================================================================================
+     BANNER (carrossel de slides sobre o cenário da obra)
+     ============================================================================================ -->
+<section class="relative isolate overflow-hidden bg-pgn-grafite" x-data="banner(<%= slides.length %>, 7500)"
+  @mouseenter="pausado = true" @mouseleave="pausado = false" @touchstart.passive="tocar($event)" @touchend="soltar($event)"
+  aria-roledescription="carrossel" aria-label="Destaques">
+  <div class="absolute inset-0 -z-10 animate-zoom" data-parallax="0.22">
+    <%- include('../ilustracoes/cenario-obra') %>
+  </div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#110b0c] via-[#110b0c]/80 to-transparent"></div>
+  <div class="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-[#110b0c]/70 to-transparent"></div>
+  <div class="grade-tecnica-clara absolute inset-0 -z-10 opacity-40 [mask-image:linear-gradient(to_right,black,transparent_70%)]"></div>
+  <!-- Faixa diagonal vinho (como no layout) -->
+  <span class="absolute -bottom-px right-0 -z-10 h-40 w-[34%] bg-pgn-vinho [clip-path:polygon(32%_100%,100%_0,100%_100%)]"></span>
+  <span class="absolute -bottom-px right-[6%] -z-10 h-28 w-[24%] bg-pgn-salmao/40 [clip-path:polygon(40%_100%,100%_0,100%_100%)]"></span>
+
+  <div class="mx-auto grid min-h-[620px] max-w-site items-center gap-10 px-6 pb-40 pt-14 lg:min-h-[680px] lg:grid-cols-[1.05fr_1fr] lg:pb-44">
+    <!-- Textos dos slides (empilhados na mesma célula) -->
+    <div class="grid">
+      <% slides.forEach(function (s, idx) { %>
+      <div class="[grid-area:1/1] transition-opacity duration-700" :class="atual === <%= idx %> ? 'slide-ativo opacity-100' : 'pointer-events-none opacity-0'"
+        <% if (idx > 0) { %>x-cloak<% } %> role="group" aria-roledescription="slide" aria-label="<%= idx + 1 %> de <%= slides.length %>" :aria-hidden="atual !== <%= idx %>">
+        <div class="slide-texto">
+          <span class="sobretitulo text-white/80"><%= s.sobretitulo %></span>
+          <% if (idx === 0) { %>
+          <h1 class="mt-6 font-titulo text-[2.6rem] font-bold leading-[1.04] text-white sm:text-[3.6rem] lg:text-[4rem]"><%= s.titulo %></h1>
+          <% } else { %>
+          <p class="mt-6 font-titulo text-[2.4rem] font-bold leading-[1.06] text-white sm:text-[3.2rem] lg:text-[3.5rem]"><%= s.titulo %></p>
+          <% } %>
+          <p class="mt-6 max-w-xl text-[1.06rem] leading-relaxed text-white/80"><%= s.texto %></p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <% s.botoes.forEach(function (b) { %>
+            <a href="<%= b.href %>" class="<%= b.tipo === 'primario' ? 'botao-primario' : 'botao-claro' %>" <% if (idx !== 0) { %>:tabindex="atual === <%= idx %> ? 0 : -1"<% } %>>
+              <% if (b.icone) { %><%- svg(b.icone, 'h-[18px] w-[18px]', 2) %><% } %>
+              <%= b.rotulo %>
+              <% if (!b.icone) { %><%- svg('seta', 'seta', 2.2) %><% } %>
+            </a>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+
+    <!-- Cenas do lado direito -->
+    <div class="relative hidden h-[400px] lg:block">
+      <% slides.forEach(function (s, idx) { %>
+      <div class="absolute inset-0 flex items-center justify-center transition-all duration-700 ease-out"
+        :class="atual === <%= idx %> ? 'gantt-ativo opacity-100 translate-y-0 scale-100' : 'pointer-events-none opacity-0 translate-y-6 scale-95'" <% if (idx > 0) { %>x-cloak<% } %> aria-hidden="true">
+        <div data-inclinar="5"><%- include('../ilustracoes/cenas-hero', { cena: s.cena, indice: idx }) %></div>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+
+  <!-- Controles do carrossel -->
+  <div class="absolute inset-x-0 bottom-32 z-10 lg:bottom-36">
+    <div class="mx-auto flex max-w-site items-center gap-6 px-6">
+      <div class="flex items-center gap-3">
+        <% slides.forEach(function (s, idx) { %>
+        <button type="button" @click="ir(<%= idx %>)" class="group flex items-center gap-2 py-2" :aria-current="atual === <%= idx %>" aria-label="Ir para o destaque <%= idx + 1 %>">
+          <span class="font-titulo text-[0.72rem] font-semibold transition-colors" :class="atual === <%= idx %> ? 'text-white' : 'text-white/40 group-hover:text-white/70'">0<%= idx + 1 %></span>
+          <span class="relative h-[3px] overflow-hidden rounded-full bg-white/20 transition-all duration-500" :class="atual === <%= idx %> ? 'w-16' : 'w-6 group-hover:w-10'">
+            <span class="absolute inset-y-0 left-0 rounded-full bg-pgn-salmao" :style="atual === <%= idx %> ? `width: ${progresso * 100}%` : 'width: 0'"></span>
+          </span>
+        </button>
+        <% }) %>
+      </div>
+      <div class="ml-auto hidden gap-2 sm:flex">
+        <button type="button" @click="ir(atual - 1)" class="grid h-11 w-11 place-items-center rounded-full border border-white/25 text-white transition hover:border-white hover:bg-white hover:text-pgn-vinho" aria-label="Anterior"><%- svg('seta-esquerda', 'h-4 w-4', 2.2) %></button>
+        <button type="button" @click="ir(atual + 1)" class="grid h-11 w-11 place-items-center rounded-full border border-white/25 text-white transition hover:border-white hover:bg-white hover:text-pgn-vinho" aria-label="Próximo"><%- svg('seta', 'h-4 w-4', 2.2) %></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================================================
+     SERVIÇOS (cartão sobreposto ao banner)
+     ============================================================================================ -->
+<section class="relative z-10 -mt-24 px-4 sm:px-6">
+  <div class="mx-auto grid max-w-site overflow-hidden rounded-[1.5rem] border border-pgn-linha bg-white shadow-card-hover sm:grid-cols-2 lg:grid-cols-5">
+    <% servicos.forEach(function (s, idx) { %>
+    <a href="<%= s.href %>" class="group relative flex flex-col p-7 transition-colors duration-300 hover:bg-pgn-rosa-claro/60 <%= idx > 0 ? 'border-t border-pgn-linha sm:border-t-0 lg:border-l' : '' %> <%= idx % 2 === 1 ? 'sm:border-l' : '' %> <%= idx >= 2 ? 'sm:border-t lg:border-t-0' : '' %>" data-revelar style="--atraso: <%= (idx * 0.08).toFixed(2) %>s">
+      <span class="relative grid h-14 w-14 place-items-center text-pgn-vinho transition-all duration-500 group-hover:-translate-y-1">
+        <span class="absolute inset-0 scale-50 rounded-2xl bg-pgn-vinho opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-100"></span>
+        <span class="relative transition-colors duration-300 group-hover:text-white"><%- svg(s.icone, 'h-9 w-9', 1.5) %></span>
+      </span>
+      <h2 class="mt-5 font-titulo text-[1.15rem] font-bold text-pgn-grafite"><%= s.titulo %></h2>
+      <p class="mt-2 text-[0.85rem] leading-relaxed text-pgn-suave"><%= s.texto %></p>
+      <span class="mt-6 text-pgn-vinho transition-transform duration-300 group-hover:translate-x-2"><%- svg('seta', 'h-5 w-5', 2) %></span>
+    </a>
+    <% }) %>
+  </div>
+</section>
+
+<!-- ============================================================================================
+     CURSOS EM DESTAQUE
+     ============================================================================================ -->
+<section class="relative overflow-hidden py-24">
+  <div class="grade-tecnica pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_65%)]"></div>
+  <div class="relative mx-auto grid max-w-site gap-12 px-6 lg:grid-cols-[320px_1fr] lg:items-center">
+    <div data-revelar="esquerda">
+      <span class="traco"></span>
+      <h2 class="titulo-secao mt-5">Cursos em destaque</h2>
+      <p class="mt-4 text-[1rem] leading-relaxed text-pgn-suave">Aprenda na prática o Oracle Primavera P6 e outras competências essenciais para planejar, controlar e entregar projetos com mais previsibilidade.</p>
+      <a href="/cursos" class="botao-contorno mt-8">Ver todos os cursos <%- svg('seta', 'seta', 2.2) %></a>
+    </div>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <% cursos.forEach(function (c, idx) { %><%- include('../partials/card-curso', { c, i: idx }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================================================
+     BENEFÍCIOS (faixa vinho) + letreiro de temas
+     ============================================================================================ -->
+<section class="relative overflow-hidden bg-pgn-vinho text-white" data-desenhar>
+  <div class="absolute inset-0 bg-gradient-to-r from-pgn-vinho-escuro via-pgn-vinho to-pgn-vinho-medio"></div>
+  <!-- Prédio em perspectiva (aramado) que se desenha -->
+  <svg class="pointer-events-none absolute -left-10 top-0 h-full w-[460px] text-white/25" viewBox="0 0 460 220" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+    <path class="traco-desenho" style="--comprimento:900" d="M40 220V60l140-40 160 50v150M180 20v200M40 60l140 50 160-40M40 100l140 50 160-40M40 140l140 50 160-40M40 180l140 50 160-40M180 110v110" />
+    <path class="traco-desenho" style="--comprimento:700; --atraso:.6s" d="M110 40v180M260 45v175M110 80l70 25M260 85l-80 25M340 70l60 18v132" />
+  </svg>
+  <div class="relative mx-auto grid max-w-site gap-y-8 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:pl-[300px]">
+    <% beneficios.forEach(function (b, idx) { %>
+    <div class="group flex items-center gap-4 lg:flex-col lg:items-start lg:gap-3 <%= idx > 0 ? 'lg:border-l lg:border-white/20 lg:pl-8' : '' %>" data-revelar style="--atraso: <%= (idx * 0.12).toFixed(2) %>s">
+      <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/10 ring-1 ring-white/15 transition-all duration-500 group-hover:rotate-[-8deg] group-hover:bg-white group-hover:text-pgn-vinho"><%- svg(b.icone, 'h-8 w-8', 1.5) %></span>
+      <p class="font-titulo text-[1.02rem] font-semibold leading-snug"><%= b.titulo %></p>
+    </div>
+    <% }) %>
+  </div>
+  <div class="relative overflow-hidden border-t border-white/15 bg-pgn-vinho-profundo/40 py-4">
+    <div class="flex w-max animate-letreiro gap-10 whitespace-nowrap pr-10 hover:[animation-play-state:paused]">
+      <% [...temas, ...temas].forEach(function (t) { %>
+      <span class="inline-flex items-center gap-10 font-titulo text-[0.95rem] font-semibold text-white/80"><%= t %> <span class="h-1.5 w-1.5 rotate-45 bg-pgn-salmao"></span></span>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================================================
+     CONSULTORIA E MENTORIA
+     ============================================================================================ -->
+<section class="relative overflow-hidden py-24">
+  <div class="mx-auto grid max-w-site items-center gap-14 px-6 lg:grid-cols-2">
+    <div class="relative" data-revelar="esquerda">
+      <div class="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] shadow-card-hover [clip-path:polygon(0_0,100%_0,88%_100%,0_100%)]" data-inclinar="4">
+        <%- include('../ilustracoes/cenario-obra') %>
+        <div class="absolute inset-0 bg-gradient-to-tr from-pgn-vinho-profundo/50 to-transparent"></div>
+      </div>
+      <span class="absolute -bottom-4 right-[4%] h-40 w-14 skew-x-[-24deg] bg-pgn-vinho shadow-vinho"></span>
+      <span class="absolute -bottom-4 right-[13%] h-24 w-6 skew-x-[-24deg] bg-pgn-salmao"></span>
+      <!-- Selo flutuante -->
+      <div class="absolute -top-6 left-6 flex animate-flutuar items-center gap-3 rounded-2xl bg-white px-5 py-4 shadow-card-hover">
+        <span class="grid h-11 w-11 place-items-center rounded-xl bg-pgn-vinho text-white"><%- svg('capacete', 'h-6 w-6') %></span>
+        <span><span class="block text-[0.68rem] font-medium uppercase tracking-wider text-pgn-suave">Do canteiro</span><span class="block font-titulo text-[0.95rem] font-bold text-pgn-grafite">à diretoria</span></span>
+      </div>
+    </div>
+    <div data-revelar="direita">
+      <span class="traco"></span>
+      <h2 class="titulo-secao mt-5">Consultoria e Mentoria</h2>
+      <p class="mt-5 text-[1.02rem] leading-relaxed text-pgn-suave">Conte com a experiência da Gerencial PGN para estruturar o planejamento da sua obra, resolver desafios reais e desenvolver a sua equipe.</p>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+        <% [['diagnostico', 'Diagnóstico do planejamento atual'], ['cronograma', 'Cronogramas executivos no P6'], ['relatorio', 'Relatórios para a tomada de decisão'], ['equipe', 'Desenvolvimento da equipe']].forEach(function (it, idx) { %>
+        <li class="flex items-center gap-3 rounded-xl border border-pgn-linha bg-white p-3.5 text-[0.88rem] font-medium text-pgn-grafite shadow-card" data-revelar style="--atraso: <%= (0.15 + idx * 0.08).toFixed(2) %>s">
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-pgn-rosa-claro text-pgn-vinho"><%- svg(it[0], 'h-5 w-5') %></span><%= it[1] %>
+        </li>
+        <% }) %>
+      </ul>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="/consultoria" class="botao-primario">Conheça a Consultoria <%- svg('seta', 'seta', 2.2) %></a>
+        <a href="/mentoria" class="botao-contorno">Conheça a Mentoria <%- svg('seta', 'seta', 2.2) %></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================================================
+     MATERIAIS GRATUITOS
+     ============================================================================================ -->
+<section class="relative bg-pgn-nevoa py-24">
+  <div class="mx-auto max-w-site px-6">
+    <div class="flex flex-wrap items-end justify-between gap-6" data-revelar>
+      <div>
+        <span class="traco"></span>
+        <h2 class="titulo-secao mt-5">Materiais gratuitos</h2>
+        <p class="mt-3 text-[1rem] text-pgn-suave">Conteúdos práticos para aplicar no seu dia a dia.</p>
+      </div>
+      <a href="/materiais" class="group inline-flex items-center gap-2 text-[0.9rem] font-semibold text-pgn-vinho">Ver todos os materiais <span class="transition-transform group-hover:translate-x-1"><%- svg('seta', 'h-4 w-4', 2.2) %></span></a>
+    </div>
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <% tiposMaterial.forEach(function (t, idx) { %>
+      <a href="/materiais#<%= t.slug %>" class="group relative overflow-hidden rounded-2xl border border-pgn-linha bg-white p-7 shadow-card transition-all duration-500 hover:-translate-y-2 hover:shadow-card-hover" data-revelar style="--atraso: <%= (idx * 0.1).toFixed(2) %>s">
+        <span class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-pgn-rosa-claro transition-transform duration-700 group-hover:scale-[4]"></span>
+        <span class="relative block text-pgn-vinho transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-110"><%- svg(t.icone, 'h-9 w-9', 1.5) %></span>
+        <h3 class="relative mt-6 font-titulo text-[1.1rem] font-bold text-pgn-grafite"><%= t.nome %></h3>
+        <p class="relative mt-2 text-[0.85rem] leading-relaxed text-pgn-suave"><%= t.descricao %></p>
+        <span class="relative mt-6 inline-flex items-center gap-2 text-[0.8rem] font-semibold text-pgn-vinho opacity-0 transition-all duration-300 group-hover:opacity-100">Acessar <%- svg('seta', 'h-4 w-4', 2.2) %></span>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================================================
+     ÚLTIMOS DO BLOG + NEWSLETTER
+     ============================================================================================ -->
+<section class="py-24 pb-36">
+  <div class="mx-auto grid max-w-site gap-10 px-6 lg:grid-cols-[1fr_380px]">
+    <div>
+      <div class="flex flex-wrap items-end justify-between gap-6" data-revelar>
+        <div>
+          <span class="traco"></span>
+          <h2 class="titulo-secao mt-5">Últimos do Blog</h2>
+          <p class="mt-3 text-[1rem] text-pgn-suave">Artigos, análises e boas práticas em planejamento e gestão de projetos.</p>
+        </div>
+        <a href="/blog" class="group inline-flex items-center gap-2 text-[0.9rem] font-semibold text-pgn-vinho">Ver todos os artigos <span class="transition-transform group-hover:translate-x-1"><%- svg('seta', 'h-4 w-4', 2.2) %></span></a>
+      </div>
+      <% if (artigos.length) { %>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <% artigos.forEach(function (n, idx) { %><%- include('../partials/card-artigo', { n, i: idx }) %><% }) %>
+      </div>
+      <% } else { %>
+      <div class="mt-10 rounded-2xl border border-dashed border-pgn-linha bg-white p-10 text-center" data-revelar>
+        <span class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-pgn-rosa-claro text-pgn-vinho"><%- svg('documento', 'h-7 w-7') %></span>
+        <p class="mt-4 font-titulo text-lg font-bold text-pgn-grafite">Novos artigos em breve</p>
+        <p class="mt-1 text-[0.9rem] text-pgn-suave">Assine a newsletter e receba os conteúdos assim que forem publicados.</p>
+      </div>
+      <% } %>
+    </div>
+
+    <aside class="relative self-end overflow-hidden rounded-[1.5rem] bg-pgn-grafite p-8 text-white shadow-card-hover" data-revelar="direita">
+      <div class="absolute inset-0 opacity-60"><%- include('../ilustracoes/cenario-obra', { compacto: true }) %></div>
+      <div class="absolute inset-0 bg-gradient-to-br from-pgn-grafite via-pgn-grafite/90 to-pgn-vinho-escuro/70"></div>
+      <div class="relative">
+        <span class="traco !bg-pgn-salmao"></span>
+        <h2 class="mt-5 font-titulo text-[1.5rem] font-bold leading-tight">Receba conteúdos exclusivos da Gerencial PGN</h2>
+        <p class="mt-3 text-[0.9rem] text-white/70">Novos artigos, materiais práticos e novidades sobre cursos e projetos.</p>
+        <div class="mt-7"><%- include('../partials/form-newsletter', { escuro: true }) %></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

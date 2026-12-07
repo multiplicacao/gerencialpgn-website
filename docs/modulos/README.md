@@ -1,9 +1,14 @@
 # Módulos
 
-Índice de todos os módulos do sistema. Cada módulo tem seu próprio arquivo, criado a partir de [_template-modulo.md](_template-modulo.md).
-
-> **Situação atual:** nenhum módulo implementado ainda.
+Cada módulo tem seu próprio arquivo, criado a partir de [_template-modulo.md](_template-modulo.md).
 
 | Módulo | Descrição | Documento |
 |---|---|---|
-| — | — | — |
+| Aplicação | `app.js`, `db.js`, locals e ordem dos middlewares | [aplicacao.md](aplicacao.md) |
+| Website | Registro do site no Big CRM (`lib/website.js`) | [website.md](website.md) |
+| Blog | Notícias da conta 6 (`lib/noticias.js`, `routes/blog.js`) | [blog.md](blog.md) |
+| Leads e formulários | Contato, inscrição, newsletter → CRM (`lib/leads.js`, `routes/contato.js`) | [leads.md](leads.md) |
+| Conteúdo e páginas | Home, cursos, consultoria, mentoria, materiais (`lib/conteudo/*`, rotas de página) | [conteudo.md](conteudo.md) |
+| Rastreio | Pageviews (`routes/rastreio.js`, `public/js/rastreio.js`) | [rastreio.md](rastreio.md) |
+| SEO e mídia | robots, sitemap, RSS e proxy de fotos (`routes/seo.js`, `routes/midia.js`, `lib/midia.js`) | [seo.md](seo.md) |
+| Frontend | Views, design system, componentes Alpine e animações (`views/`, `public/js/site.js`, `src/input.css`) | [frontend.md](frontend.md) |

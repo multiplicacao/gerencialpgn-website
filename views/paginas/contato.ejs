@@ -1,0 +1,57 @@
+<%- include('../partials/header') %>
+
+<%- include('../partials/cabecalho-pagina', {
+  migalhas: [{ label: 'Fale conosco' }],
+  sobretitulo: 'Fale conosco',
+  tituloH1: 'Vamos conversar sobre<br class="hidden sm:block" /> o seu <span class="text-pgn-salmao">projeto?</span>',
+  texto: 'Cursos, consultoria, mentoria ou treinamento in company: conte o que você precisa e um especialista retorna em até 1 dia útil.',
+}) %>
+
+<section class="relative z-10 -mt-12 pb-24">
+  <div class="mx-auto grid max-w-site gap-8 px-6 lg:grid-cols-[1fr_380px]">
+    <div class="rounded-[1.75rem] border border-pgn-linha bg-white p-7 shadow-card-hover sm:p-10" data-revelar>
+      <p class="font-titulo text-[1.4rem] font-bold text-pgn-grafite">Envie sua mensagem</p>
+      <p class="mb-8 mt-1 text-[0.9rem] text-pgn-suave">Todos os campos com WhatsApp e e-mail são usados apenas para responder ao seu contato.</p>
+      <% if (erroGeral) { %><p class="mb-6 rounded-xl bg-pgn-rosa-claro px-4 py-3 text-[0.88rem] font-medium text-pgn-vinho"><%= erroGeral %></p><% } %>
+      <%- include('../partials/form-lead', { valores, erros, botao: 'Enviar mensagem' }) %>
+    </div>
+
+    <aside class="space-y-6">
+      <div class="relative overflow-hidden rounded-[1.5rem] bg-pgn-vinho p-7 text-white shadow-vinho" data-revelar="direita">
+        <div class="grade-tecnica-clara absolute inset-0 opacity-60"></div>
+        <div class="relative">
+          <span class="grid h-12 w-12 place-items-center rounded-xl bg-white/15"><%- svg('chat', 'h-6 w-6') %></span>
+          <p class="mt-5 font-titulo text-[1.25rem] font-bold">Atendimento direto</p>
+          <p class="mt-2 text-[0.88rem] text-white/75">Prefere conversar agora? Fale com a nossa equipe pelos canais abaixo.</p>
+          <div class="mt-6 space-y-3">
+            <% if (empresa.whatsappLink) { %>
+            <a href="<%= empresa.whatsappLink %>" target="_blank" rel="noopener" class="flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3 text-[0.9rem] font-medium transition hover:bg-white hover:text-pgn-vinho"><%- svg('whatsapp', 'h-5 w-5') %> WhatsApp</a>
+            <% } %>
+            <% if (empresa.email) { %>
+            <a href="mailto:<%= empresa.email %>" class="flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3 text-[0.9rem] font-medium transition hover:bg-white hover:text-pgn-vinho"><%- svg('email', 'h-5 w-5') %> <%= empresa.email %></a>
+            <% } %>
+            <% if (!empresa.whatsappLink && !empresa.email) { %>
+            <p class="rounded-xl bg-white/10 px-4 py-3 text-[0.88rem]">Use o formulário ao lado: respondemos em até 1 dia útil.</p>
+            <% } %>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-[1.5rem] border border-pgn-linha bg-white p-7 shadow-card" data-revelar="direita" style="--atraso:.1s" x-data="{ f: 0 }">
+        <p class="font-titulo text-[1.1rem] font-bold text-pgn-grafite">Perguntas frequentes</p>
+        <div class="mt-4 divide-y divide-pgn-linha">
+          <% faq.forEach(function (q, idx) { %>
+          <div class="py-3.5">
+            <button type="button" @click="f = f === <%= idx %> ? null : <%= idx %>" class="flex w-full items-start justify-between gap-3 text-left text-[0.88rem] font-semibold text-pgn-grafite" :aria-expanded="f === <%= idx %>">
+              <%= q.pergunta %><span class="mt-0.5 shrink-0 text-pgn-vinho transition-transform duration-300" :class="f === <%= idx %> && 'rotate-45'"><%- svg('mais', 'h-4 w-4', 2.2) %></span>
+            </button>
+            <p x-show="f === <%= idx %>" x-collapse <% if (idx > 0) { %>x-cloak<% } %> class="pt-2 text-[0.84rem] leading-relaxed text-pgn-suave"><%= q.resposta %></p>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<%- include('../partials/footer', { ocultarCta: true }) %>

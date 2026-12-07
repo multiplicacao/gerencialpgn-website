@@ -1,0 +1,79 @@
+<%- include('../partials/header') %>
+
+<%- include('../partials/cabecalho-pagina', {
+  migalhas: categoriaAtual ? [{ label: 'Blog', href: '/blog' }, { label: categoriaAtual.nome }] : [{ label: 'Blog' }],
+  sobretitulo: 'Blog Gerencial PGN',
+  tituloH1: busca ? `Resultados para <span class="text-pgn-salmao">“${busca.replace(/[<>&"]/g, '')}”</span>` : categoriaAtual ? categoriaAtual.nome.replace(/[<>&"]/g, '') : 'Planejamento na <span class="text-pgn-salmao">prática</span>',
+  texto: busca ? `${total} ${total === 1 ? 'artigo encontrado' : 'artigos encontrados'}.` : 'Artigos, análises e boas práticas em planejamento, controle e gestão de obras e projetos.',
+  extra: `<form action="/blog" method="get" role="search" class="flex max-w-xl items-center gap-2 rounded-2xl bg-white p-2 pl-5 shadow-2xl">${svg('lupa', 'h-5 w-5 shrink-0 text-pgn-vinho', 2.2)}<input type="search" name="q" value="${busca.replace(/"/g, '&quot;').replace(/</g, '&lt;')}" placeholder="Buscar artigos…" aria-label="Buscar artigos" class="h-11 min-w-0 flex-1 bg-transparent text-[0.95rem] text-pgn-grafite placeholder:text-pgn-suave focus:outline-none" /><button class="botao-primario !py-3">Buscar</button></form>`,
+}) %>
+
+<section class="py-16 pb-36">
+  <div class="mx-auto max-w-site px-6">
+    <% if (categorias.length) { %>
+    <div class="mb-12 flex flex-wrap gap-2" data-revelar>
+      <a href="/blog" class="rounded-full px-4 py-2 text-[0.82rem] font-semibold transition-all <%= !categoriaAtual && !busca ? 'bg-pgn-vinho text-white shadow-vinho' : 'bg-white text-pgn-grafite ring-1 ring-pgn-linha hover:ring-pgn-vinho' %>">Todos</a>
+      <% categorias.forEach(function (c) { const ativa = categoriaAtual && categoriaAtual.id === c.id; %>
+      <a href="/blog?categoria=<%= c.slug %>" class="rounded-full px-4 py-2 text-[0.82rem] font-semibold transition-all <%= ativa ? 'bg-pgn-vinho text-white shadow-vinho' : 'bg-white text-pgn-grafite ring-1 ring-pgn-linha hover:ring-pgn-vinho' %>"><%= c.nome %> <span class="opacity-60"><%= c.total %></span></a>
+      <% }) %>
+    </div>
+    <% } %>
+
+    <% if (erroBanco) { %>
+    <div class="rounded-2xl border border-dashed border-pgn-linha bg-white p-12 text-center">
+      <p class="font-titulo text-lg font-bold text-pgn-grafite">Não conseguimos carregar os artigos agora</p>
+      <p class="mt-1 text-[0.9rem] text-pgn-suave">Tente novamente em alguns instantes.</p>
+    </div>
+    <% } else if (!destaque && !lista.length) { %>
+    <div class="rounded-2xl border border-dashed border-pgn-linha bg-white p-12 text-center">
+      <span class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-pgn-rosa-claro text-pgn-vinho"><%- svg('lupa', 'h-7 w-7') %></span>
+      <p class="mt-4 font-titulo text-lg font-bold text-pgn-grafite"><%= busca ? 'Nenhum artigo encontrado' : 'Novos artigos em breve' %></p>
+      <p class="mt-1 text-[0.9rem] text-pgn-suave"><%= busca ? 'Tente outros termos ou navegue por todos os artigos.' : 'Assine a newsletter no rodapé para receber os conteúdos.' %></p>
+      <% if (busca) { %><a href="/blog" class="botao-contorno mt-6">Ver todos os artigos</a><% } %>
+    </div>
+    <% } %>
+
+    <% if (destaque) { %>
+    <!-- Artigo em destaque -->
+    <article class="group relative mb-14 grid overflow-hidden rounded-[1.75rem] border border-pgn-linha bg-white shadow-card transition-all duration-500 hover:shadow-card-hover lg:grid-cols-[1.2fr_1fr]" data-revelar>
+      <div class="relative aspect-[16/10] overflow-hidden bg-pgn-grafite lg:aspect-auto lg:min-h-[380px]" data-gantt>
+        <% if (destaque.foto) { %>
+        <img src="<%= destaque.foto %>" alt="" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
+        <% } else { %>
+        <div class="absolute inset-0 transition-transform duration-[1.4s] group-hover:scale-105"><%- include('../ilustracoes/capa-curso', { capa: 'p6', uid: 'dest' }) %></div>
+        <% } %>
+        <span class="absolute left-4 top-4 rounded-md bg-pgn-vinho px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-white shadow-vinho">Mais recente</span>
+      </div>
+      <div class="flex flex-col justify-center p-8 sm:p-10">
+        <div class="flex flex-wrap items-center gap-3 text-[0.75rem] text-pgn-suave">
+          <% if (destaque.categoria && destaque.categoria.nome) { %><span class="font-bold uppercase tracking-[0.12em] text-pgn-vinho"><%= destaque.categoria.nome %></span><span>·</span><% } %>
+          <time datetime="<%= destaque.dataIso %>"><%= destaque.dataExtenso %></time><span>·</span><span><%= destaque.leitura %> min de leitura</span>
+        </div>
+        <h2 class="mt-4 font-titulo text-[1.6rem] font-bold leading-tight text-pgn-grafite transition-colors group-hover:text-pgn-vinho sm:text-[1.9rem]">
+          <a href="<%= destaque.url %>" class="after:absolute after:inset-0 focus:outline-none"><%= destaque.titulo %></a>
+        </h2>
+        <p class="limita-3 mt-4 text-[0.98rem] leading-relaxed text-pgn-suave"><%= destaque.resumo %></p>
+        <span class="mt-8 inline-flex items-center gap-2 font-semibold text-pgn-vinho">Ler artigo <span class="transition-transform duration-300 group-hover:translate-x-1.5"><%- svg('seta', 'h-5 w-5', 2.2) %></span></span>
+      </div>
+    </article>
+    <% } %>
+
+    <% if (lista.length) { %>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <% lista.forEach(function (n, idx) { %><%- include('../partials/card-artigo', { n, i: idx % 3, comResumo: true }) %><% }) %>
+    </div>
+    <% } %>
+
+    <% if (totalPaginas > 1) { %>
+    <nav class="mt-14 flex items-center justify-center gap-2" aria-label="Paginação">
+      <% if (paginaAtual > 1) { %><a href="<%= qs(paginaAtual - 1) %>" class="grid h-11 w-11 place-items-center rounded-xl bg-white text-pgn-grafite ring-1 ring-pgn-linha transition hover:bg-pgn-vinho hover:text-white" aria-label="Página anterior"><%- svg('seta-esquerda', 'h-4 w-4', 2.2) %></a><% } %>
+      <% for (let p = 1; p <= totalPaginas; p++) { if (p === 1 || p === totalPaginas || Math.abs(p - paginaAtual) <= 1) { %>
+      <a href="<%= qs(p) %>" class="grid h-11 min-w-[2.75rem] place-items-center rounded-xl px-3 font-titulo text-[0.9rem] font-semibold transition <%= p === paginaAtual ? 'bg-pgn-vinho text-white shadow-vinho' : 'bg-white text-pgn-grafite ring-1 ring-pgn-linha hover:ring-pgn-vinho' %>" <% if (p === paginaAtual) { %>aria-current="page"<% } %>><%= p %></a>
+      <% } else if (Math.abs(p - paginaAtual) === 2) { %><span class="px-1 text-pgn-suave">…</span><% } } %>
+      <% if (paginaAtual < totalPaginas) { %><a href="<%= qs(paginaAtual + 1) %>" class="grid h-11 w-11 place-items-center rounded-xl bg-white text-pgn-grafite ring-1 ring-pgn-linha transition hover:bg-pgn-vinho hover:text-white" aria-label="Próxima página"><%- svg('seta', 'h-4 w-4', 2.2) %></a><% } %>
+    </nav>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

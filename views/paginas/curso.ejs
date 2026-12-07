@@ -1,0 +1,188 @@
+<%- include('../partials/header') %>
+
+<%
+  const tituloCurso = `${curso.titulo.replace(/,$/, '')} ${curso.subtitulo}`;
+  const infos = [
+    { icone: 'relogio', rotulo: 'Carga horária', valor: curso.carga },
+    { icone: 'monitor', rotulo: 'Modalidade', valor: curso.modalidade },
+    { icone: 'nivel', rotulo: 'Nível', valor: curso.nivel },
+    { icone: 'certificado', rotulo: 'Certificado', valor: 'Incluso' },
+  ];
+%>
+
+<!-- Cabeçalho do curso -->
+<section class="relative isolate overflow-hidden bg-white">
+  <div class="grade-tecnica absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent)]"></div>
+  <!-- Estrutura aramada decorativa (como no layout) -->
+  <svg class="pointer-events-none absolute -right-10 top-0 -z-10 h-[420px] w-[520px] text-pgn-vinho/[.08]" viewBox="0 0 520 420" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-desenhar>
+    <path class="traco-desenho" style="--comprimento:1600" d="M120 420V120l200-60 200 60M320 60v360M120 180l200-50 200 50M120 240l200-50 200 50M120 300l200-50 200 50M120 360l200-50 200 50M220 90v330M420 90v330M120 120l100 60 100-60 100 60 100-60" />
+  </svg>
+  <div class="mx-auto grid max-w-site gap-12 px-6 pb-16 pt-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:pb-20">
+    <div>
+      <nav aria-label="Você está em" class="anima-subir mb-8 flex flex-wrap items-center gap-2 text-[0.78rem] text-pgn-suave">
+        <a href="/" class="inline-flex items-center gap-1.5 hover:text-pgn-vinho"><%- svg('casa', 'h-3.5 w-3.5', 2) %> Início</a>
+        <%- svg('chevron-direita', 'h-3 w-3', 2.2) %><a href="/cursos" class="hover:text-pgn-vinho">Cursos</a>
+        <%- svg('chevron-direita', 'h-3 w-3', 2.2) %><span class="text-pgn-grafite" aria-current="page"><%= tituloCurso %></span>
+      </nav>
+      <span class="anima-subir inline-block rounded-md bg-pgn-vinho px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-white shadow-vinho">Curso</span>
+      <h1 class="anima-subir-1 mt-5 font-titulo text-[2.3rem] font-bold leading-[1.08] text-pgn-grafite sm:text-[3rem]"><%= curso.titulo.replace(/,$/, '') %><br /><span class="text-pgn-vinho"><%= curso.subtitulo %></span></h1>
+      <p class="anima-subir-2 mt-5 max-w-xl text-[1.05rem] leading-relaxed text-pgn-suave"><%= curso.chamada %></p>
+
+      <dl class="anima-subir-2 mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <% infos.forEach(function (inf) { %>
+        <div class="rounded-xl border border-pgn-linha bg-white p-3.5 shadow-card">
+          <span class="text-pgn-vinho"><%- svg(inf.icone, 'h-6 w-6', 1.6) %></span>
+          <dt class="mt-2 text-[0.7rem] text-pgn-suave"><%= inf.rotulo %></dt>
+          <dd class="font-titulo text-[0.92rem] font-semibold text-pgn-grafite"><%= inf.valor %></dd>
+        </div>
+        <% }) %>
+      </dl>
+
+      <div class="anima-subir-3 mt-8 flex flex-wrap gap-3">
+        <a href="#inscricao" class="botao-primario">Inscreva-se no curso <%- svg('seta', 'seta', 2.2) %></a>
+        <button type="button" class="botao-contorno" @click="$dispatch('abrir-lead', { interesse: 'curso:<%= curso.slug %>', titulo: 'Tire suas dúvidas', texto: 'Deixe seu contato e um especialista responde sobre o curso <%= tituloCurso %>.' })">
+          <%- svg('chat', 'h-[18px] w-[18px]', 2) %> Tire suas dúvidas
+        </button>
+      </div>
+    </div>
+
+    <div class="relative" data-revelar="zoom">
+      <div class="relative aspect-[16/11] overflow-hidden rounded-[1.75rem] shadow-card-hover" data-inclinar="5" data-gantt>
+        <% if (curso.imagem) { %>
+        <img src="<%= curso.imagem %>" alt="" class="absolute inset-0 h-full w-full object-cover" />
+        <% } else { %>
+        <%- include('../ilustracoes/capa-curso', { capa: curso.capa, uid: 'topo' }) %>
+        <% } %>
+      </div>
+      <div class="absolute -bottom-6 -left-4 flex animate-flutuar items-center gap-3 rounded-2xl bg-white px-5 py-4 shadow-card-hover sm:-left-8">
+        <span class="grid h-11 w-11 place-items-center rounded-xl bg-pgn-vinho text-white"><%- svg('play', 'h-6 w-6') %></span>
+        <span><span class="block text-[0.68rem] font-medium uppercase tracking-wider text-pgn-suave">Aulas práticas</span><span class="block font-titulo text-[0.95rem] font-bold text-pgn-grafite"><%= curso.modulos.length %> módulos</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Navegação interna fixa -->
+<div class="sticky top-[68px] z-30 border-y border-pgn-linha bg-white/90 backdrop-blur-xl">
+  <nav class="mx-auto flex max-w-site gap-1 overflow-x-auto px-6 text-[0.85rem] font-medium text-pgn-suave" aria-label="Seções do curso">
+    <% [['aprender', 'O que você vai aprender'], ['publico', 'Para quem é'], ['conteudo', 'Conteúdo programático'], ['certificado', 'Certificado'], ['inscricao', 'Inscrição']].forEach(function (s) { %>
+    <a href="#<%= s[0] %>" class="whitespace-nowrap border-b-2 border-transparent px-3 py-3.5 transition-colors hover:border-pgn-vinho hover:text-pgn-vinho"><%= s[1] %></a>
+    <% }) %>
+  </nav>
+</div>
+
+<section class="py-20">
+  <div class="mx-auto grid max-w-site gap-14 px-6 lg:grid-cols-[1fr_380px]">
+    <div class="space-y-20">
+      <!-- O que você vai aprender -->
+      <div id="aprender" data-revelar>
+        <span class="traco"></span>
+        <h2 class="titulo-secao mt-5">O que você vai aprender</h2>
+        <p class="mt-3 text-[1rem] text-pgn-suave"><%= curso.resumo %></p>
+        <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+          <% curso.aprendizados.forEach(function (a, idx) { %>
+          <li class="group flex items-center gap-3 rounded-xl border border-pgn-linha bg-white p-4 text-[0.92rem] font-medium text-pgn-grafite shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-pgn-vinho/30" data-revelar style="--atraso: <%= (idx * 0.06).toFixed(2) %>s">
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-pgn-rosa-claro text-pgn-vinho transition-colors group-hover:bg-pgn-vinho group-hover:text-white"><%- svg('check', 'h-4 w-4', 2.6) %></span>
+            <%= a %>
+          </li>
+          <% }) %>
+        </ul>
+      </div>
+
+      <!-- Para quem é -->
+      <div id="publico" class="relative overflow-hidden rounded-[1.5rem] bg-pgn-nevoa p-8 sm:p-10" data-revelar>
+        <span class="absolute -right-6 -top-6 text-pgn-vinho/[.07]"><%- svg('pessoas', 'h-40 w-40', 1.2) %></span>
+        <div class="relative flex items-start gap-5">
+          <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white text-pgn-vinho shadow-card"><%- svg('pessoas', 'h-7 w-7', 1.6) %></span>
+          <div>
+            <h2 class="font-titulo text-[1.5rem] font-bold text-pgn-grafite">Para quem é</h2>
+            <p class="mt-3 text-[1rem] leading-relaxed text-pgn-texto"><%= curso.publico %></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conteúdo programático -->
+      <div id="conteudo" data-revelar>
+        <span class="traco"></span>
+        <h2 class="titulo-secao mt-5">Conteúdo programático</h2>
+        <div class="mt-8 space-y-3" x-data="{ aberto: 0 }">
+          <% curso.modulos.forEach(function (m, idx) { %>
+          <div class="overflow-hidden rounded-xl border bg-white transition-all duration-300" :class="aberto === <%= idx %> ? 'border-pgn-vinho/40 shadow-card' : 'border-pgn-linha'">
+            <button type="button" @click="aberto = aberto === <%= idx %> ? null : <%= idx %>" class="flex w-full items-center gap-4 px-5 py-4 text-left" :aria-expanded="aberto === <%= idx %>">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg font-titulo text-[0.8rem] font-bold transition-colors" :class="aberto === <%= idx %> ? 'bg-pgn-vinho text-white' : 'bg-pgn-rosa-claro text-pgn-vinho'"><%= String(idx + 1).padStart(2, '0') %></span>
+              <span class="flex-1 font-titulo text-[0.98rem] font-semibold text-pgn-grafite">Módulo <%= idx + 1 %> – <%= m.titulo %></span>
+              <span class="text-pgn-vinho transition-transform duration-300" :class="aberto === <%= idx %> && 'rotate-180'"><%- svg('chevron-baixo', 'h-5 w-5', 2.2) %></span>
+            </button>
+            <div x-show="aberto === <%= idx %>" x-collapse.duration.400ms <% if (idx > 0) { %>x-cloak<% } %>>
+              <ul class="space-y-2.5 px-5 pb-5 pl-[4.5rem] text-[0.9rem] text-pgn-texto">
+                <% m.topicos.forEach(function (t) { %>
+                <li class="flex items-start gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-pgn-salmao"></span><%= t %></li>
+                <% }) %>
+              </ul>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+
+      <!-- Certificado -->
+      <div id="certificado" class="flex items-center gap-6 rounded-[1.5rem] border border-pgn-linha bg-white p-7 shadow-card" data-revelar>
+        <span class="relative grid h-20 w-20 shrink-0 place-items-center">
+          <span class="absolute inset-0 animate-girar-lento rounded-full border-2 border-dashed border-pgn-salmao/60"></span>
+          <span class="grid h-16 w-16 place-items-center rounded-full bg-pgn-rosa-claro text-pgn-vinho"><%- svg('certificado', 'h-8 w-8', 1.6) %></span>
+        </span>
+        <div>
+          <h2 class="font-titulo text-[1.3rem] font-bold text-pgn-vinho">Certificado</h2>
+          <p class="mt-1 text-[0.95rem] text-pgn-texto">Receba um certificado de conclusão da Gerencial PGN.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lateral: inscrição fixa -->
+    <aside class="lg:sticky lg:top-[140px] lg:self-start" id="inscricao">
+      <div class="overflow-hidden rounded-[1.5rem] border border-pgn-linha bg-white shadow-card-hover" data-revelar="direita">
+        <div class="relative overflow-hidden bg-pgn-grafite px-7 pb-7 pt-8 text-white">
+          <div class="absolute inset-0 opacity-50"><%- include('../ilustracoes/cenario-obra', { compacto: true }) %></div>
+          <div class="absolute inset-0 bg-gradient-to-b from-pgn-grafite/80 to-pgn-vinho-escuro/90"></div>
+          <div class="relative">
+            <span class="traco !bg-pgn-salmao"></span>
+            <p class="mt-4 font-titulo text-[1.45rem] font-bold leading-tight">Pronto para dominar <%= curso.slug === 'oracle-primavera-p6' ? 'o Primavera P6' : 'o planejamento' %>?</p>
+            <p class="mt-2 text-[0.88rem] text-white/75">Garanta a sua vaga e leve mais controle e previsibilidade para os seus projetos.</p>
+          </div>
+        </div>
+        <div class="p-7">
+          <%- include('../partials/form-lead', { interesse: 'curso:' + curso.slug, variante: 'curto', botao: 'Inscreva-se agora' }) %>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Outros cursos -->
+<section class="bg-pgn-nevoa py-20 pb-36">
+  <div class="mx-auto max-w-site px-6">
+    <div data-revelar>
+      <span class="traco"></span>
+      <h2 class="titulo-secao mt-5">Continue sua formação</h2>
+    </div>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <% outros.forEach(function (c, idx) { %><%- include('../partials/card-curso', { c, i: idx }) %><% }) %>
+      <div class="flex flex-col justify-center rounded-2xl border border-dashed border-pgn-vinho/30 bg-white/60 p-8" data-revelar style="--atraso: .24s">
+        <span class="text-pgn-vinho"><%- svg('lampada', 'h-9 w-9', 1.5) %></span>
+        <p class="mt-4 font-titulo text-[1.1rem] font-bold text-pgn-grafite">Dúvidas frequentes</p>
+        <div class="mt-4 space-y-3" x-data="{ f: null }">
+          <% faq.slice(0, 3).forEach(function (q, idx) { %>
+          <div>
+            <button type="button" @click="f = f === <%= idx %> ? null : <%= idx %>" class="flex w-full items-start justify-between gap-3 text-left text-[0.86rem] font-semibold text-pgn-grafite">
+              <%= q.pergunta %><span class="mt-0.5 shrink-0 text-pgn-vinho transition-transform" :class="f === <%= idx %> && 'rotate-45'"><%- svg('mais', 'h-4 w-4', 2.2) %></span>
+            </button>
+            <p x-show="f === <%= idx %>" x-collapse x-cloak class="pt-2 text-[0.82rem] leading-relaxed text-pgn-suave"><%= q.resposta %></p>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

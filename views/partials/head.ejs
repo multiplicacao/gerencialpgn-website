@@ -1,0 +1,45 @@
+<%
+  // Metadados: título/descrição/domínio vêm do registro do website no Big CRM (lib/website.js).
+  const tituloPagina = typeof titulo !== 'undefined' && titulo ? `${titulo} | ${site.titulo}` : `${site.titulo} – Planejamento, controle e resultados em obras e projetos`;
+  const descricaoPagina = typeof descricao !== 'undefined' && descricao ? descricao : site.descricao;
+  const urlCanonica = site.url + (typeof canonical !== 'undefined' && canonical ? canonical : '/');
+  const imagemPagina = typeof imagem !== 'undefined' && imagem ? (imagem.startsWith('http') ? imagem : site.url + imagem) : null;
+%><!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>document.documentElement.classList.add('js')</script>
+    <title><%= tituloPagina %></title>
+    <meta name="description" content="<%= descricaoPagina %>" />
+    <% if (typeof noindex !== 'undefined' && noindex) { %><meta name="robots" content="noindex, follow" /><% } %>
+    <link rel="canonical" href="<%= urlCanonica %>" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Blog <%= site.titulo %>" href="/feed.xml" />
+    <meta name="theme-color" content="#741112" />
+
+    <meta property="og:site_name" content="<%= site.titulo %>" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="<%= typeof ogType !== 'undefined' ? ogType : 'website' %>" />
+    <meta property="og:title" content="<%= typeof titulo !== 'undefined' && titulo ? titulo : site.titulo %>" />
+    <meta property="og:description" content="<%= descricaoPagina %>" />
+    <meta property="og:url" content="<%= urlCanonica %>" />
+    <% if (imagemPagina) { %>
+    <meta property="og:image" content="<%= imagemPagina %>" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="<%= imagemPagina %>" />
+    <% } else { %>
+    <meta name="twitter:card" content="summary" />
+    <% } %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css?v=<%= versaoCss %>" />
+
+    <%# site.js antes do Alpine: registra os componentes no evento alpine:init %>
+    <script defer src="/js/site.js?v=<%= versaoJs %>"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.14.1/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+    <script src="/js/rastreio.js" defer></script>
+  </head>

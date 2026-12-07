@@ -1,42 +1,88 @@
 # Mapa de navegação
 
-Descreve todas as páginas e rotas do sistema e como o usuário se move entre elas.
-
-> **Situação atual:** nenhuma página implementada ainda.
-
 ## Diagrama
 
 ```mermaid
 flowchart TD
-    A[Home] --> B[Página exemplo]
+    H[Home /] --> C[/cursos]
+    C --> C1[/cursos/oracle-primavera-p6]
+    C --> C2[/cursos/planejamento-de-obras-na-pratica]
+    C --> C3[/cursos/controle-de-prazos-custos-e-recursos]
+    H --> CO[/consultoria]
+    H --> ME[/mentoria]
+    H --> MA[/materiais]
+    H --> B[/blog]
+    B --> BA[/blog/:id-slug]
+    H --> CT[/contato]
+    CT -->|POST sem JS| OB[/contato/obrigado]
+    C1 & CO & ME & MA & CT -.->|form via fetch| API[(POST /contato → lead conta 10)]
+    H & B -.->|newsletter| NL[(POST /newsletter → lead conta 10)]
 ```
-
-_Substituir o diagrama acima pelo mapa real conforme as páginas forem criadas._
 
 ## Páginas e rotas
 
-| Rota / URL | Página | Acesso (público / logado / perfil) | Módulo | Arquivo |
+| Método | Rota | Página / resposta | Arquivo da rota | View |
 |---|---|---|---|---|
-| `/` | Home | Público | — | — |
+| GET | `/` | Home: banner com 3 slides, serviços, cursos, benefícios, consultoria/mentoria, materiais, últimos do blog, newsletter | `routes/inicio.js` | `paginas/inicio.ejs` |
+| GET | `/cursos` | Vitrine de cursos + in company | `routes/cursos.js` | `paginas/cursos.ejs` |
+| GET | `/cursos/:slug` | Página do curso com inscrição (404 se o slug não existir) | `routes/cursos.js` | `paginas/curso.ejs` |
+| GET | `/consultoria` | Método, entregas, formulário de diagnóstico | `routes/servicos.js` | `paginas/consultoria.ejs` |
+| GET | `/mentoria` | Formatos, jornada, formulário | `routes/servicos.js` | `paginas/mentoria.ejs` |
+| GET | `/materiais` | Materiais gratuitos com filtro por tipo; pedido pelo modal | `routes/materiais.js` | `paginas/materiais.ejs` |
+| GET | `/blog` | Capa do blog. Aceita `?q=` (busca, noindex), `?categoria=<id>-<slug>` e `?pagina=` | `routes/blog.js` | `blog/inicio.ejs` |
+| GET | `/blog/:id-slug` | Artigo. Slug diferente → 301 para a URL canônica | `routes/blog.js` | `blog/artigo.ejs` |
+| GET | `/artigo/:id-slug` | 301 → `/blog/:id-slug` (formato do saverr) | `routes/blog.js` | — |
+| GET | `/contato` | Formulário completo + FAQ. `?interesse=` pré-seleciona o assunto; `?utm_*` vai para os campos ocultos | `routes/contato.js` | `paginas/contato.ejs` |
+| POST | `/contato` | Grava lead. JSON quando `Accept: application/json`; senão 303 → obrigado ou re-render com erro | `routes/contato.js` | — |
+| POST | `/newsletter` | Grava lead (interesse `newsletter`) | `routes/contato.js` | — |
+| GET | `/contato/obrigado` | Confirmação (noindex) | `routes/contato.js` | `paginas/obrigado.ejs` |
+| POST | `/api/rastreio` | Pageview → `websites_visitas` (sempre 204) | `routes/rastreio.js` | — |
+| GET | `/midia/*` | Proxy das fotos do painel (só imagens) | `routes/midia.js` | — |
+| GET | `/robots.txt`, `/sitemap.xml`, `/feed.xml` | SEO | `routes/seo.js` | — |
+| * | qualquer outra | 404 | `app.js` | `erros/404.ejs` |
 
 ## Menus
 
-### Menu principal
-- _a definir_
+### Cabeçalho (`views/partials/header.ejs`)
 
-### Rodapé
-- _a definir_
+- Início · **Cursos** (mega menu com os 3 cursos + "Ver todos") · Consultoria · Mentoria · Materiais · Blog
+- Lupa: abre uma sobreposição de busca, que envia para `/blog?q=`
+- Botão **Fale conosco** → `/contato`
+- Mobile: menu hambúrguer em tela cheia, com os cursos como subitens
+- Barra de progresso de rolagem na base do cabeçalho (no artigo, mede a leitura do texto)
+
+### Rodapé (`views/partials/footer.ejs`)
+
+- Faixa "Vamos conversar sobre o seu projeto?" (oculta com `ocultarCta: true` em contato, obrigado, 404 e 500)
+- Colunas: marca e redes · Navegação · Cursos (+ in company → `/contato?interesse=in-company`) · Newsletter e contatos
+- Linha final: copyright, Feed RSS, Mapa do site, crédito Big CRM
+- Elementos globais: modal de pedido rápido (`abrir-lead`), botão flutuante de WhatsApp (se `EMPRESA_WHATSAPP` estiver definido) e voltar ao topo
 
 ## Fluxos principais
 
-Descrever passo a passo os caminhos mais importantes (ex.: contato, login, cadastro).
+### Inscrição em curso
 
-### Fluxo: _nome_
-1. _passo_
-2. _passo_
+1. `/cursos/:slug` → botão "Inscreva-se" rola até o formulário lateral (`#inscricao`).
+2. Envio via fetch → `POST /contato` com `interesse=curso:<slug>`.
+3. Sucesso: animação de confirmação no próprio formulário. O lead é criado ou reaproveitado na conta 10.
+4. "Tire suas dúvidas" abre o modal com o mesmo interesse.
+
+### Pedido de material
+
+1. `/materiais` → "Quero receber" dispara `abrir-lead` com `interesse=material:<slug>`.
+2. Modal com o formulário curto → `POST /contato`.
+
+### Contato sem JavaScript
+
+1. `POST /contato` normal → validação.
+2. Com erro: 422 e re-render de `/contato` com valores e mensagens.
+3. Sem erro: 303 → `/contato/obrigado?nome=&assunto=`.
 
 ## Redirecionamentos e erros
 
 | Origem | Destino | Motivo |
 |---|---|---|
-| — | — | — |
+| `/blog/:id-<slug errado>` | `/blog/:id-<slug>` (301) | Título editado no painel |
+| `/artigo/:idSlug` | `/blog/:idSlug` (301) | Compatibilidade com o formato do saverr |
+| `/blog?pagina=N` além do total | `/blog` | Página inexistente |
+| Erro interno | 500 (`erros/500.ejs`) | — |

@@ -1,0 +1,155 @@
+<%#
+  Cenas do lado direito do banner da home, uma por slide (lib/conteudo/site.js → cena):
+    gantt  cronograma de barras em vidro + selos flutuantes
+    p6     janela do Primavera P6 com tabela de atividades e Gantt com dependências
+    kpi    painel com curva S (previsto x realizado) e índices de desempenho
+  Recebe `cena` e `indice`. As barras crescem quando o slide fica ativo (classe gantt-ativo).
+%>
+<% if (cena === 'gantt') { %>
+<%
+  const linhas = [
+    { nome: 'Fundações', ini: 0, dur: 22, cor: 'bg-pgn-salmao' },
+    { nome: 'Estrutura', ini: 14, dur: 34, cor: 'bg-[#f19a8e]' },
+    { nome: 'Alvenaria', ini: 36, dur: 24, cor: 'bg-pgn-rosa' },
+    { nome: 'Instalações', ini: 44, dur: 30, cor: 'bg-pgn-vinho-medio', critico: true },
+    { nome: 'Esquadrias', ini: 60, dur: 18, cor: 'bg-pgn-salmao' },
+    { nome: 'Acabamento', ini: 68, dur: 28, cor: 'bg-[#f19a8e]' },
+  ];
+%>
+<div class="relative">
+  <div class="w-[470px] rounded-2xl border border-white/20 bg-white/[.08] p-5 shadow-[0_30px_80px_-20px_rgba(0,0,0,.6)] backdrop-blur-xl">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="h-2.5 w-2.5 rounded-full bg-pgn-salmao"></span><span class="h-2.5 w-2.5 rounded-full bg-white/30"></span><span class="h-2.5 w-2.5 rounded-full bg-white/30"></span>
+        <span class="ml-2 text-[0.72rem] font-semibold text-white/80">Cronograma · Edifício Residencial</span>
+      </div>
+      <span class="rounded-md bg-white/10 px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider text-white/70">Linha de base</span>
+    </div>
+    <div class="mt-4 grid grid-cols-[86px_1fr] gap-x-3 text-[0.62rem] text-white/50">
+      <span></span>
+      <div class="grid grid-cols-6 border-b border-white/10 pb-1.5"><span>JAN</span><span>FEV</span><span>MAR</span><span>ABR</span><span>MAI</span><span>JUN</span></div>
+    </div>
+    <div class="relative mt-2 space-y-2.5">
+      <div class="pointer-events-none absolute bottom-0 left-[98px] right-0 top-0 grid grid-cols-6">
+        <% for (let i = 0; i < 6; i++) { %><span class="border-l border-white/[.06]"></span><% } %>
+      </div>
+      <!-- Linha "hoje" -->
+      <div class="anima-linha-hoje pointer-events-none absolute -bottom-1 -top-1 z-10" style="left: calc(98px + (100% - 98px) * .52)">
+        <span class="absolute -top-4 left-1/2 -translate-x-1/2 rounded bg-pgn-salmao px-1.5 py-px text-[0.55rem] font-bold text-pgn-vinho-profundo">HOJE</span>
+        <span class="block h-full w-px border-l border-dashed border-pgn-salmao"></span>
+      </div>
+      <% linhas.forEach(function (l, i) { %>
+      <div class="grid grid-cols-[86px_1fr] items-center gap-x-3">
+        <span class="truncate text-[0.7rem] font-medium text-white/80"><%= l.nome %></span>
+        <div class="relative h-[14px]">
+          <span class="gantt-barra absolute inset-y-0 rounded-full <%= l.cor %> <%= l.critico ? 'ring-2 ring-pgn-salmao/60' : '' %>" style="left: <%= l.ini %>%; width: <%= l.dur %>%; --atraso: <%= (0.35 + i * 0.14).toFixed(2) %>s"></span>
+        </div>
+      </div>
+      <% }) %>
+      <div class="grid grid-cols-[86px_1fr] items-center gap-x-3">
+        <span class="text-[0.7rem] font-semibold text-pgn-salmao">Entrega</span>
+        <div class="relative h-[14px]"><span class="absolute top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 bg-pgn-salmao shadow-[0_0_12px_rgba(232,120,124,.9)]" style="left: 95%"></span></div>
+      </div>
+    </div>
+  </div>
+  <!-- Selos flutuantes -->
+  <div class="absolute -bottom-10 -left-16 flex animate-flutuar items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-2xl">
+    <span class="relative grid h-11 w-11 place-items-center">
+      <svg viewBox="0 0 44 44" class="absolute inset-0 -rotate-90"><circle cx="22" cy="22" r="18" fill="none" stroke="#fbeceb" stroke-width="5"/><circle cx="22" cy="22" r="18" fill="none" stroke="#741112" stroke-width="5" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="36" class="traco-desenho" style="--comprimento:113"/></svg>
+      <span class="text-[0.62rem] font-bold text-pgn-vinho">68%</span>
+    </span>
+    <span><span class="block text-[0.62rem] font-medium uppercase tracking-wider text-pgn-suave">Avanço físico</span><span class="block font-titulo text-[0.9rem] font-bold text-pgn-grafite">No prazo</span></span>
+  </div>
+  <div class="absolute -right-6 -top-6 flex animate-flutuar-lento items-center gap-2 rounded-xl bg-pgn-vinho px-3.5 py-2.5 text-white shadow-vinho" style="animation-delay: -3s">
+    <%- svg('caminho', 'h-4 w-4', 2) %><span class="text-[0.72rem] font-semibold">Caminho crítico validado</span>
+  </div>
+</div>
+
+<% } else if (cena === 'p6') { %>
+<%
+  const atividades = [
+    { id: 'A1000', nome: 'Mobilização do canteiro', dur: '10d', ini: 0, w: 14 },
+    { id: 'A1010', nome: 'Escavação e fundações', dur: '28d', ini: 12, w: 26 },
+    { id: 'A1020', nome: 'Estrutura de concreto', dur: '45d', ini: 34, w: 34, critico: true },
+    { id: 'A1030', nome: 'Instalações prediais', dur: '32d', ini: 56, w: 26, critico: true },
+    { id: 'A1040', nome: 'Acabamentos', dur: '30d', ini: 70, w: 24 },
+  ];
+%>
+<div class="relative">
+  <div class="w-[500px] overflow-hidden rounded-2xl border border-white/15 bg-[#f7f4f2] shadow-[0_30px_80px_-20px_rgba(0,0,0,.65)]">
+    <div class="flex items-center gap-2 bg-pgn-grafite px-4 py-2.5">
+      <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f57]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#febc2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#28c840]"></span>
+      <span class="ml-3 text-[0.7rem] font-medium text-white/70">Primavera P6 · Atividades · OBRA-2027</span>
+    </div>
+    <div class="flex gap-3 border-b border-pgn-linha bg-white px-4 py-2 text-[0.6rem] font-semibold text-pgn-suave">
+      <span class="text-pgn-vinho">Atividades</span><span>Recursos</span><span>Relacionamentos</span><span>Custos</span>
+    </div>
+    <div class="grid grid-cols-[minmax(0,1fr)_200px]">
+      <div class="border-r border-pgn-linha bg-white">
+        <div class="grid grid-cols-[46px_1fr_30px] gap-2 border-b border-pgn-linha px-3 py-1.5 text-[0.55rem] font-bold uppercase text-pgn-suave"><span>ID</span><span>Atividade</span><span>Dur.</span></div>
+        <% atividades.forEach(function (a) { %>
+        <div class="grid h-8 grid-cols-[46px_1fr_30px] items-center gap-2 border-b border-pgn-linha/70 px-3 text-[0.62rem] <%= a.critico ? 'text-pgn-vinho' : 'text-pgn-texto' %>">
+          <span class="font-mono"><%= a.id %></span><span class="truncate font-medium"><%= a.nome %></span><span><%= a.dur %></span>
+        </div>
+        <% }) %>
+      </div>
+      <div class="relative bg-[#fbf9f8]">
+        <div class="grid h-[25px] grid-cols-4 border-b border-pgn-linha text-center text-[0.52rem] font-bold text-pgn-suave"><span class="pt-1.5">T1</span><span class="pt-1.5">T2</span><span class="pt-1.5">T3</span><span class="pt-1.5">T4</span></div>
+        <% atividades.forEach(function (a, i) { %>
+        <div class="relative h-8 border-b border-pgn-linha/70">
+          <span class="gantt-barra absolute top-1/2 h-3 -translate-y-1/2 rounded-sm <%= a.critico ? 'bg-pgn-vinho' : 'bg-[#6aa0d8]' %>" style="left: <%= a.ini %>%; width: <%= a.w %>%; --atraso: <%= (0.3 + i * 0.16).toFixed(2) %>s"></span>
+        </div>
+        <% }) %>
+        <!-- Dependências (fim-início) -->
+        <svg class="pointer-events-none absolute inset-x-0 bottom-0 top-[25px] h-[160px] w-full" viewBox="0 0 200 160" preserveAspectRatio="none" fill="none" stroke="#2c2f35" stroke-width="1" stroke-opacity=".55">
+          <path d="M28 16h4v32h-8" class="traco-desenho" style="--comprimento:60; --atraso:1s"/>
+          <path d="M76 48h4v32h-12" class="traco-desenho" style="--comprimento:60; --atraso:1.2s"/>
+          <path d="M136 80h4v32h-28" class="traco-desenho" style="--comprimento:70; --atraso:1.4s"/>
+          <path d="M164 112h4v32h-28" class="traco-desenho" style="--comprimento:70; --atraso:1.6s"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="absolute -bottom-7 -left-10 flex animate-flutuar items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-2xl">
+    <span class="grid h-10 w-10 place-items-center rounded-xl bg-pgn-rosa-claro text-pgn-vinho"><%- svg('cronograma', 'h-5 w-5') %></span>
+    <span><span class="block text-[0.62rem] font-medium uppercase tracking-wider text-pgn-suave">Folga total</span><span class="block font-titulo text-[0.9rem] font-bold text-pgn-grafite">0 dias · Crítica</span></span>
+  </div>
+  <div class="absolute -right-5 -top-6 flex animate-flutuar-lento items-center gap-2 rounded-xl bg-white px-3.5 py-2.5 shadow-2xl" style="animation-delay: -2s">
+    <span class="h-2 w-2 rounded-full bg-[#28c840]"></span><span class="text-[0.72rem] font-semibold text-pgn-grafite">Cronograma calculado (F9)</span>
+  </div>
+</div>
+
+<% } else { %>
+<div class="relative">
+  <div class="w-[470px] rounded-2xl border border-white/20 bg-white/[.08] p-6 shadow-[0_30px_80px_-20px_rgba(0,0,0,.6)] backdrop-blur-xl">
+    <div class="flex items-center justify-between">
+      <span class="text-[0.72rem] font-semibold text-white/80">Curva S · Previsto x Realizado</span>
+      <span class="flex gap-3 text-[0.6rem] text-white/60">
+        <span class="flex items-center gap-1"><span class="h-0.5 w-4 border-t-2 border-dashed border-white/60"></span>Previsto</span>
+        <span class="flex items-center gap-1"><span class="h-0.5 w-4 bg-pgn-salmao"></span>Realizado</span>
+      </span>
+    </div>
+    <svg viewBox="0 0 420 170" class="mt-4 w-full" fill="none">
+      <g stroke="#fff" stroke-opacity=".08"><path d="M0 34h420M0 68h420M0 102h420M0 136h420"/></g>
+      <path d="M0 165C80 162 120 150 170 110S260 30 320 15 400 6 420 5" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="5 6" />
+      <path d="M0 165C80 163 125 152 172 114S240 52 262 44" stroke="#e8787c" stroke-width="3.2" stroke-linecap="round" class="traco-desenho" style="--comprimento:330; --atraso:.3s" />
+      <circle cx="262" cy="44" r="6" fill="#e8787c" class="anima-piscar" />
+      <path d="M0 165C80 163 125 152 172 114S240 52 262 44V170H0z" fill="url(#areaS)" opacity=".5" />
+      <defs><linearGradient id="areaS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8787c" stop-opacity=".5"/><stop offset="1" stop-color="#e8787c" stop-opacity="0"/></linearGradient></defs>
+    </svg>
+    <div class="mt-4 grid grid-cols-3 gap-3">
+      <div class="rounded-xl bg-white/10 p-3"><span class="block text-[0.58rem] uppercase tracking-wider text-white/55">IDP (prazo)</span><span class="font-titulo text-xl font-bold text-white">1,04</span></div>
+      <div class="rounded-xl bg-white/10 p-3"><span class="block text-[0.58rem] uppercase tracking-wider text-white/55">IDC (custo)</span><span class="font-titulo text-xl font-bold text-white">0,98</span></div>
+      <div class="rounded-xl bg-pgn-salmao/90 p-3"><span class="block text-[0.58rem] uppercase tracking-wider text-pgn-vinho-profundo/70">Avanço</span><span class="font-titulo text-xl font-bold text-pgn-vinho-profundo">62%</span></div>
+    </div>
+  </div>
+  <div class="absolute -left-14 top-10 animate-flutuar rounded-2xl bg-white p-4 shadow-2xl">
+    <span class="block text-[0.62rem] font-medium uppercase tracking-wider text-pgn-suave">Histograma</span>
+    <div class="mt-2 flex h-14 items-end gap-1.5">
+      <% [35, 55, 80, 100, 85, 60, 40].forEach(function (h, i) { %>
+      <span class="gantt-coluna w-3 rounded-t bg-pgn-vinho" style="height: <%= h %>%; --atraso: <%= (0.4 + i * 0.1).toFixed(1) %>s; opacity: <%= 0.45 + h / 200 %>"></span>
+      <% }) %>
+    </div>
+  </div>
+</div>
+<% } %>

@@ -1,5 +1,14 @@
 # CLAUDE.md
 
+## Projeto
+
+Site da Gerencial PGN: Node.js + Express + EJS + Tailwind + Alpine, conectado ao MySQL do Big CRM. Mesma arquitetura do `../saverr-website`.
+
+- Conta do site, rastreio e leads: **10** (`CRM_CONTA`). Blog: notícias da conta **6** (`BLOG_CONTA`).
+- `npm run dev` (Tailwind em watch + node --watch), `npm run build` (gera `public/css/style.css`, ignorado no Git).
+- Tabelas do Big CRM pertencem ao `../bigcrm-painel`: não criar migrations aqui. Nomes com erro de grafia herdados (`cada_cadastro`, `obsevacao`) devem ser mantidos.
+- Código e textos em português. Visão completa em `docs/README.md`.
+
 ## Documentação obrigatória
 
 Sempre que algo novo for criado ou alterado (módulo, função, rota, página, tabela, campo, migration), a documentação em `docs/` deve ser atualizada **na mesma tarefa**:

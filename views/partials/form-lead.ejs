@@ -1,0 +1,118 @@
+<%#
+  Formulário de lead reutilizável (POST /contato → lead na conta 10 do Big CRM).
+  Enviado via fetch pelo componente Alpine `formLead` (public/js/site.js); sem JS faz POST normal.
+  Parâmetros:
+    interesse  valor fixo do interesse (ex.: 'curso:oracle-primavera-p6'); vazio = mostra o select
+    interesseDinamico  expressão Alpine para o interesse (usado no modal)
+    variante   'completo' (padrão) ou 'curto' (nome, e-mail, WhatsApp)
+    botao      texto do botão (padrão 'Enviar')
+    escuro     true em fundos escuros
+    valores, erros  (só na página /contato, quando o envio sem JS volta com erro)
+%>
+<%
+  const fInteresse = typeof interesse !== 'undefined' ? interesse : '';
+  const fDinamico = typeof interesseDinamico !== 'undefined' ? interesseDinamico : '';
+  const fVariante = typeof variante !== 'undefined' ? variante : 'completo';
+  const fBotao = typeof botao !== 'undefined' ? botao : 'Enviar';
+  const fEscuro = typeof escuro !== 'undefined' && escuro;
+  const fValores = typeof valores !== 'undefined' && valores ? valores : {};
+  const fErros = typeof erros !== 'undefined' && erros ? erros : {};
+  const fId = 'f' + Math.random().toString(36).slice(2, 8);
+  const rot = fEscuro ? 'rotulo !text-white/85' : 'rotulo';
+  const grupos = [...new Set(interesses.map((i) => i.grupo))];
+%>
+<div x-data="formLead" class="relative">
+  <!-- Sucesso -->
+  <div x-show="sucesso" x-cloak x-transition:enter="transition duration-500 ease-out" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" class="py-8 text-center">
+    <span class="relative mx-auto grid h-20 w-20 place-items-center">
+      <span class="absolute inset-0 animate-pulso rounded-full bg-pgn-salmao/40"></span>
+      <span class="relative grid h-20 w-20 place-items-center rounded-full bg-pgn-vinho text-white shadow-vinho">
+        <svg viewBox="0 0 24 24" class="h-9 w-9 fill-none stroke-current" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" style="stroke-dasharray:30;stroke-dashoffset:30;animation:desenhar .7s .2s ease-out forwards"/></svg>
+      </span>
+    </span>
+    <p class="mt-6 font-titulo text-2xl font-bold <%= fEscuro ? 'text-white' : 'text-pgn-grafite' %>">Recebemos seu contato<span x-text="nome ? ', ' + nome : ''"></span>!</p>
+    <p class="mx-auto mt-2 max-w-sm text-[0.92rem] <%= fEscuro ? 'text-white/70' : 'text-pgn-suave' %>">Nossa equipe vai falar com você em breve pelo WhatsApp ou e-mail informado.</p>
+  </div>
+
+  <form x-show="!sucesso" action="/contato" method="post" @submit.prevent="enviar($el)" novalidate class="grid gap-4 sm:grid-cols-2">
+    <input type="hidden" name="origem" value="<%= caminho %>" />
+    <% if (fDinamico) { %>
+    <input type="hidden" name="interesse" :value="<%= fDinamico %>" />
+    <% } else if (fInteresse) { %>
+    <input type="hidden" name="interesse" value="<%= fInteresse %>" />
+    <% } %>
+    <% ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { %>
+    <input type="hidden" name="<%= k %>" value="<%= fValores[k] || '' %>" data-utm="<%= k %>" />
+    <% }) %>
+    <!-- Campo-isca para robôs -->
+    <div class="absolute -left-[9999px]" aria-hidden="true"><label>Site <input type="text" name="site" tabindex="-1" autocomplete="off" /></label></div>
+
+    <div class="sm:col-span-2">
+      <label for="<%= fId %>-nome" class="<%= rot %>">Nome completo</label>
+      <input id="<%= fId %>-nome" name="nome" type="text" autocomplete="name" required value="<%= fValores.nome || '' %>" class="campo" placeholder="Como podemos te chamar?" />
+      <p class="erro-campo <%= fEscuro ? '!text-pgn-rosa' : '' %>" x-show="erros.nome" x-text="erros.nome" x-cloak></p>
+      <% if (fErros.nome) { %><p class="erro-campo" x-show="false"><%= fErros.nome %></p><% } %>
+    </div>
+    <div>
+      <label for="<%= fId %>-email" class="<%= rot %>">E-mail</label>
+      <input id="<%= fId %>-email" name="email" type="email" autocomplete="email" required value="<%= fValores.email || '' %>" class="campo" placeholder="seu@email.com" />
+      <p class="erro-campo <%= fEscuro ? '!text-pgn-rosa' : '' %>" x-show="erros.email" x-text="erros.email" x-cloak></p>
+      <% if (fErros.email) { %><p class="erro-campo" x-show="false"><%= fErros.email %></p><% } %>
+    </div>
+    <div>
+      <label for="<%= fId %>-whatsapp" class="<%= rot %>">WhatsApp</label>
+      <input id="<%= fId %>-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required value="<%= fValores.whatsapp || '' %>" class="campo" placeholder="(31) 99999-9999" @input="mascararTelefone($event)" />
+      <p class="erro-campo <%= fEscuro ? '!text-pgn-rosa' : '' %>" x-show="erros.whatsapp" x-text="erros.whatsapp" x-cloak></p>
+      <% if (fErros.whatsapp) { %><p class="erro-campo" x-show="false"><%= fErros.whatsapp %></p><% } %>
+    </div>
+
+    <% if (fVariante === 'completo') { %>
+    <div>
+      <label for="<%= fId %>-empresa" class="<%= rot %>">Empresa <span class="font-normal opacity-60">(opcional)</span></label>
+      <input id="<%= fId %>-empresa" name="empresa" type="text" autocomplete="organization" value="<%= fValores.empresa || '' %>" class="campo" placeholder="Onde você trabalha" />
+    </div>
+    <div>
+      <label for="<%= fId %>-perfil" class="<%= rot %>">Seu perfil <span class="font-normal opacity-60">(opcional)</span></label>
+      <select id="<%= fId %>-perfil" name="perfil" class="campo">
+        <option value="">Selecione</option>
+        <% perfis.forEach(function (p) { %><option <%= fValores.perfil === p ? 'selected' : '' %>><%= p %></option><% }) %>
+      </select>
+    </div>
+    <% if (!fInteresse && !fDinamico) { %>
+    <div class="sm:col-span-2">
+      <label for="<%= fId %>-interesse" class="<%= rot %>">Assunto</label>
+      <select id="<%= fId %>-interesse" name="interesse" class="campo">
+        <% grupos.forEach(function (g) { %>
+        <optgroup label="<%= g %>">
+          <% interesses.filter((i) => i.grupo === g).forEach(function (i) { %>
+          <option value="<%= i.valor %>" <%= fValores.interesse === i.valor ? 'selected' : '' %>><%= i.rotulo %></option>
+          <% }) %>
+        </optgroup>
+        <% }) %>
+      </select>
+    </div>
+    <% } %>
+    <div class="sm:col-span-2">
+      <label for="<%= fId %>-mensagem" class="<%= rot %>">Mensagem <span class="font-normal opacity-60">(opcional)</span></label>
+      <textarea id="<%= fId %>-mensagem" name="mensagem" rows="4" class="campo resize-none" placeholder="Conte um pouco sobre o seu projeto ou dúvida"><%= fValores.mensagem || '' %></textarea>
+    </div>
+    <% } %>
+
+    <label class="flex cursor-pointer items-start gap-3 text-[0.8rem] leading-relaxed sm:col-span-2 <%= fEscuro ? 'text-white/70' : 'text-pgn-suave' %>">
+      <input type="checkbox" name="consentimento" value="sim" class="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#741112]" <%= fValores.consentimento ? 'checked' : '' %> />
+      Autorizo a Gerencial PGN a entrar em contato comigo por WhatsApp e e-mail sobre este assunto.
+    </label>
+    <p class="erro-campo -mt-2 sm:col-span-2 <%= fEscuro ? '!text-pgn-rosa' : '' %>" x-show="erros.consentimento" x-text="erros.consentimento" x-cloak></p>
+    <% if (fErros.consentimento) { %><p class="erro-campo -mt-2 sm:col-span-2" x-show="false"><%= fErros.consentimento %></p><% } %>
+
+    <p class="rounded-xl bg-pgn-rosa-claro px-4 py-3 text-[0.85rem] font-medium text-pgn-vinho sm:col-span-2" x-show="erro" x-text="erro" x-cloak></p>
+
+    <button type="submit" class="botao-primario w-full !py-4 sm:col-span-2" :disabled="enviando" :class="enviando && 'opacity-80 pointer-events-none'">
+      <span x-show="!enviando" class="inline-flex items-center gap-2.5"><%= fBotao %> <%- svg('seta', 'seta', 2.2) %></span>
+      <span x-show="enviando" x-cloak class="inline-flex items-center gap-2.5">
+        <svg class="h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".25" stroke-width="3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        Enviando…
+      </span>
+    </button>
+  </form>
+</div>

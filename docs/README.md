@@ -1,31 +1,99 @@
 # Documentação — Gerencial PGN Website
 
-Esta pasta guarda a documentação técnica do sistema. Ela **é versionada no Git**, mas **não pode ser publicada no servidor web** (veja [Deploy](#deploy)).
+Site institucional da Gerencial PGN (cursos, consultoria, mentoria, materiais e blog sobre planejamento e controle de obras com Oracle Primavera P6), conectado ao banco do **Big CRM**.
 
-> **Situação atual (2026-12-06):** o repositório ainda não tem código-fonte. Os arquivos abaixo são modelos e devem ser preenchidos conforme o sistema for criado.
+Esta pasta é **versionada no Git**, mas **não vai para o servidor web**: está em `.dockerignore` (ver [Deploy](#deploy)).
 
 ## Índice
 
 | Documento | Conteúdo |
 |---|---|
-| [mapa-de-navegacao.md](mapa-de-navegacao.md) | Páginas, rotas, menus e fluxos de navegação |
-| [arquitetura-banco-de-dados.md](arquitetura-banco-de-dados.md) | Tabelas, campos, relacionamentos, índices e migrations |
-| [modulos/](modulos/README.md) | Um arquivo por módulo, com cada função documentada |
+| [mapa-de-navegacao.md](mapa-de-navegacao.md) | Páginas, rotas, menus e fluxos |
+| [arquitetura-banco-de-dados.md](arquitetura-banco-de-dados.md) | Tabelas do Big CRM lidas e gravadas pelo site |
+| [modulos/](modulos/README.md) | Um arquivo por módulo, com cada função |
 
-## Visão geral do sistema
+## Visão geral
 
-- **Objetivo:** _a definir_
-- **Stack:** _a definir (linguagem, framework, banco, hospedagem)_
-- **Estrutura de pastas:** _a definir_
+- **Stack:** Node.js 20+ · Express 4 · EJS · Tailwind CSS 3 (build para `public/css/style.css`) · Alpine.js 3 + plugin Collapse (CDN) · MySQL (`mysql2`) · `sanitize-html`.
+- **Mesma arquitetura do `saverr-website`**, com estas diferenças:
+  - conta do site e dos leads: **10** (`CRM_CONTA`);
+  - blog com as notícias da conta **6** (`BLOG_CONTA`), em `/blog`;
+  - o website é encontrado pela conta (não precisa de `WEBSITE_ID`);
+  - o texto das notícias é HTML do editor rico do painel, sanitizado de novo ao exibir.
+- **Sem login.** Os formulários gravam lead no Big CRM, e o rastreio grava pageviews.
+
+## Estrutura de pastas
+
+```
+app.js                 Express: locals, middlewares e rotas
+db.js                  pool MySQL do Big CRM
+lib/                   regras e acesso a dados
+  website.js           registro do site (tabela websites)
+  noticias.js          blog (ferramenta_noticias)
+  leads.js             formulários → crm_leads / crm_negocios
+  midia.js             URLs das fotos do painel → /midia
+  empresa.js           contatos e redes (variáveis de ambiente)
+  icones.js            ícones SVG
+  conteudo/            textos fixos: cursos, materiais, home/serviços
+routes/                uma rota por arquivo (ver mapa de navegação)
+views/
+  partials/            head, header, footer, logo, cards, formulários
+  ilustracoes/         cenas SVG animadas (obra, Gantt, capas de curso)
+  paginas/             home, cursos, consultoria, mentoria, materiais, contato
+  blog/                capa e artigo
+  erros/               404 e 500
+public/js/site.js      componentes Alpine e animações
+public/js/rastreio.js  pageviews → /api/rastreio
+src/input.css          fonte do Tailwind (design system)
+tailwind.config.js     paleta pgn-* (vinho #741112)
+```
+
+## Variáveis de ambiente
+
+Ver `.env.example`. Principais:
+
+| Variável | Padrão | Uso |
+|---|---|---|
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME` | — | MySQL do Big CRM |
+| `CRM_CONTA` | `10` | Conta do site, rastreio e leads |
+| `WEBSITE_ID` | vazio | Id em `websites`; vazio = primeiro website da conta |
+| `BLOG_CONTA` | `6` | Conta das notícias do blog |
+| `BLOG_WEBSITE` | vazio | Filtra notícias por `ferramenta_noticias.website` |
+| `BLOG_SO_PUBLICADAS` | `0` | `1` = só notícias com `publicar_blog = 1` |
+| `LEAD_FUNIL`, `LEAD_ETAPA` | vazio | Se os dois estiverem definidos, cada formulário também abre um negócio |
+| `PAINEL_URL` | `https://painel.bigcrm.app.br` | Origem das fotos (proxy `/midia`) |
+| `EMPRESA_EMAIL`, `EMPRESA_WHATSAPP`, `EMPRESA_LINKEDIN`, `EMPRESA_YOUTUBE`, `EMPRESA_INSTAGRAM` | vazio | Contatos exibidos (vazio = oculto) |
+
+## Rodar localmente
+
+```bash
+npm install
+cp .env.example .env   # preencher DB_*
+npm run dev            # Tailwind em watch + node --watch
+```
+
+Sem banco, o site continua no ar: usa título e descrição padrão, mostra o blog vazio e os formulários respondem com erro 503.
+
+## Design e animações
+
+- Paleta `pgn-*` em `tailwind.config.js`, com componentes (`.botao-primario`, `.cartao`, `.campo`, `.artigo-conteudo` etc.) em `src/input.css`.
+- Fontes: Sora (títulos) e Inter (texto).
+- Animações (todas respeitam `prefers-reduced-motion`):
+  - `data-revelar`: elementos que aparecem ao rolar;
+  - `data-gantt` e `.gantt-barra`: barras de cronograma que crescem;
+  - `data-desenhar` e `.traco-desenho`: linhas SVG que se desenham;
+  - `data-inclinar`: efeito 3D que segue o mouse;
+  - `data-parallax`: parallax;
+  - `data-contador`: números que contam até o valor;
+  - guindastes animados em `views/ilustracoes/cenario-obra.ejs`.
+- Imagens: as capas são ilustrações SVG. Para usar foto, preencha `imagem` em `lib/conteudo/cursos.js`.
 
 ## Convenções
 
-- Escrever em português.
-- Um arquivo por módulo em `docs/modulos/<nome-do-modulo>.md`, a partir de [modulos/_template-modulo.md](modulos/_template-modulo.md).
-- Toda função, rota, tabela ou página nova deve ser documentada **no mesmo commit** que a cria.
-- Manter o índice de módulos ([modulos/README.md](modulos/README.md)) atualizado.
-- Ao alterar ou remover algo, atualizar ou remover a documentação correspondente.
+- Escrever em português, inclusive os nomes de funções e variáveis.
+- Toda função, rota, tabela ou página nova é documentada **no mesmo commit** (ver `CLAUDE.md`).
+- Um arquivo por módulo em `docs/modulos/`, a partir de [modulos/_template-modulo.md](modulos/_template-modulo.md).
 
 ## Deploy
 
-A pasta `docs/` vai para o Git, mas **deve ser excluída** de qualquer envio ao servidor web (FTP, rsync, pipeline de CI/CD, build, imagem Docker etc.). Por segurança, `docs/.htaccess` bloqueia o acesso caso a pasta seja enviada por engano para um servidor Apache.
+Docker (`Dockerfile`), igual ao saverr-website no EasyPanel: `npm ci` → `npm run build` → `npm prune --omit=dev` → `node app.js`. O `.dockerignore` exclui `docs/` e `CLAUDE.md`. Qualquer outro processo de deploy precisa manter essa exclusão.

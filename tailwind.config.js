@@ -1,0 +1,65 @@
+/** @type {import('tailwindcss').Config} */
+// Paleta tirada do layout da Gerencial PGN: vinho da marca (#741112) nos botões e faixas,
+// salmão das barras do cronograma nos destaques, grafite nas faixas escuras e off-white nos fundos.
+module.exports = {
+  content: ['./views/**/*.ejs', './public/js/**/*.js', './routes/**/*.js', './lib/**/*.js'],
+  theme: {
+    container: { center: true, padding: '1.5rem', screens: { '2xl': '1240px' } },
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        titulo: ['Sora', 'Inter', 'system-ui', 'sans-serif'],
+      },
+      colors: {
+        pgn: {
+          vinho: '#741112',
+          'vinho-medio': '#8e1c1e',
+          'vinho-escuro': '#4f0b0c',
+          'vinho-profundo': '#2a0607',
+          salmao: '#e8787c',
+          rosa: '#f4b6b3',
+          'rosa-claro': '#fbeceb',
+          grafite: '#1d1f23',
+          chumbo: '#2c2f35',
+          texto: '#3d4046',
+          suave: '#767a82',
+          linha: '#e9e4e2',
+          nevoa: '#f6f3f1',
+          creme: '#fbf8f6',
+        },
+      },
+      maxWidth: { site: '1240px' },
+      boxShadow: {
+        card: '0 1px 2px rgba(42,6,7,.04), 0 10px 30px -14px rgba(42,6,7,.22)',
+        'card-hover': '0 2px 6px rgba(42,6,7,.06), 0 28px 50px -20px rgba(42,6,7,.38)',
+        vinho: '0 14px 30px -12px rgba(116,17,18,.55)',
+      },
+      keyframes: {
+        flutuar: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } },
+        brilho: { '0%': { transform: 'translateX(-120%) skewX(-20deg)' }, '100%': { transform: 'translateX(220%) skewX(-20deg)' } },
+        girar: { to: { transform: 'rotate(360deg)' } },
+        pendulo: { '0%,100%': { transform: 'rotate(-7deg)' }, '50%': { transform: 'rotate(7deg)' } },
+        lanca: { '0%,100%': { transform: 'rotate(-3deg)' }, '50%': { transform: 'rotate(4deg)' } },
+        cabo: { '0%,100%': { transform: 'scaleY(1)' }, '50%': { transform: 'scaleY(1.35)' } },
+        barra: { from: { transform: 'scaleX(0)' }, to: { transform: 'scaleX(1)' } },
+        letreiro: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+        pulso: { '0%': { transform: 'scale(.9)', opacity: '.7' }, '100%': { transform: 'scale(2.2)', opacity: '0' } },
+        progresso: { from: { transform: 'scaleX(0)' }, to: { transform: 'scaleX(1)' } },
+        zoom: { from: { transform: 'scale(1)' }, to: { transform: 'scale(1.08)' } },
+      },
+      animation: {
+        flutuar: 'flutuar 6s ease-in-out infinite',
+        'flutuar-lento': 'flutuar 9s ease-in-out infinite',
+        brilho: 'brilho 2.8s ease-in-out infinite',
+        'girar-lento': 'girar 40s linear infinite',
+        pendulo: 'pendulo 5s ease-in-out infinite',
+        lanca: 'lanca 14s ease-in-out infinite',
+        cabo: 'cabo 7s ease-in-out infinite',
+        letreiro: 'letreiro 38s linear infinite',
+        pulso: 'pulso 2.4s cubic-bezier(.2,.7,.2,1) infinite',
+        zoom: 'zoom 18s ease-out both',
+      },
+    },
+  },
+  plugins: [],
+};

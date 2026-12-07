@@ -1,0 +1,81 @@
+<%#
+  Capa ilustrada do curso (aspecto livre, preenche o contêiner). `capa`: 'p6' | 'obra' | 'tubos'.
+  `uid` evita ids repetidos de gradiente quando há várias capas na página.
+%>
+<% const u = (typeof uid !== 'undefined' ? uid : capa) + Math.random().toString(36).slice(2, 6); %>
+<% if (capa === 'p6') { %>
+<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 h-full w-full" aria-hidden="true">
+  <defs>
+    <linearGradient id="fp6<%= u %>" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e1dc"/><stop offset="1" stop-color="#b9a79c"/></linearGradient>
+    <linearGradient id="mesa<%= u %>" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a55"/><stop offset="1" stop-color="#5a4334"/></linearGradient>
+    <linearGradient id="tela<%= u %>" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef1f4"/></linearGradient>
+  </defs>
+  <rect width="400" height="250" fill="url(#fp6<%= u %>)"/>
+  <circle cx="330" cy="40" r="120" fill="#fff" opacity=".35"/>
+  <rect y="182" width="400" height="68" fill="url(#mesa<%= u %>)"/>
+  <!-- notebook -->
+  <g transform="translate(92 38) skewX(-6)">
+    <rect width="230" height="146" rx="8" fill="#26282c"/>
+    <rect x="8" y="8" width="214" height="128" rx="3" fill="url(#tela<%= u %>)"/>
+    <rect x="8" y="8" width="214" height="12" fill="#3a3d43"/>
+    <g fill="#c9cdd3"><% for (let i = 0; i < 8; i++) { %><rect x="14" y="<%= 26 + i * 13 %>" width="58" height="5" rx="2"/><% } %></g>
+    <g class="gantt-p6">
+      <% [[78,26,42,'#e8787c'],[100,39,52,'#e8787c'],[128,52,46,'#741112'],[150,65,40,'#e8787c'],[160,78,34,'#741112'],[176,91,30,'#e8787c'],[186,104,26,'#f4b6b3'],[196,117,20,'#741112']].forEach(function (b, i) { %>
+      <rect class="gantt-barra" x="<%= b[0] %>" y="<%= b[1] %>" width="<%= b[2] %>" height="6" rx="3" fill="<%= b[3] %>" style="--atraso: <%= (0.2 + i * 0.1).toFixed(1) %>s; transform-box: fill-box"/>
+      <% }) %>
+    </g>
+  </g>
+  <path d="M70 186h272l18 12H52z" fill="#3a3d43"/>
+  <path d="M52 198h308v4H52z" fill="#1f2125"/>
+  <!-- caneca e caderno -->
+  <rect x="300" y="196" width="70" height="40" rx="3" fill="#f3efe9" transform="rotate(-8 335 216)"/>
+  <rect x="36" y="200" width="22" height="26" rx="4" fill="#741112"/>
+  <path d="M58 206c8 0 8 12 0 12" stroke="#741112" stroke-width="3" fill="none"/>
+</svg>
+
+<% } else if (capa === 'obra') { %>
+<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 h-full w-full" aria-hidden="true">
+  <defs>
+    <linearGradient id="ceuo<%= u %>" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3b45"/><stop offset=".55" stop-color="#c06a4a"/><stop offset="1" stop-color="#f2b07a"/></linearGradient>
+  </defs>
+  <rect width="400" height="250" fill="url(#ceuo<%= u %>)"/>
+  <circle cx="300" cy="200" r="70" fill="#ffd29a" opacity=".5"/>
+  <!-- guindaste -->
+  <g stroke="#2a1d1f" stroke-width="2.2" fill="none">
+    <path d="M110 250V40M120 250V40"/>
+    <% for (let y = 250, i = 0; y > 40; y -= 14, i++) { %><path d="M<%= i % 2 ? 120 : 110 %> <%= y %>L<%= i % 2 ? 110 : 120 %> <%= y - 14 %>"/><% } %>
+    <path d="M20 40h320M20 48h320"/>
+    <% for (let x = 20, i = 0; x < 340; x += 12, i++) { %><path d="M<%= x %> <%= i % 2 ? 48 : 40 %>L<%= x + 12 %> <%= i % 2 ? 40 : 48 %>"/><% } %>
+    <path d="M115 14L20 40M115 14L340 40"/>
+    <g class="anima-carga" style="transform-origin: 260px 48px"><path d="M260 48v70"/><rect x="236" y="118" width="48" height="6" fill="#2a1d1f"/></g>
+  </g>
+  <!-- estrutura metálica -->
+  <g stroke="#7a1418" stroke-width="5" fill="none">
+    <% [170, 210, 250, 290, 330, 370].forEach(function (x) { %><path d="M<%= x %> 250V<%= x > 320 ? 140 : 100 %>"/><% }) %>
+    <% [240, 200, 160, 120].forEach(function (y, i) { %><path d="M162 <%= y %>H<%= i === 3 ? 298 : 378 %>"/><% }) %>
+  </g>
+  <g stroke="#7a1418" stroke-width="2" opacity=".8"><path d="M170 240L210 200M250 240L290 200M210 160L250 120M290 200L330 160"/></g>
+  <rect y="238" width="400" height="12" fill="#2a1d1f"/>
+</svg>
+
+<% } else { %>
+<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 h-full w-full" aria-hidden="true">
+  <defs>
+    <linearGradient id="ceut<%= u %>" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3436"/><stop offset="1" stop-color="#8d6b5e"/></linearGradient>
+    <radialGradient id="tubo<%= u %>" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#c79a7c"/><stop offset=".7" stop-color="#7a5444"/><stop offset="1" stop-color="#4a3128"/></radialGradient>
+  </defs>
+  <rect width="400" height="250" fill="url(#ceut<%= u %>)"/>
+  <g stroke="#2a2224" stroke-width="2" fill="none" opacity=".6">
+    <path d="M40 250V60M48 250V60M20 60h120"/><path d="M300 250V90h80v160M300 130h80M300 170h80M300 210h80M340 90v160"/>
+  </g>
+  <% const tubos = [[130,205],[194,205],[258,205],[322,205],[162,150],[226,150],[290,150],[194,95],[258,95]]; %>
+  <% tubos.forEach(function (t, i) { %>
+  <g data-revelar="zoom" style="--atraso: <%= (i * 0.06).toFixed(2) %>s; transform-box: fill-box; transform-origin: center">
+    <circle cx="<%= t[0] %>" cy="<%= t[1] %>" r="31" fill="url(#tubo<%= u %>)"/>
+    <circle cx="<%= t[0] %>" cy="<%= t[1] %>" r="23" fill="#2b1e1a"/>
+    <circle cx="<%= t[0] %>" cy="<%= t[1] %>" r="23" fill="none" stroke="#a87e66" stroke-width="2" opacity=".6"/>
+  </g>
+  <% }) %>
+  <rect y="236" width="400" height="14" fill="#241c1d"/>
+</svg>
+<% } %>

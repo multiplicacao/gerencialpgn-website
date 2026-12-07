@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+
+<%- include('../partials/cabecalho-pagina', {
+  migalhas: [{ label: 'Materiais' }],
+  sobretitulo: 'Conteúdo gratuito',
+  tituloH1: 'Materiais para aplicar<br class="hidden sm:block" /> no seu <span class="text-pgn-salmao">dia a dia</span>',
+  texto: 'E-books, planilhas, templates e ferramentas gratuitas para planejar e controlar obras e projetos com mais segurança.',
+}) %>
+
+<section class="py-20 pb-36" x-data="{ filtro: 'todos' }">
+  <div class="mx-auto max-w-site px-6">
+    <!-- Filtro por tipo -->
+    <div class="flex flex-wrap justify-center gap-2" data-revelar>
+      <button type="button" @click="filtro = 'todos'" class="rounded-full px-5 py-2.5 text-[0.85rem] font-semibold transition-all" :class="filtro === 'todos' ? 'bg-pgn-vinho text-white shadow-vinho' : 'bg-white text-pgn-grafite ring-1 ring-pgn-linha hover:ring-pgn-vinho'">Todos</button>
+      <% tipos.forEach(function (t) { %>
+      <button type="button" id="<%= t.slug %>" @click="filtro = '<%= t.slug %>'" class="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[0.85rem] font-semibold transition-all" :class="filtro === '<%= t.slug %>' ? 'bg-pgn-vinho text-white shadow-vinho' : 'bg-white text-pgn-grafite ring-1 ring-pgn-linha hover:ring-pgn-vinho'">
+        <%- svg(t.icone, 'h-4 w-4') %> <%= t.nome %>
+      </button>
+      <% }) %>
+    </div>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <% materiais.forEach(function (m, idx) { const t = tipos.find((x) => x.slug === m.tipo); %>
+      <div x-show="filtro === 'todos' || filtro === '<%= m.tipo %>'" x-transition:enter="transition duration-500" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+        class="group relative flex flex-col overflow-hidden rounded-2xl border border-pgn-linha bg-white shadow-card transition-all duration-500 hover:-translate-y-2 hover:shadow-card-hover" data-revelar style="--atraso: <%= (idx % 4 * 0.08).toFixed(2) %>s">
+        <div class="relative grid h-36 place-items-center overflow-hidden bg-gradient-to-br from-pgn-rosa-claro to-[#f3dcd9]">
+          <div class="grade-tecnica absolute inset-0"></div>
+          <!-- "Documento" ilustrado -->
+          <div class="relative h-24 w-[4.5rem] rotate-[-6deg] rounded-lg bg-white p-2.5 shadow-card transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-0">
+            <span class="block h-1.5 w-8 rounded-full bg-pgn-vinho"></span>
+            <span class="mt-2 block h-1 w-full rounded-full bg-pgn-linha"></span>
+            <span class="mt-1 block h-1 w-4/5 rounded-full bg-pgn-linha"></span>
+            <span class="mt-2 block h-1.5 w-3/5 rounded-full bg-pgn-salmao"></span>
+            <span class="mt-1 block h-1.5 w-4/5 rounded-full bg-pgn-rosa"></span>
+            <span class="mt-1 block h-1.5 w-2/5 rounded-full bg-pgn-salmao"></span>
+          </div>
+          <span class="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-lg bg-white text-pgn-vinho shadow-card"><%- svg(t.icone, 'h-5 w-5') %></span>
+        </div>
+        <div class="flex flex-1 flex-col p-5">
+          <span class="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-pgn-vinho"><%= t.nome.replace(/s$/, '') %></span>
+          <h2 class="mt-2 font-titulo text-[1rem] font-bold leading-snug text-pgn-grafite"><%= m.titulo %></h2>
+          <p class="mt-2 text-[0.84rem] leading-relaxed text-pgn-suave"><%= m.descricao %></p>
+          <button type="button" class="mt-auto inline-flex items-center gap-2 pt-5 text-[0.85rem] font-semibold text-pgn-vinho"
+            @click="$dispatch('abrir-lead', { interesse: 'material:<%= m.slug %>', titulo: '<%= m.titulo %>', texto: 'Informe seus dados e enviaremos o material gratuitamente para você.' })">
+            <%- svg('download', 'h-4 w-4 transition-transform group-hover:translate-y-0.5', 2.2) %> Quero receber
+          </button>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

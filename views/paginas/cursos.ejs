@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+<%- include('../partials/cabecalho-pagina', {
+  migalhas: [{ label: 'Cursos' }],
+  sobretitulo: 'Formação prática',
+  tituloH1: 'Cursos que transformam<br class="hidden sm:block" /> planejamento em <span class="text-pgn-salmao">resultado</span>',
+  texto: 'Capacitação online em Oracle Primavera P6, planejamento de obras e controle de prazos, custos e recursos, com aplicação em projetos reais.',
+}) %>
+
+<section class="relative py-20">
+  <div class="mx-auto max-w-site px-6">
+    <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+      <% cursos.forEach(function (c, idx) { %><%- include('../partials/card-curso', { c, i: idx }) %><% }) %>
+    </div>
+
+    <!-- In company -->
+    <div class="relative mt-20 overflow-hidden rounded-[1.75rem] border border-pgn-linha bg-white p-8 shadow-card sm:p-12" data-revelar>
+      <div class="grade-tecnica absolute inset-0 [mask-image:linear-gradient(to_left,black,transparent_60%)]"></div>
+      <div class="relative grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-2 rounded-full bg-pgn-rosa-claro px-3 py-1 text-[0.72rem] font-semibold uppercase tracking-wider text-pgn-vinho"><%- svg('predio', 'h-4 w-4') %> Para empresas</span>
+          <h2 class="mt-4 font-titulo text-[1.8rem] font-bold leading-tight text-pgn-grafite">Treinamento in company</h2>
+          <p class="mt-3 text-[1rem] leading-relaxed text-pgn-suave">Turmas fechadas para a sua equipe, online ou presenciais, com conteúdo adaptado aos projetos e aos padrões da sua empresa.</p>
+          <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.88rem] text-pgn-grafite">
+            <% ['Conteúdo sob medida', 'Exercícios com os seus projetos', 'Certificado para a equipe'].forEach(function (t) { %>
+            <li class="inline-flex items-center gap-2"><span class="text-pgn-vinho"><%- svg('check', 'h-4 w-4', 2.6) %></span><%= t %></li>
+            <% }) %>
+          </ul>
+        </div>
+        <a href="/contato?interesse=in-company" class="botao-primario">Solicitar proposta <%- svg('seta', 'seta', 2.2) %></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

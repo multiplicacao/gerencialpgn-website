@@ -1,0 +1,8 @@
+node_modules
+.git
+.env
+.vscode
+npm-debug.log*
+# Documentação: vai para o Git, nunca para o servidor
+docs
+CLAUDE.md

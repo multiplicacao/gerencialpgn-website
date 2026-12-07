@@ -1,0 +1,30 @@
+<%#
+  Cabeçalho das páginas internas: cenário da obra ao fundo, migalhas, rótulo, título e texto.
+  Parâmetros: migalhas [{ label, href }], sobretitulo, tituloH1, texto, extra (HTML opcional abaixo do texto).
+%>
+<section class="relative isolate overflow-hidden bg-pgn-grafite">
+  <div class="absolute inset-0 -z-10" data-parallax="0.18">
+    <%- include('../ilustracoes/cenario-obra', { compacto: true }) %>
+  </div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#120c0d] via-[#120c0d]/85 to-[#120c0d]/20"></div>
+  <div class="grade-tecnica-clara absolute inset-0 -z-10 opacity-50"></div>
+  <span class="absolute -bottom-px right-0 -z-10 h-24 w-[38%] bg-pgn-vinho [clip-path:polygon(18%_100%,100%_0,100%_100%)] opacity-90"></span>
+
+  <div class="mx-auto max-w-site px-6 pb-20 pt-12 sm:pb-24 sm:pt-16">
+    <% if (typeof migalhas !== 'undefined' && migalhas.length) { %>
+    <nav aria-label="Você está em" class="anima-subir mb-8 flex flex-wrap items-center gap-2 text-[0.78rem] text-white/60">
+      <a href="/" class="inline-flex items-center gap-1.5 hover:text-white"><%- svg('casa', 'h-3.5 w-3.5', 2) %> Início</a>
+      <% migalhas.forEach(function (m, idx) { %>
+      <%- svg('chevron-direita', 'h-3 w-3', 2.2) %>
+      <% if (m.href && idx < migalhas.length - 1) { %><a href="<%= m.href %>" class="hover:text-white"><%= m.label %></a><% } else { %><span class="text-white/90" aria-current="page"><%= m.label %></span><% } %>
+      <% }) %>
+    </nav>
+    <% } %>
+    <div class="max-w-3xl">
+      <% if (typeof sobretitulo !== 'undefined' && sobretitulo) { %><span class="sobretitulo anima-subir text-white/75"><%= sobretitulo %></span><% } %>
+      <h1 class="anima-subir-1 mt-5 font-titulo text-[2.3rem] font-bold leading-[1.08] text-white sm:text-[3.2rem]"><%- tituloH1 %></h1>
+      <% if (typeof texto !== 'undefined' && texto) { %><p class="anima-subir-2 mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-white/75"><%= texto %></p><% } %>
+      <% if (typeof extra !== 'undefined' && extra) { %><div class="anima-subir-3 mt-8"><%- extra %></div><% } %>
+    </div>
+  </div>
+</section>

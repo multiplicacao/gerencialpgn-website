@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+
+<section class="relative overflow-hidden py-28">
+  <div class="grade-tecnica absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"></div>
+  <div class="relative mx-auto max-w-xl px-6 text-center">
+    <span class="relative mx-auto grid h-24 w-24 place-items-center anima-subir">
+      <span class="absolute inset-0 animate-pulso rounded-full bg-pgn-salmao/40"></span>
+      <span class="relative grid h-24 w-24 place-items-center rounded-full bg-pgn-vinho text-white shadow-vinho">
+        <svg viewBox="0 0 24 24" class="h-11 w-11 fill-none stroke-current" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" style="stroke-dasharray:30;stroke-dashoffset:30;animation:desenhar .8s .3s ease-out forwards"/></svg>
+      </span>
+    </span>
+    <h1 class="anima-subir-1 mt-8 font-titulo text-[2.2rem] font-bold leading-tight text-pgn-grafite">Recebemos seu contato<%= nome ? `, ${nome}` : '' %>!</h1>
+    <p class="anima-subir-2 mt-4 text-[1.02rem] leading-relaxed text-pgn-suave">Assunto: <strong class="text-pgn-grafite"><%= assunto %></strong>. Nossa equipe vai falar com você em breve pelo WhatsApp ou e-mail informado.</p>
+    <div class="anima-subir-3 mt-10 flex flex-wrap justify-center gap-3">
+      <a href="/" class="botao-primario">Voltar ao início <%- svg('seta', 'seta', 2.2) %></a>
+      <a href="/blog" class="botao-contorno">Ler o blog</a>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer', { ocultarCta: true }) %>

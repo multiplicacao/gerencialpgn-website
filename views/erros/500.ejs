@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+
+<section class="relative overflow-hidden py-28">
+  <div class="grade-tecnica absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"></div>
+  <div class="relative mx-auto max-w-xl px-6 text-center">
+    <span class="mx-auto grid h-20 w-20 place-items-center rounded-2xl bg-pgn-rosa-claro text-pgn-vinho"><%- svg('engrenagem', 'h-10 w-10 animate-girar-lento', 1.5) %></span>
+    <h1 class="mt-8 font-titulo text-[2rem] font-bold text-pgn-grafite">Tivemos um imprevisto na obra</h1>
+    <p class="mt-3 text-[1rem] text-pgn-suave">Algo deu errado do nosso lado. Tente novamente em alguns instantes.</p>
+    <a href="/" class="botao-primario mt-9">Voltar ao início <%- svg('seta', 'seta', 2.2) %></a>
+  </div>
+</section>
+
+<%- include('../partials/footer', { ocultarCta: true }) %>

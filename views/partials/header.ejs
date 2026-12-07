@@ -1,0 +1,134 @@
+<%- include('head') %>
+  <body>
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[2000] focus:rounded-xl focus:bg-pgn-vinho focus:px-5 focus:py-2 focus:font-semibold focus:text-white">Pular para o conteúdo</a>
+
+    <%
+      const menu = [
+        { label: 'Início', href: '/', slug: 'inicio' },
+        { label: 'Cursos', href: '/cursos', slug: 'cursos', submenu: true },
+        { label: 'Consultoria', href: '/consultoria', slug: 'consultoria' },
+        { label: 'Mentoria', href: '/mentoria', slug: 'mentoria' },
+        { label: 'Materiais', href: '/materiais', slug: 'materiais' },
+        { label: 'Blog', href: '/blog', slug: 'blog' },
+      ];
+      const paginaAtual = typeof pagina !== 'undefined' ? pagina : '';
+      const buscaAtual = typeof busca !== 'undefined' ? busca : '';
+    %>
+    <div
+      x-data="{ rolou: false, menu: false, busca: false, cursos: false }"
+      x-init="rolou = window.scrollY > 20"
+      @scroll.window.passive="rolou = window.scrollY > 20"
+      @keydown.escape.window="menu = false; busca = false; cursos = false"
+    >
+      <header
+        class="fixed inset-x-0 top-0 z-[1000] transition-all duration-500"
+        :class="rolou || menu ? 'bg-white/90 shadow-[0_10px_30px_-18px_rgba(42,6,7,.35)] backdrop-blur-xl' : 'bg-white'"
+      >
+        <div class="mx-auto flex max-w-site items-center gap-6 px-6 transition-all duration-500" :class="rolou ? 'h-[68px]' : 'h-[84px]'">
+          <a href="/" class="shrink-0 transition-transform duration-500" :class="rolou && 'scale-[.92] origin-left'" aria-label="<%= site.titulo %> – início">
+            <%- include('logo', { tamanho: 27 }) %>
+          </a>
+
+          <nav class="mx-auto hidden items-center gap-1 lg:flex" aria-label="Principal">
+            <% menu.forEach(function (item) { const ativo = paginaAtual === item.slug; %>
+            <% if (item.submenu) { %>
+            <div class="relative" @mouseenter="cursos = true" @mouseleave="cursos = false">
+              <a href="<%= item.href %>" class="group relative flex items-center gap-1 rounded-lg px-3.5 py-2 text-[0.88rem] font-medium transition-colors <%= ativo ? 'text-pgn-vinho' : 'text-pgn-grafite hover:text-pgn-vinho' %>" <% if (ativo) { %>aria-current="page"<% } %> @focus="cursos = true" :aria-expanded="cursos">
+                <%= item.label %>
+                <%- svg('chevron-baixo', 'h-3.5 w-3.5 transition-transform duration-300', 2.2) %>
+                <span class="absolute inset-x-3.5 -bottom-0.5 h-[2px] origin-left rounded-full bg-pgn-vinho transition-transform duration-300 <%= ativo ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100' %>"></span>
+              </a>
+              <!-- Mega menu dos cursos -->
+              <div x-show="cursos" x-cloak
+                x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+                x-transition:leave="transition duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+                class="absolute left-1/2 top-full w-[560px] -translate-x-1/2 pt-4">
+                <div class="overflow-hidden rounded-2xl border border-pgn-linha bg-white shadow-card-hover">
+                  <div class="grid gap-1 p-3">
+                    <% cursosMenu.forEach(function (c) { %>
+                    <a href="/cursos/<%= c.slug %>" class="group/item flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-pgn-rosa-claro">
+                      <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-pgn-rosa-claro text-pgn-vinho transition-all duration-300 group-hover/item:bg-pgn-vinho group-hover/item:text-white group-hover/item:rotate-[-6deg]"><%- svg(c.icone, 'h-5 w-5') %></span>
+                      <span class="min-w-0 flex-1">
+                        <span class="block font-titulo text-[0.92rem] font-semibold text-pgn-grafite"><%= c.titulo.replace(/,$/, '') %> <%= c.subtitulo %></span>
+                        <span class="mt-0.5 flex items-center gap-1.5 text-[0.75rem] text-pgn-suave"><%- svg('relogio', 'h-3.5 w-3.5') %> <%= c.carga %> · Online</span>
+                      </span>
+                      <%- svg('seta', 'h-4 w-4 -translate-x-2 text-pgn-vinho opacity-0 transition-all duration-300 group-hover/item:translate-x-0 group-hover/item:opacity-100', 2.2) %>
+                    </a>
+                    <% }) %>
+                  </div>
+                  <a href="/cursos" class="flex items-center justify-between bg-pgn-nevoa px-6 py-3.5 text-[0.82rem] font-semibold text-pgn-vinho transition-colors hover:bg-pgn-rosa-claro">
+                    Ver todos os cursos <%- svg('seta', 'h-4 w-4', 2.2) %>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <% } else { %>
+            <a href="<%= item.href %>" class="group relative rounded-lg px-3.5 py-2 text-[0.88rem] font-medium transition-colors <%= ativo ? 'text-pgn-vinho' : 'text-pgn-grafite hover:text-pgn-vinho' %>" <% if (ativo) { %>aria-current="page"<% } %>>
+              <%= item.label %>
+              <span class="absolute inset-x-3.5 -bottom-0.5 h-[2px] origin-left rounded-full bg-pgn-vinho transition-transform duration-300 <%= ativo ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100' %>"></span>
+            </a>
+            <% } %>
+            <% }) %>
+          </nav>
+
+          <div class="ml-auto flex items-center gap-2 lg:ml-0">
+            <button type="button" @click="busca = true; $nextTick(() => $refs.campoBusca.focus())" class="grid h-10 w-10 place-items-center rounded-full text-pgn-grafite transition-colors hover:bg-pgn-rosa-claro hover:text-pgn-vinho" aria-label="Buscar no blog">
+              <%- svg('lupa', 'h-[19px] w-[19px]', 2) %>
+            </button>
+            <a href="/contato" class="botao-primario hidden !rounded-lg !px-4 !py-2.5 !text-[0.85rem] sm:inline-flex">
+              <%- svg('chat', 'h-4 w-4', 2) %> Fale conosco
+            </a>
+            <button type="button" class="grid h-10 w-10 place-items-center lg:hidden" @click="menu = !menu" :aria-label="menu ? 'Fechar menu' : 'Abrir menu'" :aria-expanded="menu">
+              <span class="relative block h-4 w-6">
+                <span class="absolute left-0 top-0 block h-[2px] w-6 rounded bg-pgn-grafite transition-all duration-300" :class="menu && 'top-[7px] rotate-45'"></span>
+                <span class="absolute left-0 top-[7px] block h-[2px] w-6 rounded bg-pgn-grafite transition-all duration-300" :class="menu && 'opacity-0 translate-x-3'"></span>
+                <span class="absolute left-0 top-[14px] block h-[2px] w-6 rounded bg-pgn-grafite transition-all duration-300" :class="menu && 'top-[7px] -rotate-45'"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <!-- Progresso de leitura/rolagem (site.js) -->
+        <span data-progresso class="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-pgn-vinho via-pgn-salmao to-pgn-vinho"></span>
+      </header>
+
+      <!-- Busca (sobreposição) -->
+      <div x-show="busca" x-cloak class="fixed inset-0 z-[1100] flex items-start justify-center bg-pgn-vinho-profundo/70 px-4 pt-[14vh] backdrop-blur-md"
+        x-transition:enter="transition duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+        x-transition:leave="transition duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+        @click.self="busca = false">
+        <form action="/blog" method="get" role="search" class="w-full max-w-2xl" x-show="busca"
+          x-transition:enter="transition duration-500 ease-out" x-transition:enter-start="opacity-0 -translate-y-6 scale-95" x-transition:enter-end="opacity-100 translate-y-0 scale-100">
+          <div class="flex items-center gap-3 rounded-2xl bg-white p-2.5 pl-6 shadow-2xl">
+            <%- svg('lupa', 'h-5 w-5 shrink-0 text-pgn-vinho', 2.2) %>
+            <input x-ref="campoBusca" type="search" name="q" value="<%= buscaAtual %>" placeholder="Busque artigos sobre P6, cronograma, EAP…" class="h-12 min-w-0 flex-1 bg-transparent text-base text-pgn-grafite placeholder:text-pgn-suave focus:outline-none" />
+            <button class="botao-primario !py-3">Buscar</button>
+          </div>
+          <p class="mt-4 text-center text-[0.8rem] text-white/70">Pressione <kbd class="rounded bg-white/15 px-1.5 py-0.5 font-sans">Esc</kbd> para fechar</p>
+        </form>
+      </div>
+
+      <!-- Menu mobile -->
+      <div x-show="menu" x-cloak
+        x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
+        x-transition:leave="transition duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+        class="fixed inset-x-0 bottom-0 top-[68px] z-[999] overflow-y-auto bg-white px-6 pb-10 pt-4 lg:hidden">
+        <nav class="flex flex-col" aria-label="Menu mobile">
+          <% menu.forEach(function (item, i) { %>
+          <a href="<%= item.href %>" @click="menu = false" class="flex items-center justify-between border-b border-pgn-linha py-4 font-titulo text-xl font-semibold <%= paginaAtual === item.slug ? 'text-pgn-vinho' : 'text-pgn-grafite' %>">
+            <%= item.label %> <%- svg('chevron-direita', 'h-5 w-5 text-pgn-suave', 2) %>
+          </a>
+          <% if (item.submenu) { cursosMenu.forEach(function (c) { %>
+          <a href="/cursos/<%= c.slug %>" @click="menu = false" class="flex items-center gap-3 border-b border-pgn-linha/60 py-3 pl-4 text-[0.92rem] text-pgn-texto">
+            <span class="grid h-8 w-8 place-items-center rounded-lg bg-pgn-rosa-claro text-pgn-vinho"><%- svg(c.icone, 'h-4 w-4') %></span>
+            <%= c.titulo.replace(/,$/, '') %> <%= c.subtitulo %>
+          </a>
+          <% }) } %>
+          <% }) %>
+        </nav>
+        <a href="/contato" @click="menu = false" class="botao-primario mt-8 w-full !py-4 text-base">
+          <%- svg('chat', 'h-5 w-5', 2) %> Fale conosco
+        </a>
+      </div>
+    </div>
+
+    <main id="conteudo" class="pt-[84px]">

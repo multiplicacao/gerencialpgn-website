@@ -1,0 +1,42 @@
+<%# Card de artigo do blog (home, /blog e relacionados). Recebe n (lib/noticias.js) e i (índice). %>
+<%
+  const iArt = typeof i !== 'undefined' ? i : 0;
+  // Sem foto: capa ilustrada que varia pelo id (barras de cronograma em tons da marca).
+  const variacoes = [
+    { fundo: 'linear-gradient(135deg,#fbf3f1,#f1dedb)', barra: ['#e8787c', '#f4b6b3', '#741112'] },
+    { fundo: 'linear-gradient(135deg,#2a0607,#741112)', barra: ['#e8787c', '#f4b6b3', '#ffffff'] },
+    { fundo: 'linear-gradient(135deg,#1d1f23,#3a2a2c)', barra: ['#e8787c', '#f4b6b3', '#8e1c1e'] },
+  ];
+  const v = variacoes[n.id % variacoes.length];
+  const barras = [[8, 34], [22, 40], [38, 30], [50, 36], [62, 28]];
+%>
+<article class="group relative flex flex-col overflow-hidden rounded-2xl border border-pgn-linha bg-white shadow-card transition-all duration-500 hover:-translate-y-2 hover:border-transparent hover:shadow-card-hover" data-revelar style="--atraso: <%= (iArt * 0.1).toFixed(2) %>s">
+  <div class="relative aspect-[16/9] overflow-hidden" data-gantt>
+    <% if (n.foto) { %>
+    <img src="<%= n.foto %>" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110" />
+    <% } else { %>
+    <div class="absolute inset-0 transition-transform duration-[1.2s] ease-out group-hover:scale-110" style="background: <%= v.fundo %>" aria-hidden="true">
+      <div class="absolute inset-x-6 top-1/2 -translate-y-1/2 space-y-2.5">
+        <% barras.forEach(function (b, k) { %>
+        <span class="gantt-barra block h-2.5 rounded-full" style="margin-left: <%= b[0] %>%; width: <%= b[1] %>%; background: <%= v.barra[k % 3] %>; --atraso: <%= (0.2 + k * 0.1).toFixed(1) %>s"></span>
+        <% }) %>
+      </div>
+    </div>
+    <% } %>
+    <% if (n.categoria && n.categoria.nome) { %>
+    <span class="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.1em] text-pgn-vinho shadow-sm"><%= n.categoria.nome %></span>
+    <% } %>
+  </div>
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="limita-2 font-titulo text-[1rem] font-bold leading-snug text-pgn-grafite transition-colors group-hover:text-pgn-vinho">
+      <a href="<%= n.url %>" class="after:absolute after:inset-0 after:z-10 focus:outline-none"><%= n.titulo %></a>
+    </h3>
+    <% if (typeof comResumo !== 'undefined' && comResumo) { %>
+    <p class="limita-3 mt-2.5 text-[0.85rem] leading-relaxed text-pgn-suave"><%= n.resumo %></p>
+    <% } %>
+    <div class="mt-auto flex items-center gap-3 pt-5 text-[0.75rem] text-pgn-suave">
+      <span class="inline-flex items-center gap-1.5"><%- svg('calendario', 'h-4 w-4') %> <%= n.leitura %> min de leitura</span>
+      <span class="ml-auto text-pgn-vinho transition-transform duration-300 group-hover:translate-x-1"><%- svg('seta', 'h-4 w-4', 2.2) %></span>
+    </div>
+  </div>
+</article>

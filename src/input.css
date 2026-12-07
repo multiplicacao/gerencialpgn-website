@@ -1,0 +1,157 @@
+/* Fonte do build: gera public/css/style.css (não edite o arquivo gerado). */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
+  body { @apply bg-pgn-creme text-pgn-texto font-sans antialiased; overflow-x: hidden; }
+  h1, h2, h3, h4 { @apply font-titulo; letter-spacing: -0.02em; }
+  img { display: block; max-width: 100%; }
+  ::selection { @apply bg-pgn-vinho text-white; }
+  :focus-visible { outline: 2px solid theme('colors.pgn.vinho'); outline-offset: 3px; }
+}
+
+@layer components {
+  /* Rótulo espaçado acima dos títulos ("PLANEJAMENTO · CONTROLE · RESULTADOS") */
+  .sobretitulo { @apply inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.32em]; }
+  .sobretitulo::before { content: ''; @apply block h-[3px] w-9 rounded-full bg-pgn-salmao; }
+
+  /* Traço vinho curto acima do título das seções */
+  .traco { @apply block h-[4px] w-12 rounded-full bg-pgn-vinho; }
+
+  .titulo-secao { @apply font-titulo text-[1.9rem] font-bold leading-[1.1] text-pgn-grafite sm:text-[2.35rem]; }
+
+  /* Botões */
+  .botao {
+    @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl px-6 py-3.5 text-[0.9rem] font-semibold transition-all duration-300;
+  }
+  .botao-primario { @apply botao bg-pgn-vinho text-white shadow-vinho hover:-translate-y-0.5 hover:bg-pgn-vinho-medio; }
+  .botao-primario::after {
+    content: ''; @apply pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent;
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  .botao-primario:hover::after { animation: brilho 1.1s ease-out; }
+  .botao-contorno { @apply botao border-[1.5px] border-pgn-vinho text-pgn-vinho hover:-translate-y-0.5 hover:bg-pgn-vinho hover:text-white; }
+  .botao-claro { @apply botao border-[1.5px] border-white/80 text-white backdrop-blur-sm hover:-translate-y-0.5 hover:bg-white hover:text-pgn-vinho; }
+  .botao .seta { @apply h-4 w-4 transition-transform duration-300; }
+  .botao:hover .seta { transform: translateX(4px); }
+
+  .cartao { @apply rounded-2xl border border-pgn-linha bg-white shadow-card; }
+
+  .campo {
+    @apply h-12 w-full rounded-xl border border-pgn-linha bg-white px-4 text-[0.92rem] text-pgn-grafite transition placeholder:text-pgn-suave/70 focus:border-pgn-vinho focus:outline-none focus:ring-4 focus:ring-pgn-vinho/10;
+  }
+  textarea.campo { @apply h-auto py-3; }
+  .rotulo { @apply mb-1.5 block text-[0.8rem] font-semibold text-pgn-grafite; }
+  .erro-campo { @apply mt-1 text-[0.75rem] font-medium text-pgn-vinho; }
+
+  .limita-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .limita-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* Grade técnica de fundo (papel milimetrado de projeto) */
+  .grade-tecnica {
+    background-image:
+      linear-gradient(rgba(116,17,18,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(116,17,18,.06) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+  .grade-tecnica-clara {
+    background-image:
+      linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+
+  /* Corpo do artigo do blog (HTML do editor do Big CRM, sanitizado em lib/noticias.js) */
+  .artigo-conteudo { @apply text-[1.06rem] leading-[1.85] text-pgn-texto; }
+  .artigo-conteudo > * + * { @apply mt-6; }
+  .artigo-conteudo > p:first-child { @apply text-[1.18rem] leading-[1.75] text-pgn-chumbo; }
+  .artigo-conteudo h2, .artigo-conteudo h3, .artigo-conteudo h4 { @apply relative font-titulo font-bold leading-tight text-pgn-grafite; }
+  .artigo-conteudo h2 { @apply mt-12 pt-5 text-[1.5rem]; }
+  .artigo-conteudo h2::before { content: ''; @apply absolute left-0 top-0 h-[4px] w-10 rounded-full bg-pgn-vinho; }
+  .artigo-conteudo h3 { @apply mt-10 text-[1.25rem]; }
+  .artigo-conteudo h4 { @apply mt-8 text-[1.08rem]; }
+  .artigo-conteudo ul { @apply space-y-3 pl-1; }
+  .artigo-conteudo ul > li { @apply relative pl-8; }
+  .artigo-conteudo ul > li::before {
+    content: ''; @apply absolute left-0 top-[0.5em] h-[18px] w-[18px] rounded-full bg-pgn-rosa-claro;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23741112' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E");
+    background-size: 12px; background-repeat: no-repeat; background-position: center;
+  }
+  .artigo-conteudo ol { @apply list-decimal space-y-3 pl-6 marker:font-bold marker:text-pgn-vinho; }
+  .artigo-conteudo blockquote { @apply rounded-r-2xl border-l-4 border-pgn-vinho bg-pgn-rosa-claro/60 px-6 py-4 font-medium italic text-pgn-chumbo; }
+  .artigo-conteudo hr { @apply my-10 border-pgn-linha; }
+  .artigo-conteudo strong { @apply font-semibold text-pgn-grafite; }
+  .artigo-conteudo a { @apply break-words font-semibold text-pgn-vinho underline decoration-pgn-vinho/30 underline-offset-4 hover:decoration-pgn-vinho; }
+}
+
+/* ---------------------------------------------------------------------------------------
+   Animações (public/js/site.js liga as classes; sem JS tudo fica visível)
+   --------------------------------------------------------------------------------------- */
+@keyframes brilho { 0% { transform: translateX(-120%) skewX(-20deg); } 100% { transform: translateX(380%) skewX(-20deg); } }
+@keyframes subir { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes cresce-barra { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes desenhar { to { stroke-dashoffset: 0; } }
+
+.js [data-revelar] { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--atraso, 0s); }
+.js [data-revelar="esquerda"] { transform: translateX(-36px); }
+.js [data-revelar="direita"] { transform: translateX(36px); }
+.js [data-revelar="zoom"] { transform: scale(.94); }
+.js [data-revelar].visivel { opacity: 1; transform: none; }
+
+/* Barras do cronograma (Gantt) crescendo da esquerda */
+.gantt-barra { transform-origin: left center; }
+.js .gantt-barra { transform: scaleX(0); }
+.js .visivel .gantt-barra, .js .gantt-ativo .gantt-barra { animation: cresce-barra 1.1s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--atraso, 0s); }
+
+/* Colunas (histograma) crescendo de baixo */
+@keyframes cresce-coluna { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.gantt-coluna { transform-origin: bottom center; }
+.js .gantt-coluna { transform: scaleY(0); }
+.js .visivel .gantt-coluna, .js .gantt-ativo .gantt-coluna { animation: cresce-coluna 1s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--atraso, 0s); }
+
+/* Linhas SVG que se desenham */
+.js .traco-desenho { stroke-dasharray: var(--comprimento, 1200); stroke-dashoffset: var(--comprimento, 1200); }
+.js .visivel .traco-desenho, .js .gantt-ativo .traco-desenho { animation: desenhar 2.6s cubic-bezier(.4,.1,.2,1) forwards; animation-delay: var(--atraso, 0s); }
+
+/* Cenário da obra (views/ilustracoes/cenario-obra.ejs) */
+@keyframes carrinho { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(230px); } }
+@keyframes carrinho-inverso { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(150px); } }
+@keyframes carga { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
+@keyframes piscar { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes linha-hoje { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(26px); } }
+.anima-carrinho { animation: carrinho 18s ease-in-out infinite; }
+.anima-carrinho-inverso { animation: carrinho-inverso 22s ease-in-out infinite; }
+.anima-carga { animation: carga 4.5s ease-in-out infinite; }
+.anima-piscar { animation: piscar 3.2s ease-in-out infinite; }
+.anima-linha-hoje { animation: linha-hoje 9s ease-in-out infinite; }
+
+/* Índice do artigo: item da seção em leitura */
+.indice-ativo { color: theme('colors.pgn.vinho') !important; font-weight: 600; }
+.indice-ativo::before { background: theme('colors.pgn.vinho') !important; transform: scaleY(1) !important; }
+
+/* Slides do banner */
+.slide-texto > * { opacity: 0; transform: translateY(24px); }
+.slide-ativo .slide-texto > * { animation: subir .9s cubic-bezier(.2,.7,.2,1) both; }
+.slide-ativo .slide-texto > *:nth-child(2) { animation-delay: .12s; }
+.slide-ativo .slide-texto > *:nth-child(3) { animation-delay: .24s; }
+.slide-ativo .slide-texto > *:nth-child(4) { animation-delay: .36s; }
+.slide-ativo .slide-texto > *:nth-child(5) { animation-delay: .48s; }
+
+.anima-subir { animation: subir .8s cubic-bezier(.2,.7,.2,1) both; }
+.anima-subir-1 { animation: subir .8s .12s cubic-bezier(.2,.7,.2,1) both; }
+.anima-subir-2 { animation: subir .8s .24s cubic-bezier(.2,.7,.2,1) both; }
+.anima-subir-3 { animation: subir .8s .36s cubic-bezier(.2,.7,.2,1) both; }
+
+/* Cartão que inclina com o mouse (site.js define --rx/--ry) */
+[data-inclinar] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .js [data-revelar] { opacity: 1; transform: none; }
+  .slide-texto > * { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+[x-cloak] { display: none !important; }

@@ -1,50 +1,92 @@
 # Arquitetura do banco de dados
 
-> **Situação atual:** nenhum banco de dados definido ainda.
+O site **não tem banco próprio**: usa o MySQL do **Big CRM** (o mesmo do painel e do saverr-website). O schema completo está documentado em `bigcrm-painel/docs/BANCO_DE_DADOS.md`. Aqui ficam só as tabelas que este site lê ou grava.
 
 ## Visão geral
 
-- **SGBD:** _a definir (MySQL, PostgreSQL, SQLite...)_
-- **Versão:** _a definir_
-- **ORM / acesso:** _a definir_
-- **Migrations:** _local dos arquivos de migration_
-- **Charset / collation:** _a definir_
+- **SGBD:** MySQL 8 (`mysql2/promise`, pool de 10 conexões em `db.js`)
+- **Charset:** `utf8mb4`
+- **Datas:** `dateStrings: true`. O banco guarda datas sem fuso, no horário de Brasília, e o site grava `agoraBrasilia()` ("AAAA-MM-DD HH:MM:SS").
+- **Migrations:** nenhuma neste projeto. As tabelas pertencem ao painel do Big CRM.
+- **Contas:** site, rastreio e leads → `CRM_CONTA` (10). Blog → `BLOG_CONTA` (6).
 
-## Diagrama entidade-relacionamento
+## Diagrama
 
 ```mermaid
 erDiagram
-    EXEMPLO {
-        int id PK
-        string nome
-        datetime created_at
-    }
+    websites ||--o{ websites_visitas : "website"
+    websites ||--o{ ferramenta_noticias : "website (opcional)"
+    ferramenta_noticias_categorias ||--o{ ferramenta_noticias : "categoria"
+    crm_leads ||--o{ crm_leads_historico : "lead"
+    crm_leads ||--o{ crm_negocios : "lead"
+    crm_funis ||--o{ crm_negocios : "funil"
+    crm_funis_etapas ||--o{ crm_negocios : "funil_etapa"
 ```
-
-_Substituir pelo diagrama real._
 
 ## Tabelas
 
-Repetir o bloco abaixo para cada tabela.
+### `websites` (leitura)
 
-### `nome_da_tabela`
+**Finalidade:** registro do site no painel (título, descrição, domínio).
+**Colunas usadas:** `id, conta, nome, titulo, descricao, url_dominio, status`.
+**Consulta:** com `WEBSITE_ID` → `WHERE id = ? AND conta = ?`. Sem ele → primeiro registro da conta (`ORDER BY status DESC, id ASC`). Cache de 5 minutos.
+**Usada por:** [website](modulos/website.md), [rastreio](modulos/rastreio.md) (o id do website vem daqui), [seo](modulos/seo.md).
 
-**Finalidade:** _o que esta tabela armazena_
+### `ferramenta_noticias` (leitura)
 
-| Campo | Tipo | Nulo | Padrão | Chave | Descrição |
-|---|---|---|---|---|---|
-| `id` | INT | Não | auto | PK | Identificador |
+**Finalidade:** artigos do blog (menu Notícias do painel).
 
-**Índices:** _lista_
-**Relacionamentos:** _FKs e cardinalidade_
-**Usada pelos módulos:** _links para docs/modulos/_
+| Campo | Uso no site |
+|---|---|
+| `id` | id na URL `/blog/<id>-<slug>` |
+| `conta` | filtro obrigatório = `BLOG_CONTA` (6) |
+| `website` | filtro opcional = `BLOG_WEBSITE` |
+| `categoria` | chip de categoria e filtro `?categoria=` |
+| `titulo`, `subtitulo` | título e resumo |
+| `noticia` | corpo: HTML do editor rico, sanitizado de novo; texto puro antigo vira parágrafos |
+| `foto` | capa (URL do painel reescrita para `/midia/...`) |
+| `publicar_blog` | filtro opcional (`BLOG_SO_PUBLICADAS=1`) |
+| `data_cadastro` | ordenação, data exibida, sitemap e RSS |
+
+**Índices usados:** `idx_ferramenta_noticias_conta (conta, data_cadastro)`.
+**Usada por:** [blog](modulos/blog.md), [seo](modulos/seo.md).
+
+### `ferramenta_noticias_categorias` (leitura)
+
+`id, conta, website, nome`. Fica em `LEFT JOIN` com as notícias. A lista de categorias mostra só as que têm notícias visíveis.
+
+### `websites_visitas` (escrita)
+
+**Finalidade:** pageviews. Uma linha por visualização, com `website` = id resolvido em `websites` e `conta` = `CRM_CONTA`.
+Colunas preenchidas: `ip, sessao, visitante, pais, regiao, cidade, user_agent, sistema_operacional(_versao), navegador(_versao), dispositivo, idioma, resolucao, referer, referer_dominio, utm_*, pagina_url, pagina_path, pagina_titulo, pagina_anterior`.
+Sem website cadastrado na conta, nada é gravado (`website` é NOT NULL).
+**Usada por:** [rastreio](modulos/rastreio.md).
+
+### `crm_leads` (leitura e escrita)
+
+**Finalidade:** contato de quem preenche um formulário.
+O lead é **reaproveitado** pelo e-mail (`WHERE conta = ? AND email = ?`). Se não existir, é criado com:
+`conta, data_cadastro, nome, email, celular, cargo (perfil), empresa_nome, origem_sitesourcename (utm_source ou título do site), origem_placement (página), origem_campaignname, origem_ad, observacao (resumo do pedido)`.
+**Usada por:** [leads](modulos/leads.md).
+
+### `crm_leads_historico` (escrita)
+
+Novo lead → `tipo 0`, "Lead criado". Lead existente → `tipo 1`, "Novo pedido – <assunto>", com o resumo.
+
+### `crm_negocios` (escrita, opcional)
+
+Só quando `LEAD_FUNIL` e `LEAD_ETAPA` estão definidos (e nunca para a newsletter):
+`lead, conta, cada_cadastro, email, telefone, funil, funil_etapa, status 0, titulo, obsevacao, origem_*`.
+Os nomes `cada_cadastro` e `obsevacao` têm erros de grafia herdados do banco e devem ser mantidos assim.
 
 ## Regras e observações
 
-- _exclusão lógica, auditoria, triggers, views, procedures etc._
+- A gravação do lead acontece em **uma transação** (lead + histórico + negócio).
+- `website` e `conta` nunca vêm do navegador: são sempre definidos no servidor.
+- Limites em memória: rastreio, 60 hits/min por IP; formulários, 8 envios/hora por IP.
 
 ## Histórico de alterações
 
-| Data | Alteração | Migration |
-|---|---|---|
-| — | — | — |
+| Data | Alteração |
+|---|---|
+| 2026-12-06 | Criação do site: leitura de `websites`, `ferramenta_noticias(_categorias)`; escrita em `websites_visitas`, `crm_leads`, `crm_leads_historico`, `crm_negocios` |

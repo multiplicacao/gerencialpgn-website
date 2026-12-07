@@ -1,0 +1,123 @@
+<%- include('../partials/header') %>
+
+<%
+  const urlArtigo = site.url + noticia.url;
+  const compartilhar = [
+    { nome: 'LinkedIn', icone: 'linkedin', url: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(urlArtigo)}` },
+    { nome: 'WhatsApp', icone: 'whatsapp', url: `https://wa.me/?text=${encodeURIComponent(noticia.titulo + ' ' + urlArtigo)}` },
+  ];
+%>
+
+<!-- Cabeçalho do artigo -->
+<section class="relative isolate overflow-hidden bg-pgn-grafite">
+  <div class="absolute inset-0 -z-10" data-parallax="0.2">
+    <% if (noticia.foto) { %>
+    <img src="<%= noticia.foto %>" alt="" class="h-full w-full scale-110 object-cover opacity-40 blur-[2px]" />
+    <% } else { %>
+    <%- include('../ilustracoes/cenario-obra', { compacto: true }) %>
+    <% } %>
+  </div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-b from-[#120c0d]/80 via-[#120c0d]/85 to-[#120c0d]"></div>
+  <div class="mx-auto max-w-4xl px-6 pb-16 pt-12 text-center sm:pb-20">
+    <nav aria-label="Você está em" class="anima-subir mb-8 flex flex-wrap items-center justify-center gap-2 text-[0.78rem] text-white/60">
+      <a href="/" class="hover:text-white">Início</a><%- svg('chevron-direita', 'h-3 w-3', 2.2) %>
+      <a href="/blog" class="hover:text-white">Blog</a>
+      <% if (noticia.categoria && noticia.categoria.nome) { %><%- svg('chevron-direita', 'h-3 w-3', 2.2) %><a href="/blog?categoria=<%= noticia.categoria.id %>" class="hover:text-white"><%= noticia.categoria.nome %></a><% } %>
+    </nav>
+    <h1 class="anima-subir-1 font-titulo text-[2rem] font-bold leading-[1.12] text-white sm:text-[2.8rem]"><%= noticia.titulo %></h1>
+    <% if (noticia.subtitulo) { %><p class="anima-subir-2 mx-auto mt-5 max-w-2xl text-[1.08rem] leading-relaxed text-white/75"><%= noticia.subtitulo %></p><% } %>
+    <div class="anima-subir-3 mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[0.82rem] text-white/65">
+      <span class="inline-flex items-center gap-1.5"><%- svg('calendario', 'h-4 w-4') %> <time datetime="<%= noticia.dataIso %>"><%= noticia.dataExtenso %></time></span>
+      <span class="inline-flex items-center gap-1.5"><%- svg('relogio', 'h-4 w-4') %> <%= noticia.leitura %> min de leitura</span>
+    </div>
+  </div>
+</section>
+
+<% if (noticia.foto) { %>
+<div class="relative z-10 mx-auto -mt-2 max-w-4xl px-6">
+  <img src="<%= noticia.foto %>" alt="" class="anima-subir w-full rounded-[1.5rem] object-cover shadow-card-hover" />
+</div>
+<% } %>
+
+<section class="py-16 pb-24">
+  <div class="mx-auto grid max-w-site gap-12 px-6 lg:grid-cols-[1fr_minmax(0,720px)_1fr]">
+    <!-- Compartilhar (lateral esquerda) -->
+    <aside class="order-2 lg:order-none">
+      <div class="flex items-center gap-2 lg:sticky lg:top-32 lg:flex-col lg:items-end" x-data="{ copiado: false }">
+        <span class="mr-2 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-pgn-suave lg:mb-2 lg:mr-0">Compartilhar</span>
+        <% compartilhar.forEach(function (c) { %>
+        <a href="<%= c.url %>" target="_blank" rel="noopener" aria-label="Compartilhar no <%= c.nome %>" class="grid h-11 w-11 place-items-center rounded-xl border border-pgn-linha bg-white text-pgn-grafite transition-all hover:-translate-y-0.5 hover:border-pgn-vinho hover:bg-pgn-vinho hover:text-white"><%- svg(c.icone, 'h-5 w-5') %></a>
+        <% }) %>
+        <button type="button" @click="navigator.clipboard && navigator.clipboard.writeText('<%= urlArtigo %>').then(() => { copiado = true; setTimeout(() => copiado = false, 2000) })" aria-label="Copiar link"
+          class="relative grid h-11 w-11 place-items-center rounded-xl border border-pgn-linha bg-white text-pgn-grafite transition-all hover:-translate-y-0.5 hover:border-pgn-vinho hover:bg-pgn-vinho hover:text-white">
+          <span x-show="!copiado"><%- svg('link', 'h-5 w-5') %></span><span x-show="copiado" x-cloak class="text-pgn-vinho"><%- svg('check', 'h-5 w-5', 2.6) %></span>
+        </button>
+      </div>
+    </aside>
+
+    <article class="artigo-conteudo min-w-0" data-artigo>
+      <%- noticia.html %>
+    </article>
+
+    <!-- Índice (lateral direita) -->
+    <aside class="hidden lg:block">
+      <% if (noticia.indice.length > 1) { %>
+      <nav class="sticky top-32" data-indice aria-label="Neste artigo">
+        <p class="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-pgn-suave">Neste artigo</p>
+        <ul class="mt-4 space-y-1 border-l border-pgn-linha">
+          <% noticia.indice.forEach(function (it) { %>
+          <li><a href="#<%= it.id %>" class="relative -ml-px block border-l-2 border-transparent py-1.5 pl-4 text-[0.82rem] leading-snug text-pgn-suave transition-colors hover:text-pgn-vinho [&.indice-ativo]:border-pgn-vinho"><%= it.texto %></a></li>
+          <% }) %>
+        </ul>
+      </nav>
+      <% } %>
+    </aside>
+  </div>
+
+  <!-- Anterior / próximo -->
+  <% if (anterior || proxima) { %>
+  <div class="mx-auto mt-16 grid max-w-[720px] gap-4 px-6 sm:grid-cols-2">
+    <% if (anterior) { %>
+    <a href="<%= anterior.url %>" class="group rounded-2xl border border-pgn-linha bg-white p-5 shadow-card transition hover:-translate-y-1 hover:shadow-card-hover">
+      <span class="inline-flex items-center gap-1.5 text-[0.72rem] font-semibold uppercase tracking-wider text-pgn-suave"><%- svg('seta-esquerda', 'h-3.5 w-3.5 transition-transform group-hover:-translate-x-1', 2.2) %> Anterior</span>
+      <span class="limita-2 mt-2 block font-titulo text-[0.95rem] font-semibold text-pgn-grafite group-hover:text-pgn-vinho"><%= anterior.titulo %></span>
+    </a>
+    <% } else { %><span></span><% } %>
+    <% if (proxima) { %>
+    <a href="<%= proxima.url %>" class="group rounded-2xl border border-pgn-linha bg-white p-5 text-right shadow-card transition hover:-translate-y-1 hover:shadow-card-hover">
+      <span class="inline-flex items-center gap-1.5 text-[0.72rem] font-semibold uppercase tracking-wider text-pgn-suave">Próximo <%- svg('seta', 'h-3.5 w-3.5 transition-transform group-hover:translate-x-1', 2.2) %></span>
+      <span class="limita-2 mt-2 block font-titulo text-[0.95rem] font-semibold text-pgn-grafite group-hover:text-pgn-vinho"><%= proxima.titulo %></span>
+    </a>
+    <% } %>
+  </div>
+  <% } %>
+</section>
+
+<!-- CTA no meio da leitura: cursos -->
+<section class="px-6">
+  <div class="relative mx-auto max-w-4xl overflow-hidden rounded-[1.75rem] bg-pgn-vinho p-8 text-white shadow-vinho sm:p-10" data-revelar="zoom">
+    <div class="grade-tecnica-clara absolute inset-0 opacity-60"></div>
+    <div class="relative flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p class="font-titulo text-[1.4rem] font-bold leading-tight">Quer aplicar isso na prática?</p>
+        <p class="mt-1 text-[0.92rem] text-white/75">Conheça o curso de Oracle Primavera P6 – Planejamento e Controle.</p>
+      </div>
+      <a href="/cursos/oracle-primavera-p6" class="botao shrink-0 bg-white !text-pgn-vinho hover:-translate-y-0.5">Ver o curso <%- svg('seta', 'seta', 2.2) %></a>
+    </div>
+  </div>
+</section>
+
+<% if (relacionadas.length) { %>
+<section class="py-20 pb-36">
+  <div class="mx-auto max-w-site px-6">
+    <div data-revelar><span class="traco"></span><h2 class="titulo-secao mt-5">Continue lendo</h2></div>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <% relacionadas.forEach(function (n, idx) { %><%- include('../partials/card-artigo', { n, i: idx, comResumo: true }) %><% }) %>
+    </div>
+  </div>
+</section>
+<% } else { %>
+<div class="h-28"></div>
+<% } %>
+
+<%- include('../partials/footer') %>

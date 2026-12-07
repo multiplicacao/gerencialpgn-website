@@ -1,6 +1,15 @@
+node_modules
+.env
+*.log
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+public/css/style.css
+
 # ---------------------------------------------------------------
 # docs/ — documentação do sistema
 # A pasta docs/ DEVE ser versionada no Git (não a ignore aqui),
-# mas NÃO pode ser enviada ao servidor web. Exclua docs/ de todo
-# processo de deploy (FTP, rsync, CI/CD, build, Docker etc.).
+# mas NÃO pode ser enviada ao servidor web: ela é excluída da imagem
+# Docker em .dockerignore. Mantenha essa exclusão em qualquer outro
+# processo de deploy (FTP, rsync, CI/CD etc.).
 # ---------------------------------------------------------------

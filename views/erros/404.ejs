@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+
+<section class="relative isolate overflow-hidden bg-pgn-grafite">
+  <div class="absolute inset-0 -z-10"><%- include('../ilustracoes/cenario-obra') %></div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#110b0c] via-[#110b0c]/85 to-[#110b0c]/30"></div>
+  <div class="mx-auto flex min-h-[560px] max-w-site flex-col justify-center px-6 py-20">
+    <p class="anima-subir font-titulo text-[6rem] font-extrabold leading-none text-pgn-salmao sm:text-[8rem]">404</p>
+    <h1 class="anima-subir-1 mt-4 max-w-xl font-titulo text-[2rem] font-bold leading-tight text-white sm:text-[2.6rem]">Esta página saiu do cronograma.</h1>
+    <p class="anima-subir-2 mt-4 max-w-lg text-[1.02rem] text-white/70">O endereço pode ter mudado ou não existe mais. Que tal voltar para o caminho crítico?</p>
+    <div class="anima-subir-3 mt-9 flex flex-wrap gap-3">
+      <a href="/" class="botao-primario">Ir para o início <%- svg('seta', 'seta', 2.2) %></a>
+      <a href="/cursos" class="botao-claro">Ver cursos</a>
+      <a href="/blog" class="botao-claro">Ler o blog</a>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer', { ocultarCta: true }) %>

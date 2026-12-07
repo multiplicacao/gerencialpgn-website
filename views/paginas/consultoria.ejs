@@ -1,0 +1,93 @@
+<%- include('../partials/header') %>
+
+<%- include('../partials/cabecalho-pagina', {
+  migalhas: [{ label: 'Consultoria' }],
+  sobretitulo: 'Consultoria em planejamento',
+  tituloH1: 'Sua obra no prazo,<br class="hidden sm:block" /> com <span class="text-pgn-salmao">controle de verdade</span>',
+  texto: 'Estruturamos o planejamento e o controle da sua obra com o Oracle Primavera P6, do diagnóstico aos relatórios para a diretoria.',
+  extra: '<a href="#diagnostico" class="botao-primario">Solicitar diagnóstico ' + svg('seta', 'seta', 2.2) + '</a>',
+}) %>
+
+<!-- Método -->
+<section class="relative overflow-hidden py-24">
+  <div class="mx-auto max-w-site px-6">
+    <div class="mx-auto max-w-2xl text-center" data-revelar>
+      <span class="traco mx-auto"></span>
+      <h2 class="titulo-secao mt-5">Como trabalhamos</h2>
+      <p class="mt-4 text-[1rem] text-pgn-suave">Um método em quatro etapas para sair do cronograma "de gaveta" para um planejamento que realmente orienta a obra.</p>
+    </div>
+    <div class="relative mt-16 grid gap-8 md:grid-cols-4" data-desenhar>
+      <!-- Linha que conecta as etapas -->
+      <svg class="pointer-events-none absolute left-[12%] right-[12%] top-8 hidden h-4 w-[76%] md:block" viewBox="0 0 760 16" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M0 8H760" stroke="#e8787c" stroke-width="2" stroke-dasharray="6 8" class="traco-desenho" style="--comprimento:760" />
+      </svg>
+      <% metodo.forEach(function (m, idx) { %>
+      <div class="group relative text-center" data-revelar style="--atraso: <%= (idx * 0.15).toFixed(2) %>s">
+        <span class="relative mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-white text-pgn-vinho shadow-card ring-1 ring-pgn-linha transition-all duration-500 group-hover:-translate-y-1 group-hover:bg-pgn-vinho group-hover:text-white">
+          <%- svg(m.icone, 'h-8 w-8', 1.6) %>
+          <span class="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-pgn-salmao font-titulo text-[0.7rem] font-bold text-pgn-vinho-profundo"><%= idx + 1 %></span>
+        </span>
+        <h3 class="mt-5 font-titulo text-[1.1rem] font-bold text-pgn-grafite"><%= m.titulo %></h3>
+        <p class="mx-auto mt-2 max-w-[240px] text-[0.88rem] leading-relaxed text-pgn-suave"><%= m.texto %></p>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Entregas -->
+<section class="relative bg-pgn-nevoa py-24">
+  <div class="grade-tecnica pointer-events-none absolute inset-0 opacity-70"></div>
+  <div class="relative mx-auto max-w-site px-6">
+    <div class="grid gap-10 lg:grid-cols-[360px_1fr]">
+      <div class="lg:sticky lg:top-28 lg:self-start" data-revelar="esquerda">
+        <span class="traco"></span>
+        <h2 class="titulo-secao mt-5">O que você recebe</h2>
+        <p class="mt-4 text-[1rem] leading-relaxed text-pgn-suave">Entregas concretas, prontas para uso pela sua equipe, pelo cliente e pela fiscalização.</p>
+        <p class="mt-8 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-pgn-vinho">Atendemos</p>
+        <ul class="mt-4 space-y-2.5">
+          <% consultoria.paraQuem.forEach(function (p) { %>
+          <li class="flex items-center gap-2.5 text-[0.92rem] text-pgn-grafite"><span class="text-pgn-vinho"><%- svg('check', 'h-4 w-4', 2.6) %></span><%= p %></li>
+          <% }) %>
+        </ul>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <% consultoria.entregas.forEach(function (e, idx) { %>
+        <div class="group relative overflow-hidden rounded-2xl border border-pgn-linha bg-white p-7 shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:shadow-card-hover" data-revelar style="--atraso: <%= (idx % 2 * 0.1).toFixed(2) %>s" data-inclinar="4">
+          <span class="absolute right-5 top-5 font-titulo text-[2.6rem] font-extrabold leading-none text-pgn-rosa-claro transition-colors group-hover:text-pgn-rosa">0<%= idx + 1 %></span>
+          <span class="relative grid h-12 w-12 place-items-center rounded-xl bg-pgn-rosa-claro text-pgn-vinho transition-all duration-500 group-hover:bg-pgn-vinho group-hover:text-white"><%- svg(e.icone, 'h-6 w-6') %></span>
+          <h3 class="relative mt-5 font-titulo text-[1.1rem] font-bold text-pgn-grafite"><%= e.titulo %></h3>
+          <p class="relative mt-2 text-[0.88rem] leading-relaxed text-pgn-suave"><%= e.texto %></p>
+          <span class="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-pgn-vinho to-pgn-salmao transition-transform duration-500 group-hover:scale-x-100"></span>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Formulário -->
+<section id="diagnostico" class="py-24 pb-36">
+  <div class="mx-auto grid max-w-site items-center gap-14 px-6 lg:grid-cols-2">
+    <div data-revelar="esquerda">
+      <span class="traco"></span>
+      <h2 class="titulo-secao mt-5">Vamos começar pelo diagnóstico</h2>
+      <p class="mt-4 text-[1rem] leading-relaxed text-pgn-suave">Conte um pouco sobre a sua obra. Um especialista entra em contato para entender o cenário e propor o melhor formato de atuação, sem compromisso.</p>
+      <div class="mt-10 space-y-5">
+        <% [['diagnostico', 'Conversa inicial sem custo', 'Entendemos o contrato, o prazo e os desafios da obra.'], ['documento', 'Proposta sob medida', 'Escopo, cronograma e investimento claros.'], ['acompanha', 'Atuação próxima', 'Presença no dia a dia da obra, online ou presencial.']].forEach(function (it, idx) { %>
+        <div class="flex gap-4" data-revelar style="--atraso: <%= (0.1 + idx * 0.1).toFixed(2) %>s">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-pgn-vinho text-white shadow-vinho"><%- svg(it[0], 'h-6 w-6') %></span>
+          <div><p class="font-titulo font-semibold text-pgn-grafite"><%= it[1] %></p><p class="mt-0.5 text-[0.88rem] text-pgn-suave"><%= it[2] %></p></div>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+    <div class="rounded-[1.75rem] border border-pgn-linha bg-white p-7 shadow-card-hover sm:p-10" data-revelar="direita">
+      <p class="font-titulo text-[1.3rem] font-bold text-pgn-grafite">Solicite o diagnóstico</p>
+      <p class="mb-7 mt-1 text-[0.88rem] text-pgn-suave">Responderemos em até 1 dia útil.</p>
+      <%- include('../partials/form-lead', { interesse: 'consultoria', botao: 'Quero o diagnóstico' }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

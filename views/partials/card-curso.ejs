@@ -1,0 +1,30 @@
+<%# Card de curso (home e /cursos). Recebe c (lib/conteudo/cursos.js) e i (índice, para o atraso da animação). %>
+<% const iCard = typeof i !== 'undefined' ? i : 0; %>
+<article class="group relative flex flex-col overflow-hidden rounded-2xl border border-pgn-linha bg-white shadow-card transition-all duration-500 hover:-translate-y-2 hover:border-transparent hover:shadow-card-hover" data-revelar style="--atraso: <%= (iCard * 0.12).toFixed(2) %>s">
+  <div class="relative aspect-[16/10] overflow-hidden bg-pgn-nevoa" data-gantt>
+    <div class="absolute inset-0 transition-transform duration-[1.2s] ease-out group-hover:scale-110">
+      <% if (c.imagem) { %>
+      <img src="<%= c.imagem %>" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+      <% } else { %>
+      <%- include('../ilustracoes/capa-curso', { capa: c.capa, uid: c.slug }) %>
+      <% } %>
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+    <% if (c.destaque) { %>
+    <span class="absolute left-3 top-3 rounded-md bg-pgn-vinho px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.1em] text-white shadow-vinho"><%= c.destaque %></span>
+    <% } %>
+    <span class="absolute right-3 top-3 rounded-md bg-white/90 px-2 py-1 text-[0.62rem] font-semibold text-pgn-grafite backdrop-blur"><%= c.nivel %></span>
+  </div>
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="font-titulo text-[1.06rem] font-bold leading-snug text-pgn-grafite transition-colors group-hover:text-pgn-vinho">
+      <a href="/cursos/<%= c.slug %>" class="after:absolute after:inset-0 after:z-10 focus:outline-none"><%= c.titulo %><br /><%= c.subtitulo %></a>
+    </h3>
+    <div class="mt-auto flex items-center gap-4 pt-5 text-[0.78rem] text-pgn-suave">
+      <span class="inline-flex items-center gap-1.5"><%- svg('relogio', 'h-4 w-4') %> <%= c.carga %></span>
+      <span class="inline-flex items-center gap-1.5"><%- svg('monitor', 'h-4 w-4') %> <%= c.modalidade %></span>
+      <span class="ml-auto grid h-9 w-9 place-items-center rounded-lg bg-pgn-vinho text-white shadow-vinho transition-all duration-300 group-hover:w-12 group-hover:bg-pgn-vinho-medio">
+        <%- svg('seta', 'h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5', 2.4) %>
+      </span>
+    </div>
+  </div>
+</article>

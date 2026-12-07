@@ -1,0 +1,83 @@
+<%- include('../partials/header') %>
+
+<%- include('../partials/cabecalho-pagina', {
+  migalhas: [{ label: 'Mentoria' }],
+  sobretitulo: 'Mentoria especializada',
+  tituloH1: 'Acelere sua evolução<br class="hidden sm:block" /> em <span class="text-pgn-salmao">planejamento</span>',
+  texto: 'Acompanhamento próximo de quem vive planejamento e controle de obras, para você ou para a sua equipe evoluir mais rápido no Primavera P6 e na carreira.',
+  extra: '<a href="#agendar" class="botao-primario">Agendar conversa ' + svg('seta', 'seta', 2.2) + '</a>',
+}) %>
+
+<!-- Formatos -->
+<section class="py-24">
+  <div class="mx-auto max-w-site px-6">
+    <div class="mx-auto max-w-2xl text-center" data-revelar>
+      <span class="traco mx-auto"></span>
+      <h2 class="titulo-secao mt-5">Escolha o formato</h2>
+      <p class="mt-4 text-[1rem] text-pgn-suave">Mentorias online, com encontros práticos e foco nos seus projetos reais.</p>
+    </div>
+    <div class="mt-14 grid gap-7 lg:grid-cols-2">
+      <% mentoria.formatos.forEach(function (f, idx) { %>
+      <div class="group relative overflow-hidden rounded-[1.75rem] border p-9 shadow-card transition-all duration-500 hover:-translate-y-2 hover:shadow-card-hover <%= idx === 1 ? 'border-transparent bg-pgn-grafite text-white' : 'border-pgn-linha bg-white' %>" data-revelar style="--atraso: <%= (idx * 0.15).toFixed(2) %>s" data-inclinar="3">
+        <% if (idx === 1) { %>
+        <div class="absolute inset-0 opacity-40"><%- include('../ilustracoes/cenario-obra', { compacto: true }) %></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-pgn-grafite via-pgn-grafite/90 to-pgn-vinho-escuro/80"></div>
+        <% } %>
+        <div class="relative">
+          <span class="grid h-14 w-14 place-items-center rounded-2xl transition-transform duration-500 group-hover:rotate-[-8deg] <%= idx === 1 ? 'bg-pgn-salmao text-pgn-vinho-profundo' : 'bg-pgn-rosa-claro text-pgn-vinho' %>"><%- svg(f.icone, 'h-7 w-7', 1.6) %></span>
+          <h3 class="mt-6 font-titulo text-[1.5rem] font-bold <%= idx === 1 ? 'text-white' : 'text-pgn-grafite' %>"><%= f.titulo %></h3>
+          <p class="mt-3 text-[0.98rem] leading-relaxed <%= idx === 1 ? 'text-white/70' : 'text-pgn-suave' %>"><%= f.texto %></p>
+          <ul class="mt-7 space-y-3">
+            <% f.itens.forEach(function (it) { %>
+            <li class="flex items-center gap-3 text-[0.92rem] <%= idx === 1 ? 'text-white/90' : 'text-pgn-grafite' %>">
+              <span class="grid h-6 w-6 place-items-center rounded-full <%= idx === 1 ? 'bg-white/10 text-pgn-salmao' : 'bg-pgn-rosa-claro text-pgn-vinho' %>"><%- svg('check', 'h-3.5 w-3.5', 2.8) %></span><%= it %>
+            </li>
+            <% }) %>
+          </ul>
+          <a href="#agendar" class="mt-9 <%= idx === 1 ? 'botao bg-white !text-pgn-vinho hover:-translate-y-0.5' : 'botao-primario' %>">Quero esta mentoria <%- svg('seta', 'seta', 2.2) %></a>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Jornada -->
+<section class="relative overflow-hidden bg-pgn-vinho py-24 text-white" data-desenhar>
+  <div class="absolute inset-0 bg-gradient-to-br from-pgn-vinho-escuro via-pgn-vinho to-pgn-vinho-medio"></div>
+  <div class="grade-tecnica-clara absolute inset-0 opacity-50"></div>
+  <div class="relative mx-auto max-w-site px-6">
+    <div class="max-w-2xl" data-revelar>
+      <span class="sobretitulo text-white/70">A jornada</span>
+      <h2 class="mt-5 font-titulo text-[2rem] font-bold leading-tight sm:text-[2.4rem]">Do primeiro encontro à autonomia</h2>
+    </div>
+    <ol class="relative mt-14 grid gap-10 md:grid-cols-4">
+      <svg class="pointer-events-none absolute left-0 right-0 top-7 hidden h-4 w-full md:block" viewBox="0 0 1000 16" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M30 8H970" stroke="#f4b6b3" stroke-opacity=".6" stroke-width="2" stroke-dasharray="6 8" class="traco-desenho" style="--comprimento:940" />
+      </svg>
+      <% mentoria.jornada.forEach(function (j, idx) { %>
+      <li class="relative" data-revelar style="--atraso: <%= (idx * 0.15).toFixed(2) %>s">
+        <span class="relative grid h-14 w-14 place-items-center rounded-full bg-white font-titulo text-lg font-bold text-pgn-vinho shadow-xl ring-8 ring-white/10"><%= idx + 1 %></span>
+        <h3 class="mt-6 font-titulo text-[1.15rem] font-bold"><%= j.titulo %></h3>
+        <p class="mt-2 text-[0.9rem] leading-relaxed text-white/70"><%= j.texto %></p>
+      </li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+
+<!-- Formulário -->
+<section id="agendar" class="py-24 pb-36">
+  <div class="mx-auto max-w-3xl px-6">
+    <div class="text-center" data-revelar>
+      <span class="traco mx-auto"></span>
+      <h2 class="titulo-secao mt-5">Agende uma conversa</h2>
+      <p class="mt-4 text-[1rem] text-pgn-suave">Conte o seu momento e o que você quer alcançar. Retornamos para combinar o melhor formato.</p>
+    </div>
+    <div class="mt-10 rounded-[1.75rem] border border-pgn-linha bg-white p-7 shadow-card-hover sm:p-10" data-revelar="zoom">
+      <%- include('../partials/form-lead', { interesse: 'mentoria', botao: 'Quero agendar' }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

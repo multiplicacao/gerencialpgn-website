@@ -1,0 +1,18 @@
+<%#
+  Logotipo em texto (fonte Sora): "Gerencial" grafite + "PGN" vinho, slogan embaixo.
+  Parâmetros: tamanho (px da palavra, padrão 26), claro (true em fundos escuros), slogan (padrão true).
+%>
+<%
+  const tamanhoLogo = typeof tamanho !== 'undefined' ? tamanho : 26;
+  const logoClaro = typeof claro !== 'undefined' && claro;
+  const comSlogan = typeof slogan === 'undefined' || slogan;
+%>
+<span class="inline-flex select-none flex-col leading-none" style="gap:<%= Math.round(tamanhoLogo * 0.16) %>px">
+  <span class="font-titulo font-extrabold italic tracking-[-0.04em]" style="font-size:<%= tamanhoLogo %>px">
+    <span class="<%= logoClaro ? 'text-white' : 'text-[#5d6066]' %>">Gerencial</span>
+    <span class="<%= logoClaro ? 'text-pgn-salmao' : 'text-pgn-vinho' %>">PGN</span>
+  </span>
+  <% if (comSlogan) { %>
+  <span class="font-medium <%= logoClaro ? 'text-white/60' : 'text-pgn-suave' %>" style="font-size:<%= Math.max(9, Math.round(tamanhoLogo * 0.36)) %>px;letter-spacing:.01em">Planejamento, Gerenciamento e Negócios</span>
+  <% } %>
+</span>

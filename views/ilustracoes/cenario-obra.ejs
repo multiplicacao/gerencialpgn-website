@@ -1,0 +1,100 @@
+<%#
+  Cenário de fundo: obra em construção ao pôr do sol, com guindastes animados (carrinho correndo
+  na lança, carga balançando) e luzes piscando. Usado no banner da home e nos cabeçalhos internos.
+  Parâmetro: compacto (true = esconde o guindaste secundário, para cabeçalhos baixos).
+%>
+<%
+  const cCompacto = typeof compacto !== 'undefined' && compacto;
+  // Treliça vertical (torre) entre x1 e x2, de yTopo a yBase.
+  const torre = (x1, x2, yTopo, yBase, passo) => {
+    let d = `M${x1} ${yBase}V${yTopo}M${x2} ${yBase}V${yTopo}`;
+    for (let y = yBase, i = 0; y > yTopo; y -= passo, i++) d += i % 2 ? `M${x2} ${y}L${x1} ${y - passo}` : `M${x1} ${y}L${x2} ${y - passo}`;
+    return d;
+  };
+  // Treliça horizontal (lança) entre xa e xb, entre y1 (cima) e y2 (baixo).
+  const lanca = (xa, xb, y1, y2, passo) => {
+    let d = `M${xa} ${y1}H${xb}M${xa} ${y2}H${xb}`;
+    for (let x = xa, i = 0; x < xb; x += passo, i++) d += i % 2 ? `M${x} ${y2}L${x + passo} ${y1}` : `M${x} ${y1}L${x + passo} ${y2}`;
+    return d;
+  };
+  // Estrutura do prédio: pilares e lajes.
+  const pilares = [];
+  const lajes = [];
+  for (let x = 770; x <= 1150; x += 54) pilares.push(x);
+  for (let y = 600; y >= 260; y -= 56) lajes.push(y);
+  const luzes = [[824, 545], [932, 489], [1040, 545], [878, 433], [1094, 489], [986, 377], [824, 377], [1094, 321], [932, 321]];
+%>
+<svg class="absolute inset-0 h-full w-full" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#140d0f" />
+      <stop offset=".45" stop-color="#2d1517" />
+      <stop offset=".78" stop-color="#6b2d22" />
+      <stop offset="1" stop-color="#a5523a" />
+    </linearGradient>
+    <radialGradient id="sol" cx="1040" cy="600" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb070" stop-opacity=".75" />
+      <stop offset=".35" stop-color="#e8787c" stop-opacity=".28" />
+      <stop offset="1" stop-color="#e8787c" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="chao" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a0f10" />
+      <stop offset="1" stop-color="#0b0708" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1440" height="640" fill="url(#ceu)" />
+  <circle cx="1040" cy="600" r="520" fill="url(#sol)" class="origin-[1040px_600px] animate-flutuar-lento" />
+
+  <!-- Cidade ao fundo -->
+  <path fill="#2a1416" opacity=".75" d="M0 640V520h60v-40h50v60h40v-90h70v70h50v-30h60v60h40v-120h80v100h40v-50h60v80h50V480h70v60h60v-40h50v80h40v-110h70v120h60v-60h50v70h60v-90h70v80h40v-40h60v70h50V500h70v140z" />
+
+  <% if (!cCompacto) { %>
+  <!-- Guindaste secundário (esquerda) -->
+  <g stroke="#1b1012" stroke-width="3" fill="none" opacity=".75">
+    <path d="<%= torre(612, 628, 230, 640, 20) %>" />
+    <path d="<%= lanca(380, 700, 226, 238, 16) %>" />
+    <path d="M620 190L380 228M620 190L700 228M612 230L620 190L628 230" />
+    <rect x="680" y="238" width="24" height="18" fill="#1b1012" />
+    <g class="anima-carrinho-inverso">
+      <path d="M470 238v120" stroke-width="2" />
+      <path d="M455 358h30l-4 10h-22z" fill="#1b1012" />
+    </g>
+  </g>
+  <% } %>
+
+  <!-- Prédio em construção -->
+  <g stroke="#140c0d" fill="none" stroke-linecap="square">
+    <% pilares.forEach(function (x) { %><path d="M<%= x %> 620V<%= x > 1060 ? 316 : 260 %>" stroke-width="7" /><% }) %>
+    <% lajes.forEach(function (y, i) { %><path d="M762 <%= y %>H<%= i >= lajes.length - 1 ? 1066 : 1158 %>" stroke-width="<%= i % 2 ? 9 : 11 %>" /><% }) %>
+    <!-- Escoras e contraventamentos -->
+    <path d="M770 600L824 544M878 600L932 544M986 488L1040 432M1094 600L1148 544M824 376L878 320" stroke-width="3" opacity=".8" />
+  </g>
+  <!-- Luzes da obra -->
+  <% luzes.forEach(function (l, i) { %>
+  <circle cx="<%= l[0] %>" cy="<%= l[1] %>" r="3.2" fill="#ffc37a" class="anima-piscar" style="animation-delay: <%= (i * 0.7).toFixed(1) %>s" />
+  <% }) %>
+
+  <!-- Guindaste principal -->
+  <g stroke="#120a0b" fill="none">
+    <path d="<%= torre(1240, 1264, 160, 640, 26) %>" stroke-width="4" />
+    <path d="<%= lanca(900, 1400, 150, 166, 20) %>" stroke-width="3.5" />
+    <path d="M1252 92L900 150M1252 92L1400 150M1240 150L1252 92L1264 150" stroke-width="3" />
+    <rect x="1352" y="166" width="44" height="30" fill="#120a0b" />
+    <rect x="1230" y="166" width="44" height="34" rx="3" fill="#120a0b" />
+    <!-- Carrinho, cabo e carga -->
+    <g class="anima-carrinho">
+      <rect x="996" y="164" width="26" height="9" fill="#120a0b" />
+      <g class="anima-carga" style="transform-origin: 1009px 173px">
+        <path d="M1009 173V392" stroke-width="2.4" />
+        <path d="M1001 392h16l-3 9h-10z" fill="#120a0b" />
+        <rect x="950" y="404" width="118" height="12" fill="#120a0b" />
+        <path d="M1009 401L958 404M1009 401L1060 404" stroke-width="1.6" />
+      </g>
+    </g>
+  </g>
+  <!-- Luz de sinalização no topo do guindaste -->
+  <circle cx="1252" cy="88" r="4" fill="#ff5a4f" class="anima-piscar" />
+
+  <rect y="612" width="1440" height="28" fill="url(#chao)" />
+</svg>
