@@ -127,6 +127,10 @@
 .anima-piscar { animation: piscar 3.2s ease-in-out infinite; }
 .anima-linha-hoje { animation: linha-hoje 9s ease-in-out infinite; }
 
+/* Trilha de carrossel sem barra de rolagem (continua rolável com toque, trackpad e teclado) */
+.sem-barra { scrollbar-width: none; }
+.sem-barra::-webkit-scrollbar { display: none; }
+
 /* Ilustrações dos nichos (views/ilustracoes/cena-nicho.ejs) */
 @keyframes girar { to { transform: rotate(360deg); } }
 @keyframes correia { from { transform: translate(0, 0); } to { transform: translate(44px, -10.7px); } }

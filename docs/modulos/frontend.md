@@ -16,7 +16,7 @@ Design system, layout (cabeçalho, rodapé), componentes interativos e animaçõ
 | `views/partials/logo.ejs` | Logotipo em imagem (`tamanho`: altura = tamanho × 1,55 px; `claro`: versão branca/salmão para fundos escuros) |
 | `public/imagens/marca/` | `gerencialpgn-logo.png` (fundo claro) e `gerencialpgn-logo-claro.png` (fundo escuro), recortadas de `docs/gerencialpgn-logo.png` |
 | `views/partials/cabecalho-pagina.ejs` | Topo das páginas internas (migalhas, título, cenário) |
-| `views/partials/card-curso.ejs`, `card-artigo.ejs`, `card-nicho.ejs` | Cards (o de nicho aceita `compacto`) |
+| `views/partials/card-curso.ejs`, `card-artigo.ejs`, `card-nicho.ejs` | Cards (o de nicho aceita `compacto` e `revelar`) |
 | `views/ilustracoes/cenario-obra.ejs` | Obra ao pôr do sol com guindastes animados (`compacto`) |
 | `views/ilustracoes/cenas-hero.ejs` | Cenas do banner: `gantt`, `p6`, `kpi` |
 | `views/ilustracoes/capa-curso.ejs` | Capas: `p6`, `obra`, `tubos` |
@@ -32,6 +32,9 @@ Estado: `aberto, interesse, titulo, texto`. Método: `abrir(detalhe)`. É aberto
 
 ### `banner(total, intervalo)`
 Estado: `atual, progresso, pausado`. Métodos: `ir(i)`, `tocar(e)`, `soltar(e)` (arraste no celular). Avança sozinho com `requestAnimationFrame`, pausa no hover e com a aba oculta, e não avança com movimento reduzido.
+
+### `carrossel(intervalo)`
+Carrossel rotativo da seção de nichos da home. A trilha (`x-ref="trilha"`, classe `.sem-barra`) usa scroll-snap e mostra 3 cards no desktop, 2 no tablet e 1 no celular (com o próximo aparecendo); arrastar com o dedo ou o trackpad também funciona. Estado: `atual, total, noFim, pausado, visivel`. Métodos: `ir(i)`, `avancar(passo)`, `proximo()`, `anterior()` (setas, recomeçam a contagem), `reiniciar()`, `medir()`. Avança um card a cada `intervalo` ms (padrão 5000) e volta ao primeiro no fim; só gira com a seção na tela e recomeça a contagem quando ela aparece, para o primeiro card (mineração) ficar o intervalo inteiro. Pausa com o mouse em cima, foco dentro ou aba oculta; não gira com movimento reduzido. Os cards do carrossel usam `revelar: false` (sem animação de entrada, que não dispararia fora da tela).
 
 ## Animações (`site.js`)
 

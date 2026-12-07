@@ -30,7 +30,7 @@ flowchart TD
 
 | Método | Rota | Página / resposta | Arquivo da rota | View |
 |---|---|---|---|---|
-| GET | `/` | Home: banner com 3 slides, serviços, cursos, nichos em que o P6 é padrão (`#nichos`), benefícios, consultoria/mentoria, materiais, últimos do blog, newsletter | `routes/inicio.js` | `paginas/inicio.ejs` |
+| GET | `/` | Home: banner com 3 slides, serviços, cursos, carrossel dos nichos em que o P6 é padrão (`#nichos`, mineração primeiro), benefícios, consultoria/mentoria, materiais, últimos do blog, newsletter | `routes/inicio.js` | `paginas/inicio.ejs` |
 | GET | `/cursos` | Vitrine de cursos + card in company (→ `/in-company`) | `routes/cursos.js` | `paginas/cursos.ejs` |
 | GET | `/cursos/:slug` | Página do curso com inscrição (404 se o slug não existir) | `routes/cursos.js` | `paginas/curso.ejs` |
 | GET | `/nichos/:slug` | Nicho em que o P6 é padrão (óleo e gás, energia, mineração e siderurgia, paradas, infraestrutura): obras típicas, contexto, exigências do cliente, desafios, como o P6 ajuda, indicadores, como a Gerencial PGN ajuda (cursos, mentoria, in company) e outros nichos. 404 se o slug não existir; migalha "Nichos" → `/#nichos` | `routes/nichos.js` | `paginas/nicho.ejs` |

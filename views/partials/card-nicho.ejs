@@ -1,9 +1,10 @@
 <%#
   Card de nicho (home e "Outros nichos" da página do nicho). Recebe n (lib/conteudo/nichos.js),
-  i (índice, para o atraso da animação) e compacto (true: sem o resumo).
+  i (índice, para o atraso da animação), compacto (true: sem o resumo) e revelar (false: sem a animação
+  de entrada, para cards de carrossel que começam fora da tela).
 %>
-<% const iNicho = typeof i !== 'undefined' ? i : 0; const compactoN = typeof compacto !== 'undefined' && compacto; %>
-<article class="group relative flex flex-col overflow-hidden rounded-2xl border border-pgn-linha bg-white shadow-card transition-all duration-500 hover:-translate-y-2 hover:border-transparent hover:shadow-card-hover" data-revelar style="--atraso: <%= (iNicho * 0.1).toFixed(2) %>s">
+<% const iNicho = typeof i !== 'undefined' ? i : 0; const compactoN = typeof compacto !== 'undefined' && compacto; const revelarN = typeof revelar === 'undefined' || revelar; %>
+<article class="group relative flex flex-col overflow-hidden rounded-2xl border border-pgn-linha bg-white shadow-card transition-all duration-500 hover:-translate-y-2 hover:border-transparent hover:shadow-card-hover" <% if (revelarN) { %>data-revelar style="--atraso: <%= (iNicho * 0.1).toFixed(2) %>s"<% } %>>
   <div class="relative <%= compactoN ? 'aspect-[16/9]' : 'aspect-[16/10]' %> overflow-hidden bg-pgn-nevoa">
     <div class="absolute inset-0 transition-transform duration-[1.2s] ease-out group-hover:scale-110">
       <% if (n.imagem) { %>

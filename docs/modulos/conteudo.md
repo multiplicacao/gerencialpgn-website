@@ -38,7 +38,7 @@ Para **adicionar um curso**, inclua um objeto em `CURSOS`. Ele aparece automatic
   pgn: { cursos: [slug do curso], cursoTexto, mentoria, inCompany } }
 ```
 
-Aparece na seção `#nichos` da home (`views/partials/card-nicho.ejs`), em `/nichos/<slug>` (`views/paginas/nicho.ejs`), no sitemap (fonte em `lib/sitemap.js`) e no mapa do site. Para **adicionar um nicho**, inclua um objeto em `NICHOS` (e, se quiser uma ilustração nova, uma `cena` em `views/ilustracoes/cena-nicho.ejs`).
+A ordem do array é a de exibição: **mineração e siderurgia fica sempre em primeiro**. Aparece no carrossel da seção `#nichos` da home (`views/partials/card-nicho.ejs`, componente `carrossel`), em `/nichos/<slug>` (`views/paginas/nicho.ejs`), no sitemap (fonte em `lib/sitemap.js`) e no mapa do site. Para **adicionar um nicho**, inclua um objeto em `NICHOS` (e, se quiser uma ilustração nova, uma `cena` em `views/ilustracoes/cena-nicho.ejs`).
 
 ## Quem somos (`lib/conteudo/institucional.js`)
 

@@ -133,6 +133,72 @@
         },
       };
     });
+
+    // Carrossel rotativo de cards (seção de nichos da home). Trilha com scroll-snap em x-ref="trilha":
+    // avança um card a cada `intervalo` ms e volta ao início no fim. Só gira com a seção na tela (o
+    // visitante sempre vê o primeiro card ao chegar). Pausa com o mouse em cima, com foco dentro ou com
+    // a aba oculta; sem rotação automática com prefers-reduced-motion.
+    Alpine.data('carrossel', function (intervalo) {
+      return {
+        atual: 0,
+        total: 0,
+        noFim: false,
+        pausado: false,
+        visivel: false,
+        timer: null,
+        init: function () {
+          var self = this;
+          var trilha = self.$refs.trilha;
+          if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entradas) {
+              var agora = entradas[0].isIntersecting;
+              if (agora && !self.visivel) self.reiniciar(); // o primeiro card fica o intervalo inteiro
+              self.visivel = agora;
+            }, { threshold: 0.35 }).observe(trilha);
+          } else {
+            self.visivel = true;
+          }
+          self.total = trilha.children.length;
+          trilha.addEventListener('scroll', function () { self.medir(); }, { passive: true });
+          window.addEventListener('resize', function () { self.medir(); });
+          self.medir();
+          self.reiniciar();
+        },
+        reiniciar: function () {
+          var self = this;
+          clearInterval(self.timer);
+          if (reduzMovimento) return;
+          self.timer = setInterval(function () {
+            if (self.visivel && !self.pausado && !document.hidden) self.avancar(1);
+          }, intervalo || 5000);
+        },
+        destroy: function () { clearInterval(this.timer); },
+        medir: function () {
+          var trilha = this.$refs.trilha;
+          var cards = trilha.children;
+          var x = trilha.scrollLeft;
+          var perto = 0;
+          for (var i = 0; i < cards.length; i++) {
+            if (Math.abs(cards[i].offsetLeft - cards[0].offsetLeft - x) < Math.abs(cards[perto].offsetLeft - cards[0].offsetLeft - x)) perto = i;
+          }
+          this.atual = perto;
+          this.noFim = x + trilha.clientWidth >= trilha.scrollWidth - 4;
+        },
+        ir: function (i) {
+          var trilha = this.$refs.trilha;
+          var cards = trilha.children;
+          i = (i + cards.length) % cards.length;
+          trilha.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: reduzMovimento ? 'auto' : 'smooth' });
+        },
+        avancar: function (passo) {
+          if (passo > 0) this.noFim ? this.ir(0) : this.ir(this.atual + 1);
+          else this.atual === 0 ? this.ir(this.total - 1) : this.ir(this.atual - 1);
+        },
+        // Setas e pontos: navegam e recomeçam a contagem da rotação.
+        proximo: function () { this.avancar(1); this.reiniciar(); },
+        anterior: function () { this.avancar(-1); this.reiniciar(); },
+      };
+    });
   });
 
   // -------------------------------------------------------------------------------------------
