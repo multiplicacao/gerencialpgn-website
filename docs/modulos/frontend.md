@@ -16,10 +16,11 @@ Design system, layout (cabeçalho, rodapé), componentes interativos e animaçõ
 | `views/partials/logo.ejs` | Logotipo em imagem (`tamanho`: altura = tamanho × 1,55 px; `claro`: versão branca/salmão para fundos escuros) |
 | `public/imagens/marca/` | `gerencialpgn-logo.png` (fundo claro) e `gerencialpgn-logo-claro.png` (fundo escuro), recortadas de `docs/gerencialpgn-logo.png` |
 | `views/partials/cabecalho-pagina.ejs` | Topo das páginas internas (migalhas, título, cenário) |
-| `views/partials/card-curso.ejs`, `card-artigo.ejs` | Cards |
+| `views/partials/card-curso.ejs`, `card-artigo.ejs`, `card-nicho.ejs` | Cards (o de nicho aceita `compacto`) |
 | `views/ilustracoes/cenario-obra.ejs` | Obra ao pôr do sol com guindastes animados (`compacto`) |
 | `views/ilustracoes/cenas-hero.ejs` | Cenas do banner: `gantt`, `p6`, `kpi` |
 | `views/ilustracoes/capa-curso.ejs` | Capas: `p6`, `obra`, `tubos` |
+| `views/ilustracoes/cena-nicho.ejs` | Cenas dos nichos: `oleo-gas`, `energia` (pás girando), `mineracao` (correia em movimento), `paradas` (relógio), `infraestrutura` (trem). CSS em `src/input.css` |
 
 ## Componentes Alpine (`site.js`, registrados em `alpine:init`)
 

@@ -10,9 +10,13 @@ Textos fixos do site (sem banco) e as rotas que montam as páginas institucionai
 |---|---|
 | `lib/conteudo/cursos.js` | `CURSOS` (3 cursos) e `buscar(slug)` |
 | `lib/conteudo/materiais.js` | `TIPOS` (e-book, planilha, template, ferramenta), `MATERIAIS`, `buscar`, `tipo` |
+| `lib/conteudo/institucional.js` | `IDENTIDADE` (propósito, missão, visão, valores), `FUNDADOR`, `CLIENTES`, `TRAJETORIA`, `marcaCliente(slug)`, `slugificar(texto)` |
+| `lib/conteudo/nichos.js` | `NICHOS` (5 nichos em que o P6 é padrão) e `buscar(slug)` |
 | `lib/conteudo/site.js` | `SLIDES`, `SERVICOS`, `BENEFICIOS`, `TEMAS`, `METODO`, `CONSULTORIA`, `MENTORIA`, `IN_COMPANY`, `FAQ` |
 | `routes/inicio.js` | `GET /` |
 | `routes/cursos.js` | `GET /cursos`, `GET /cursos/:slug` |
+| `routes/nichos.js` | `GET /nichos/:slug` |
+| `routes/institucional.js` | `GET /quem-somos` |
 | `routes/servicos.js` | `GET /consultoria`, `GET /mentoria`, `GET /in-company` |
 | `routes/materiais.js` | `GET /materiais` |
 
@@ -24,6 +28,30 @@ Textos fixos do site (sem banco) e as rotas que montam as páginas institucionai
 ```
 
 Para **adicionar um curso**, inclua um objeto em `CURSOS`. Ele aparece automaticamente na vitrine, no menu, no rodapé, no sitemap e como interesse dos formulários.
+
+## Estrutura de um nicho
+
+```js
+{ slug, titulo, cena: 'oleo-gas'|'energia'|'mineracao'|'paradas'|'infraestrutura', imagem: null|'/imagens/..', icone,
+  resumo, chamada, exemplos[], contexto[] (parágrafos), desafios: [{ titulo, texto }],
+  comoAjuda: [{ titulo, texto, icone }], exigencias[], indicadores[],
+  pgn: { cursos: [slug do curso], cursoTexto, mentoria, inCompany } }
+```
+
+Aparece na seção `#nichos` da home (`views/partials/card-nicho.ejs`), em `/nichos/<slug>` (`views/paginas/nicho.ejs`), no sitemap (fonte em `lib/sitemap.js`) e no mapa do site. Para **adicionar um nicho**, inclua um objeto em `NICHOS` (e, se quiser uma ilustração nova, uma `cena` em `views/ilustracoes/cena-nicho.ejs`).
+
+## Quem somos (`lib/conteudo/institucional.js`)
+
+- `IDENTIDADE`: `{ proposito, missao, visao, valores: [{ titulo, texto, icone }] }`.
+- `FUNDADOR`: `{ nome, cargo, foto: null|'/imagens/..', numeros: [{ valor, rotulo }], bio[], segmentos[] }`. Sem `foto`, a página mostra um bloco com "PGN".
+- `CLIENTES`: `[{ nome, slug }]`, com `slug` gerado do nome (ex.: `Piauí Níquel` → `piaui-niquel`).
+- `TRAJETORIA`: `[{ periodo, cargo, empresa, texto }]`, do mais recente ao mais antigo.
+
+### Marcas dos clientes
+
+Coloque o arquivo em `public/imagens/clientes/<slug>.svg` (ou `.png`, `.webp`, `.jpg`). `marcaCliente(slug)` procura o arquivo a cada acesso à página e devolve o caminho público, ou `null`; sem arquivo, o nome aparece em tipografia. Slugs atuais: `vale`, `petrobras`, `nexa-resources`, `valec`, `samarco`, `gerdau`, `usiminas`, `csn`, `votorantim-metais`, `cbmm`, `csp`, `magnesita`, `albras`, `alunorte`, `piaui-niquel`.
+
+- **Chamada por:** `routes/institucional.js`.
 
 ## Estrutura de um material
 
@@ -47,9 +75,9 @@ O formulário da página envia o interesse `in-company` (lead na conta 10). O ca
 
 ## Funções
 
-- `cursos.buscar(slug)`, `materiais.buscar(slug)`, `materiais.tipo(slug)`: busca por slug e retorna `null` se não encontrar.
+- `cursos.buscar(slug)`, `nichos.buscar(slug)`, `materiais.buscar(slug)`, `materiais.tipo(slug)`: busca por slug e retorna `null` se não encontrar.
 - Rotas: cada uma só monta os dados e renderiza a view (ver o [mapa de navegação](../mapa-de-navegacao.md)).
 
 ## Observações
 
-Os textos foram criados a partir do layout de referência e **devem ser revisados pela Gerencial PGN**: cargas horárias, níveis, módulos, materiais, FAQ e o conteúdo de `IN_COMPANY` (turma mínima de 5 e máxima recomendada de 20, cargas de 16 a 42 h, formatos).
+Os textos foram criados a partir do layout de referência e **devem ser revisados pela Gerencial PGN**: cargas horárias, níveis, módulos, materiais, FAQ, os textos de `NICHOS`, propósito, missão, visão e valores em `IDENTIDADE` e o conteúdo de `IN_COMPANY` (turma mínima de 5 e máxima recomendada de 20, cargas de 16 a 42 h, formatos).

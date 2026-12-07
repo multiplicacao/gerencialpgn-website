@@ -1,0 +1,189 @@
+<%- include('../partials/header') %>
+
+<%- include('../partials/cabecalho-pagina', {
+  migalhas: [{ label: 'Nichos', href: '/#nichos' }, { label: nicho.titulo }],
+  sobretitulo: 'Onde o Primavera P6 é padrão',
+  tituloH1: 'Primavera P6 em<br class="hidden sm:block" /> <span class="text-pgn-salmao">' + nicho.titulo.toLowerCase() + '</span>',
+  texto: nicho.chamada,
+  extra: '<div class="flex flex-wrap gap-4"><a href="#como-ajudamos" class="botao-primario">Como a Gerencial PGN ajuda ' + svg('seta', 'seta', 2.2) + '</a><a href="#p6-no-nicho" class="botao bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20">O P6 neste nicho</a></div>',
+}) %>
+
+<!-- Visão geral: ilustração + obras típicas -->
+<section class="relative -mt-10 pb-6">
+  <div class="mx-auto max-w-site px-6">
+    <div class="grid overflow-hidden rounded-[1.75rem] border border-pgn-linha bg-white shadow-card-hover lg:grid-cols-[1.2fr_1fr]" data-revelar>
+      <div class="relative min-h-[240px] overflow-hidden bg-pgn-nevoa sm:min-h-[300px]">
+        <% if (nicho.imagem) { %>
+        <img src="<%= nicho.imagem %>" alt="" class="absolute inset-0 h-full w-full object-cover" />
+        <% } else { %>
+        <%- include('../ilustracoes/cena-nicho', { cena: nicho.cena }) %>
+        <% } %>
+      </div>
+      <div class="p-8 sm:p-10">
+        <p class="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-pgn-vinho">Obras típicas</p>
+        <ul class="mt-5 space-y-3">
+          <% nicho.exemplos.forEach(function (e) { %>
+          <li class="flex items-center gap-3 text-[0.95rem] text-pgn-grafite"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-pgn-rosa-claro text-pgn-vinho"><%- svg('check', 'h-3.5 w-3.5', 2.8) %></span><%= e %></li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contexto + exigências -->
+<section class="py-24">
+  <div class="mx-auto grid max-w-site gap-14 px-6 lg:grid-cols-[1.3fr_1fr]">
+    <div data-revelar="esquerda">
+      <span class="traco"></span>
+      <h2 class="titulo-secao mt-5">Por que o P6 é o padrão em <%= nicho.titulo.toLowerCase() %></h2>
+      <div class="mt-6 space-y-5 text-[1rem] leading-relaxed text-pgn-suave">
+        <% nicho.contexto.forEach(function (p) { %><p><%= p %></p><% }) %>
+      </div>
+    </div>
+    <aside class="lg:sticky lg:top-28 lg:self-start" data-revelar="direita">
+      <div class="rounded-[1.75rem] bg-pgn-grafite p-8 text-white shadow-card sm:p-9">
+        <span class="text-pgn-salmao"><%- svg('documento', 'h-9 w-9', 1.5) %></span>
+        <h3 class="mt-5 font-titulo text-[1.35rem] font-bold">O que o cliente costuma exigir</h3>
+        <ul class="mt-6 space-y-3.5">
+          <% nicho.exigencias.forEach(function (e) { %>
+          <li class="flex items-start gap-2.5 text-[0.9rem] leading-relaxed text-white/85"><span class="mt-1 text-pgn-salmao"><%- svg('check', 'h-4 w-4', 2.6) %></span><%= e %></li>
+          <% }) %>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Desafios -->
+<section class="relative bg-pgn-nevoa py-24">
+  <div class="grade-tecnica pointer-events-none absolute inset-0 opacity-70"></div>
+  <div class="relative mx-auto max-w-site px-6">
+    <div class="mx-auto max-w-2xl text-center" data-revelar>
+      <span class="traco mx-auto"></span>
+      <h2 class="titulo-secao mt-5">Os desafios de planejamento</h2>
+      <p class="mt-4 text-[1rem] text-pgn-suave">O que torna o planejamento deste tipo de obra diferente, e onde os cronogramas costumam falhar.</p>
+    </div>
+    <div class="mt-14 grid gap-5 sm:grid-cols-2">
+      <% nicho.desafios.forEach(function (d, idx) { %>
+      <div class="group relative overflow-hidden rounded-2xl border border-pgn-linha bg-white p-8 shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:shadow-card-hover" data-revelar style="--atraso: <%= (idx % 2 * 0.1).toFixed(2) %>s">
+        <span class="absolute right-6 top-5 font-titulo text-[2.6rem] font-extrabold leading-none text-pgn-rosa-claro transition-colors group-hover:text-pgn-rosa">0<%= idx + 1 %></span>
+        <h3 class="relative pr-14 font-titulo text-[1.15rem] font-bold text-pgn-grafite"><%= d.titulo %></h3>
+        <p class="relative mt-3 text-[0.92rem] leading-relaxed text-pgn-suave"><%= d.texto %></p>
+        <span class="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-pgn-vinho to-pgn-salmao transition-transform duration-500 group-hover:scale-x-100"></span>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Como o P6 ajuda -->
+<section id="p6-no-nicho" class="scroll-mt-24 py-24">
+  <div class="mx-auto max-w-site px-6">
+    <div class="max-w-2xl" data-revelar>
+      <span class="traco"></span>
+      <h2 class="titulo-secao mt-5">Como o planejamento no Primavera P6 ajuda</h2>
+      <p class="mt-4 text-[1rem] leading-relaxed text-pgn-suave">Bem estruturado, o P6 deixa de ser só uma exigência do contrato e passa a ser a ferramenta que orienta as decisões da obra.</p>
+    </div>
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <% nicho.comoAjuda.forEach(function (c, idx) { %>
+      <div class="group rounded-2xl border border-pgn-linha bg-white p-7 shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:shadow-card-hover" data-revelar style="--atraso: <%= (idx % 3 * 0.1).toFixed(2) %>s">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-pgn-rosa-claro text-pgn-vinho transition-all duration-500 group-hover:bg-pgn-vinho group-hover:text-white"><%- svg(c.icone, 'h-6 w-6') %></span>
+        <h3 class="mt-5 font-titulo text-[1.1rem] font-bold text-pgn-grafite"><%= c.titulo %></h3>
+        <p class="mt-2 text-[0.88rem] leading-relaxed text-pgn-suave"><%= c.texto %></p>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Indicadores -->
+<section class="relative overflow-hidden bg-pgn-vinho py-20 text-white">
+  <div class="absolute inset-0 bg-gradient-to-br from-pgn-vinho-escuro via-pgn-vinho to-pgn-vinho-medio"></div>
+  <div class="grade-tecnica-clara absolute inset-0 opacity-50"></div>
+  <div class="relative mx-auto grid max-w-site gap-10 px-6 lg:grid-cols-[360px_1fr] lg:items-center">
+    <div data-revelar="esquerda">
+      <span class="sobretitulo text-white/70">Indicadores</span>
+      <h2 class="mt-5 font-titulo text-[1.9rem] font-bold leading-tight sm:text-[2.2rem]">O que acompanhar a cada atualização</h2>
+    </div>
+    <ul class="grid gap-3 sm:grid-cols-2" data-revelar="direita">
+      <% nicho.indicadores.forEach(function (i) { %>
+      <li class="flex items-center gap-3 rounded-xl bg-white/[0.07] px-5 py-4 text-[0.92rem] ring-1 ring-white/15"><span class="text-pgn-salmao"><%- svg('resultado', 'h-5 w-5', 1.8) %></span><%= i %></li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<!-- Como a Gerencial PGN ajuda -->
+<section id="como-ajudamos" class="scroll-mt-24 bg-pgn-nevoa py-24">
+  <div class="mx-auto max-w-site px-6">
+    <div class="mx-auto max-w-2xl text-center" data-revelar>
+      <span class="traco mx-auto"></span>
+      <h2 class="titulo-secao mt-5">Como a Gerencial PGN ajuda em <%= nicho.titulo.toLowerCase() %></h2>
+      <p class="mt-4 text-[1rem] text-pgn-suave">Três caminhos para você ou a sua equipe planejarem com o padrão que este mercado exige.</p>
+    </div>
+    <div class="mt-14 grid gap-7 lg:grid-cols-3">
+      <!-- Cursos -->
+      <div class="flex flex-col rounded-[1.75rem] border border-pgn-linha bg-white p-8 shadow-card" data-revelar>
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-pgn-vinho text-white shadow-vinho"><%- svg('capelo', 'h-7 w-7', 1.6) %></span>
+        <h3 class="mt-6 font-titulo text-[1.35rem] font-bold text-pgn-grafite">Cursos</h3>
+        <p class="mt-3 text-[0.92rem] leading-relaxed text-pgn-suave"><%= nicho.pgn.cursoTexto %></p>
+        <div class="mt-6 space-y-3">
+          <% cursosNicho.forEach(function (c) { %>
+          <a href="/cursos/<%= c.slug %>" class="group flex items-center gap-3 rounded-xl border border-pgn-linha p-3 transition-colors hover:border-pgn-vinho/30 hover:bg-pgn-rosa-claro/50">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-pgn-rosa-claro text-pgn-vinho"><%- svg(c.icone, 'h-5 w-5') %></span>
+            <span class="text-[0.88rem] font-semibold leading-snug text-pgn-grafite group-hover:text-pgn-vinho"><%= c.titulo.replace(/,$/, '') %> <%= c.subtitulo %></span>
+            <span class="ml-auto text-pgn-vinho transition-transform group-hover:translate-x-1"><%- svg('seta', 'h-4 w-4', 2.2) %></span>
+          </a>
+          <% }) %>
+        </div>
+        <div class="mt-auto pt-8"><a href="/cursos" class="botao-contorno w-full">Ver todos os cursos <%- svg('seta', 'seta', 2.2) %></a></div>
+      </div>
+      <!-- Mentoria -->
+      <div class="flex flex-col rounded-[1.75rem] border border-pgn-linha bg-white p-8 shadow-card" data-revelar style="--atraso: .12s">
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-pgn-vinho text-white shadow-vinho"><%- svg('pessoas', 'h-7 w-7', 1.6) %></span>
+        <h3 class="mt-6 font-titulo text-[1.35rem] font-bold text-pgn-grafite">Mentoria</h3>
+        <p class="mt-3 text-[0.92rem] leading-relaxed text-pgn-suave"><%= nicho.pgn.mentoria %></p>
+        <ul class="mt-6 space-y-2.5">
+          <% ['Encontros online 1:1 ou para equipes', 'Revisão dos seus cronogramas reais', 'Plano de evolução técnica e de carreira'].forEach(function (t) { %>
+          <li class="flex items-center gap-2.5 text-[0.88rem] text-pgn-grafite"><span class="text-pgn-vinho"><%- svg('check', 'h-4 w-4', 2.6) %></span><%= t %></li>
+          <% }) %>
+        </ul>
+        <div class="mt-auto pt-8"><a href="/mentoria" class="botao-contorno w-full">Conhecer a mentoria <%- svg('seta', 'seta', 2.2) %></a></div>
+      </div>
+      <!-- In company -->
+      <div class="relative flex flex-col overflow-hidden rounded-[1.75rem] bg-pgn-grafite p-8 text-white shadow-card-hover" data-revelar style="--atraso: .24s">
+        <div class="grade-tecnica-clara absolute inset-0 opacity-40"></div>
+        <div class="relative flex flex-1 flex-col">
+          <span class="grid h-14 w-14 place-items-center rounded-2xl bg-pgn-salmao text-pgn-vinho-profundo"><%- svg('predio', 'h-7 w-7', 1.6) %></span>
+          <h3 class="mt-6 font-titulo text-[1.35rem] font-bold">Treinamento in company</h3>
+          <p class="mt-3 text-[0.92rem] leading-relaxed text-white/75"><%= nicho.pgn.inCompany %></p>
+          <ul class="mt-6 space-y-2.5">
+            <% ['Conteúdo sob medida para o nicho', 'Exercícios com os projetos da empresa', 'Online, presencial ou híbrido'].forEach(function (t) { %>
+            <li class="flex items-center gap-2.5 text-[0.88rem] text-white/90"><span class="text-pgn-salmao"><%- svg('check', 'h-4 w-4', 2.6) %></span><%= t %></li>
+            <% }) %>
+          </ul>
+          <div class="mt-auto pt-8"><a href="/in-company" class="botao w-full bg-white !text-pgn-vinho hover:-translate-y-0.5">Solicitar proposta <%- svg('seta', 'seta', 2.2) %></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Outros nichos -->
+<section class="py-24 pb-36">
+  <div class="mx-auto max-w-site px-6">
+    <div class="flex flex-wrap items-end justify-between gap-6" data-revelar>
+      <div>
+        <span class="traco"></span>
+        <h2 class="titulo-secao mt-5">Outros nichos</h2>
+      </div>
+      <a href="/contato" class="botao-contorno">Fale com um especialista <%- svg('seta', 'seta', 2.2) %></a>
+    </div>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <% outros.forEach(function (n, idx) { %><%- include('../partials/card-nicho', { n, i: idx, compacto: true }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

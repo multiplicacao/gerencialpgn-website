@@ -63,8 +63,9 @@ router.get('/mapa-do-site', async (req, res, next) => {
       titulo: 'Mapa do site',
       descricao: 'Todas as páginas, cursos e artigos do site da Gerencial PGN.',
       canonical: '/mapa-do-site',
-      paginas: paginas.filter((p) => !p.url.startsWith('/cursos/')),
+      paginas: paginas.filter((p) => !p.url.startsWith('/cursos/') && !p.url.startsWith('/nichos/')),
       cursos: paginas.filter((p) => p.url.startsWith('/cursos/')),
+      nichos: paginas.filter((p) => p.url.startsWith('/nichos/')),
       artigos,
       categorias,
     });

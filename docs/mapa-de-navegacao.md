@@ -11,6 +11,9 @@ flowchart TD
     H --> CO[/consultoria]
     H --> ME[/mentoria]
     H --> IC
+    H -.->|rodapé| QS[/quem-somos]
+    H -->|seção #nichos| N[/nichos/:slug]
+    N -.->|cursos, mentoria, in company| C & ME & IC
     C -->|card in company| IC[/in-company]
     H --> MA[/materiais]
     H --> B[/blog]
@@ -27,9 +30,11 @@ flowchart TD
 
 | Método | Rota | Página / resposta | Arquivo da rota | View |
 |---|---|---|---|---|
-| GET | `/` | Home: banner com 3 slides, serviços, cursos, benefícios, consultoria/mentoria, materiais, últimos do blog, newsletter | `routes/inicio.js` | `paginas/inicio.ejs` |
+| GET | `/` | Home: banner com 3 slides, serviços, cursos, nichos em que o P6 é padrão (`#nichos`), benefícios, consultoria/mentoria, materiais, últimos do blog, newsletter | `routes/inicio.js` | `paginas/inicio.ejs` |
 | GET | `/cursos` | Vitrine de cursos + card in company (→ `/in-company`) | `routes/cursos.js` | `paginas/cursos.ejs` |
 | GET | `/cursos/:slug` | Página do curso com inscrição (404 se o slug não existir) | `routes/cursos.js` | `paginas/curso.ejs` |
+| GET | `/nichos/:slug` | Nicho em que o P6 é padrão (óleo e gás, energia, mineração e siderurgia, paradas, infraestrutura): obras típicas, contexto, exigências do cliente, desafios, como o P6 ajuda, indicadores, como a Gerencial PGN ajuda (cursos, mentoria, in company) e outros nichos. 404 se o slug não existir; migalha "Nichos" → `/#nichos` | `routes/nichos.js` | `paginas/nicho.ejs` |
+| GET | `/quem-somos` | Quem somos: números, a Gerencial PGN, propósito, missão, visão e valores, fundador (Pedro Gariglio Neto), empresas e projetos em que atuou (marcas) e linha do tempo da trajetória | `routes/institucional.js` | `paginas/quem-somos.ejs` |
 | GET | `/consultoria` | Método, entregas, formulário de diagnóstico | `routes/servicos.js` | `paginas/consultoria.ejs` |
 | GET | `/mentoria` | Formatos, jornada, formulário | `routes/servicos.js` | `paginas/mentoria.ejs` |
 | GET | `/in-company` | Treinamento in company: números, o que é, por que, trilhas, formatos, etapas, entregas e público, FAQ e formulário de proposta (`#proposta`, interesse `in-company`) | `routes/servicos.js` | `paginas/in-company.ejs` |
@@ -62,7 +67,7 @@ flowchart TD
 ### Rodapé (`views/partials/footer.ejs`)
 
 - Faixa "Vamos conversar sobre o seu projeto?" (oculta com `ocultarCta: true` em contato, obrigado, 404 e 500)
-- Colunas: marca e redes · Navegação · Cursos (+ in company → `/in-company`) · Newsletter e contatos
+- Colunas: marca e redes · Navegação (inclui Quem somos) · Cursos (+ in company → `/in-company`) · Newsletter e contatos
 - Linha final: copyright, Feed RSS, Mapa do site (`/mapa-do-site`), crédito Big CRM
 - Elementos globais: modal de pedido rápido (`abrir-lead`), botão flutuante de WhatsApp (se `EMPRESA_WHATSAPP` estiver definido) e voltar ao topo
 

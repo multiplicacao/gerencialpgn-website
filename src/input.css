@@ -127,6 +127,15 @@
 .anima-piscar { animation: piscar 3.2s ease-in-out infinite; }
 .anima-linha-hoje { animation: linha-hoje 9s ease-in-out infinite; }
 
+/* Ilustrações dos nichos (views/ilustracoes/cena-nicho.ejs) */
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes correia { from { transform: translate(0, 0); } to { transform: translate(44px, -10.7px); } }
+@keyframes trem { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(110px); } }
+.giro-pa, .giro-ponteiro { transform-box: view-box; transform-origin: 0 0; animation: girar 7s linear infinite; }
+.giro-ponteiro { animation-duration: 12s; }
+.correia-carga { animation: correia 1.6s linear infinite; }
+.trem-andando { animation: trem 14s ease-in-out infinite; }
+
 /* Índice do artigo: item da seção em leitura */
 .indice-ativo { color: theme('colors.pgn.vinho') !important; font-weight: 600; }
 .indice-ativo::before { background: theme('colors.pgn.vinho') !important; transform: scaleY(1) !important; }

@@ -63,6 +63,8 @@ app.use(require('./routes/seo'));
 app.use(require('./routes/inicio'));
 app.use(require('./routes/cursos'));
 app.use(require('./routes/servicos'));
+app.use(require('./routes/nichos'));
+app.use(require('./routes/institucional'));
 app.use(require('./routes/materiais'));
 app.use(require('./routes/blog'));
 app.use(require('./routes/contato'));

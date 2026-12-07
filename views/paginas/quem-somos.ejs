@@ -1,0 +1,206 @@
+<%- include('../partials/header') %>
+
+<%- include('../partials/cabecalho-pagina', {
+  migalhas: [{ label: 'Quem somos' }],
+  sobretitulo: 'Quem somos',
+  tituloH1: 'Planejamento feito por<br class="hidden sm:block" /> quem <span class="text-pgn-salmao">viveu a obra</span>',
+  texto: 'A Gerencial PGN nasce de mais de quatro décadas de planejamento e controle de grandes projetos industriais e de infraestrutura. Levamos essa experiência para a capacitação, a consultoria e a mentoria de profissionais e empresas.',
+  extra: '<div class="flex flex-wrap gap-4"><a href="#fundador" class="botao-primario">Conheça o fundador ' + svg('seta', 'seta', 2.2) + '</a><a href="#trajetoria" class="botao bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20">Trajetória</a></div>',
+}) %>
+
+<!-- Números -->
+<section class="relative -mt-10 pb-4">
+  <div class="mx-auto max-w-site px-6">
+    <div class="grid gap-px overflow-hidden rounded-[1.75rem] border border-pgn-linha bg-pgn-linha shadow-card-hover sm:grid-cols-3" data-revelar>
+      <% fundador.numeros.forEach(function (n) { %>
+      <div class="bg-white px-8 py-7">
+        <p class="font-titulo text-[2.2rem] font-extrabold leading-none text-pgn-vinho"><%= n.valor %></p>
+        <p class="mt-2 text-[0.9rem] text-pgn-suave"><%= n.rotulo %></p>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- A Gerencial PGN -->
+<section class="py-24">
+  <div class="mx-auto grid max-w-site gap-14 px-6 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+    <div data-revelar="esquerda">
+      <span class="traco"></span>
+      <h2 class="titulo-secao mt-5">A Gerencial PGN</h2>
+      <div class="mt-6 space-y-4 text-[1rem] leading-relaxed text-pgn-suave">
+        <p>A Gerencial PGN é uma empresa de planejamento, gerenciamento e capacitação em projetos. Atuamos com cursos, consultoria, mentoria e treinamentos in company em planejamento e controle de obras, com foco no Oracle Primavera P6.</p>
+        <p>O nosso diferencial é a origem: tudo o que ensinamos e aplicamos vem da prática em empreendimentos de mineração, siderurgia, metalurgia, óleo e gás, energia e ferrovias, conduzidos em ambientes EPC e EPCM para algumas das maiores empresas do país.</p>
+        <p>Por isso falamos a língua de quem está na obra: cronogramas que precisam ser aprovados pelo cliente, linhas de base que sustentam pleitos, curvas S que a diretoria cobra e equipes que precisam de um padrão para trabalhar juntas.</p>
+      </div>
+    </div>
+    <div class="relative" data-revelar="direita">
+      <div class="relative overflow-hidden rounded-[1.75rem] bg-pgn-grafite p-10 text-white shadow-card-hover">
+        <div class="absolute inset-0 opacity-40"><%- include('../ilustracoes/cenario-obra', { compacto: true }) %></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-pgn-grafite via-pgn-grafite/90 to-pgn-vinho-escuro/80"></div>
+        <div class="relative">
+          <span class="sobretitulo text-white/70">Propósito</span>
+          <p class="mt-6 font-titulo text-[1.6rem] font-bold leading-snug sm:text-[1.85rem]"><span class="text-pgn-salmao">“</span><%= identidade.proposito %><span class="text-pgn-salmao">”</span></p>
+          <div class="mt-8 flex flex-wrap gap-2">
+            <% ['Cursos', 'Consultoria', 'Mentoria', 'In company'].forEach(function (t) { %>
+            <span class="rounded-full bg-white/10 px-3.5 py-1.5 text-[0.8rem] font-medium ring-1 ring-white/15"><%= t %></span>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Missão, visão e valores -->
+<section class="relative bg-pgn-nevoa py-24">
+  <div class="grade-tecnica pointer-events-none absolute inset-0 opacity-70"></div>
+  <div class="relative mx-auto max-w-site px-6">
+    <div class="mx-auto max-w-2xl text-center" data-revelar>
+      <span class="traco mx-auto"></span>
+      <h2 class="titulo-secao mt-5">Missão, visão e valores</h2>
+      <p class="mt-4 text-[1rem] text-pgn-suave">O que nos move e como trabalhamos com alunos e clientes.</p>
+    </div>
+    <div class="mt-14 grid gap-6 lg:grid-cols-2">
+      <% [['bussola', 'Missão', identidade.missao], ['foguete', 'Visão', identidade.visao]].forEach(function (b, idx) { %>
+      <div class="relative overflow-hidden rounded-[1.75rem] border border-pgn-linha bg-white p-9 shadow-card" data-revelar style="--atraso: <%= (idx * 0.12).toFixed(2) %>s">
+        <span class="absolute -right-6 -top-6 h-28 w-28 rounded-full bg-pgn-rosa-claro"></span>
+        <span class="relative grid h-14 w-14 place-items-center rounded-2xl bg-pgn-vinho text-white shadow-vinho"><%- svg(b[0], 'h-7 w-7', 1.6) %></span>
+        <h3 class="relative mt-6 font-titulo text-[1.5rem] font-bold text-pgn-grafite"><%= b[1] %></h3>
+        <p class="relative mt-3 text-[1rem] leading-relaxed text-pgn-suave"><%= b[2] %></p>
+      </div>
+      <% }) %>
+    </div>
+    <h3 class="mt-16 text-center font-titulo text-[1.3rem] font-bold text-pgn-grafite" data-revelar>Nossos valores</h3>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <% identidade.valores.forEach(function (v, idx) { %>
+      <div class="group flex gap-4 rounded-2xl border border-pgn-linha bg-white p-6 shadow-card transition-all duration-500 hover:-translate-y-1 hover:shadow-card-hover" data-revelar style="--atraso: <%= (idx % 3 * 0.1).toFixed(2) %>s">
+        <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-pgn-rosa-claro text-pgn-vinho transition-all duration-500 group-hover:bg-pgn-vinho group-hover:text-white"><%- svg(v.icone, 'h-6 w-6') %></span>
+        <div>
+          <p class="font-titulo text-[1.05rem] font-bold text-pgn-grafite"><%= v.titulo %></p>
+          <p class="mt-1.5 text-[0.88rem] leading-relaxed text-pgn-suave"><%= v.texto %></p>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Fundador -->
+<section id="fundador" class="scroll-mt-24 py-24">
+  <div class="mx-auto grid max-w-site gap-12 px-6 lg:grid-cols-[380px_1fr]">
+    <div class="lg:sticky lg:top-28 lg:self-start" data-revelar="esquerda">
+      <div class="relative overflow-hidden rounded-[1.75rem] bg-pgn-grafite shadow-card-hover">
+        <% if (fundador.foto) { %>
+        <img src="<%= fundador.foto %>" alt="<%= fundador.nome %>" class="aspect-[4/5] w-full object-cover" />
+        <% } else { %>
+        <div class="relative grid aspect-[4/5] place-items-center overflow-hidden">
+          <div class="grade-tecnica-clara absolute inset-0 opacity-50"></div>
+          <div class="absolute inset-0 bg-gradient-to-br from-pgn-vinho-escuro/60 via-transparent to-transparent"></div>
+          <span class="relative font-titulo text-[6rem] font-extrabold tracking-tight text-white/90">PGN</span>
+        </div>
+        <% } %>
+        <div class="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 text-white">
+          <% fundador.numeros.forEach(function (n) { %>
+          <div class="px-3 py-5 text-center">
+            <p class="font-titulo text-[1.6rem] font-extrabold leading-none text-pgn-salmao"><%= n.valor %></p>
+            <p class="mt-2 text-[0.68rem] leading-snug text-white/70"><%= n.rotulo %></p>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+    <div data-revelar="direita">
+      <span class="sobretitulo">Fundador</span>
+      <h2 class="mt-4 font-titulo text-[2.2rem] font-bold leading-tight text-pgn-grafite sm:text-[2.6rem]"><%= fundador.nome %></h2>
+      <p class="mt-2 text-[1rem] font-semibold text-pgn-suave"><%= fundador.cargo %></p>
+      <div class="mt-7 space-y-5 text-[1.02rem] leading-relaxed text-pgn-texto">
+        <% fundador.bio.forEach(function (p) { %><p><%= p %></p><% }) %>
+      </div>
+      <p class="mt-10 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-pgn-vinho">Segmentos de atuação</p>
+      <div class="mt-4 flex flex-wrap gap-2.5">
+        <% fundador.segmentos.forEach(function (s) { %>
+        <span class="rounded-full bg-pgn-rosa-claro px-4 py-1.5 text-[0.86rem] font-semibold text-pgn-vinho"><%= s %></span>
+        <% }) %>
+      </div>
+      <p class="mt-8 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-pgn-vinho">Ferramentas e métodos</p>
+      <div class="mt-4 flex flex-wrap gap-2.5">
+        <% ['Oracle Primavera P6', 'MS Project', 'EPC e EPCM', 'Controle físico-financeiro', 'CAPEX e OPEX', 'Gestão de riscos', 'PMO e governança'].forEach(function (s) { %>
+        <span class="rounded-full border border-pgn-linha bg-white px-4 py-1.5 text-[0.86rem] font-medium text-pgn-grafite"><%= s %></span>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Clientes -->
+<section class="relative bg-pgn-nevoa py-24">
+  <div class="mx-auto max-w-site px-6">
+    <div class="mx-auto max-w-2xl text-center" data-revelar>
+      <span class="traco mx-auto"></span>
+      <h2 class="titulo-secao mt-5">Empresas e projetos em que atuamos</h2>
+      <p class="mt-4 text-[1rem] text-pgn-suave">Experiência construída em empreendimentos de algumas das maiores empresas da indústria e da infraestrutura do Brasil.</p>
+    </div>
+    <ul class="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      <% clientes.forEach(function (c, idx) { %>
+      <li class="group grid h-28 place-items-center rounded-2xl border border-pgn-linha bg-white px-6 shadow-card transition-all duration-500 hover:-translate-y-1 hover:shadow-card-hover" data-revelar style="--atraso: <%= (idx % 5 * 0.06).toFixed(2) %>s">
+        <% if (c.marca) { %>
+        <img src="<%= c.marca %>" alt="<%= c.nome %>" loading="lazy" class="max-h-12 max-w-full object-contain opacity-70 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0" />
+        <% } else { %>
+        <span class="text-center font-titulo text-[1.15rem] font-bold leading-tight tracking-tight text-pgn-grafite/70 transition-colors duration-500 group-hover:text-pgn-vinho"><%= c.nome %></span>
+        <% } %>
+      </li>
+      <% }) %>
+    </ul>
+    <p class="mt-8 text-center text-[0.78rem] text-pgn-suave">As marcas pertencem aos seus respectivos titulares e indicam empresas e projetos em que o fundador atuou.</p>
+  </div>
+</section>
+
+<!-- Trajetória -->
+<section id="trajetoria" class="scroll-mt-24 py-24">
+  <div class="mx-auto max-w-site px-6">
+    <div class="mx-auto max-w-2xl text-center" data-revelar>
+      <span class="traco mx-auto"></span>
+      <h2 class="titulo-secao mt-5">Trajetória profissional</h2>
+      <p class="mt-4 text-[1rem] text-pgn-suave">De 1977 aos projetos atuais: a experiência que dá base a tudo o que a Gerencial PGN faz.</p>
+    </div>
+    <ol class="relative mx-auto mt-16 max-w-5xl">
+      <span class="absolute bottom-2 left-[11px] top-2 w-px bg-gradient-to-b from-pgn-vinho via-pgn-salmao to-pgn-linha md:left-1/2 md:-translate-x-1/2" aria-hidden="true"></span>
+      <% trajetoria.forEach(function (t, idx) { const esq = idx % 2 === 0; %>
+      <li class="relative mb-10 pl-10 last:mb-0 md:grid md:grid-cols-2 md:gap-16 md:pl-0">
+        <span class="absolute left-0 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-white ring-4 ring-pgn-rosa-claro md:left-1/2 md:-translate-x-1/2" aria-hidden="true"><span class="h-2.5 w-2.5 rounded-full bg-pgn-vinho"></span></span>
+        <div class="<%= esq ? 'md:col-start-1 md:text-right' : 'md:col-start-2' %>" data-revelar="<%= esq ? 'esquerda' : 'direita' %>">
+          <p class="font-titulo text-[0.95rem] font-bold text-pgn-vinho"><%= t.periodo %></p>
+          <div class="mt-2 rounded-2xl border border-pgn-linha bg-white p-6 text-left shadow-card transition-shadow duration-500 hover:shadow-card-hover">
+            <h3 class="font-titulo text-[1.1rem] font-bold leading-snug text-pgn-grafite"><%= t.cargo %></h3>
+            <p class="mt-1 text-[0.85rem] font-semibold text-pgn-suave"><%= t.empresa %></p>
+            <p class="mt-3 text-[0.9rem] leading-relaxed text-pgn-texto"><%= t.texto %></p>
+          </div>
+        </div>
+      </li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+
+<!-- Chamada -->
+<section class="pb-36">
+  <div class="mx-auto max-w-site px-6">
+    <div class="relative overflow-hidden rounded-[1.75rem] bg-pgn-vinho p-10 text-white shadow-vinho sm:p-14" data-revelar>
+      <div class="absolute inset-0 bg-gradient-to-br from-pgn-vinho-escuro via-pgn-vinho to-pgn-vinho-medio"></div>
+      <div class="grade-tecnica-clara absolute inset-0 opacity-50"></div>
+      <div class="relative grid items-center gap-8 lg:grid-cols-[1fr_auto]">
+        <div class="max-w-2xl">
+          <h2 class="font-titulo text-[1.9rem] font-bold leading-tight sm:text-[2.2rem]">Aprenda com quem planejou grandes projetos</h2>
+          <p class="mt-3 text-[1rem] leading-relaxed text-white/75">Cursos, mentoria e treinamentos in company com a experiência de mais de 45 anos em planejamento e controle.</p>
+        </div>
+        <div class="flex flex-wrap gap-4">
+          <a href="/cursos" class="botao bg-white !text-pgn-vinho hover:-translate-y-0.5">Ver cursos <%- svg('seta', 'seta', 2.2) %></a>
+          <a href="/contato" class="botao bg-white/10 text-white ring-1 ring-white/25 hover:bg-white/20">Fale conosco</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

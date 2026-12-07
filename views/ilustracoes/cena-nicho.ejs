@@ -1,0 +1,167 @@
+<%#
+  Ilustração de um nicho (preenche o contêiner). `cena`: 'oleo-gas' | 'energia' | 'mineracao' | 'paradas' | 'infraestrutura'.
+  `escura`: true para o fundo escuro (cabeçalho da página do nicho).
+%>
+<%# Sufixo sequencial por página (idUnico, app.js) para não repetir ids de gradiente. %>
+<%
+  const u = cena + (typeof idUnico === 'function' ? idUnico() : Math.random().toString(36).slice(2, 6));
+  const escuraN = typeof escura !== 'undefined' && escura;
+  const ceu = escuraN ? ['#2a1c1d', '#120c0d'] : ['#f1e7e2', '#d9c5bb'];
+  const solo = escuraN ? '#1b1213' : '#b49a8c';
+  const est = escuraN ? '#6b5556' : '#3a3d43';
+  const est2 = escuraN ? '#4a3a3b' : '#26282c';
+%>
+<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 h-full w-full" aria-hidden="true">
+  <defs>
+    <linearGradient id="ceu<%= u %>" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="<%= ceu[0] %>"/><stop offset="1" stop-color="<%= ceu[1] %>"/></linearGradient>
+    <linearGradient id="vinho<%= u %>" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3282b"/><stop offset="1" stop-color="#741112"/></linearGradient>
+  </defs>
+  <rect width="400" height="250" fill="url(#ceu<%= u %>)"/>
+  <circle cx="320" cy="62" r="34" fill="#e8787c" opacity="<%= escuraN ? '.35' : '.55' %>"/>
+  <circle cx="320" cy="62" r="70" fill="#f4b6b3" opacity=".18"/>
+
+<% if (cena === 'oleo-gas') { %>
+  <!-- refinaria: torres, esferas, tubovia e flare -->
+  <path d="M0 200h400v50H0z" fill="<%= solo %>"/>
+  <g fill="<%= est %>">
+    <rect x="58" y="70" width="22" height="130" rx="3"/>
+    <rect x="90" y="96" width="16" height="104" rx="3"/>
+    <rect x="150" y="54" width="26" height="146" rx="3"/>
+    <rect x="186" y="110" width="14" height="90" rx="3"/>
+  </g>
+  <g stroke="<%= est2 %>" stroke-width="2" opacity=".7">
+    <path d="M58 92h22M58 120h22M58 148h22M58 176h22M150 80h26M150 112h26M150 144h26M150 176h26"/>
+  </g>
+  <rect x="146" y="50" width="34" height="8" rx="2" fill="url(#vinho<%= u %>)"/>
+  <rect x="54" y="66" width="30" height="8" rx="2" fill="url(#vinho<%= u %>)"/>
+  <g fill="<%= escuraN ? '#5a4748' : '#e9e1dc' %>" stroke="<%= est %>" stroke-width="3">
+    <circle cx="262" cy="168" r="26"/>
+    <circle cx="318" cy="172" r="22"/>
+  </g>
+  <path d="M244 194v6M280 194v6M302 194v6M334 194v6" stroke="<%= est %>" stroke-width="4"/>
+  <path d="M30 188h330M30 182h330" stroke="<%= est2 %>" stroke-width="3"/>
+  <g stroke="<%= est2 %>" stroke-width="2"><% for (let x = 40; x < 360; x += 28) { %><path d="M<%= x %> 182v18"/><% } %></g>
+  <!-- flare -->
+  <rect x="366" y="80" width="6" height="120" fill="<%= est %>"/>
+  <path d="M369 80c-10-12 0-22 0-32 6 10 12 18 0 32z" fill="#e8787c"/>
+  <path d="M369 78c-4-6 0-12 0-16 3 5 5 10 0 16z" fill="#f4b6b3"/>
+  <!-- fumaça -->
+  <g fill="#fff" opacity="<%= escuraN ? '.08' : '.5' %>"><circle cx="163" cy="36" r="10"/><circle cx="176" cy="26" r="13"/><circle cx="194" cy="20" r="9"/></g>
+
+<% } else if (cena === 'energia') { %>
+  <!-- eólicas, painéis solares e torre de transmissão -->
+  <path d="M0 196c80-18 160-18 240-6s120 12 160 4v56H0z" fill="<%= solo %>"/>
+  <% [[70, 60, 1], [150, 84, .8], [226, 70, .9]].forEach(function (t, i) { %>
+  <g>
+    <path d="M<%= t[0] - 3 %> 200l2 -<%= 200 - t[1] %>h2l2 <%= 200 - t[1] %>z" fill="<%= escuraN ? '#8a7273' : '#fff' %>"/>
+    <g transform="translate(<%= t[0] %> <%= t[1] %>)">
+      <g class="giro-pa" style="animation-duration: <%= (6 + i * 1.5).toFixed(1) %>s">
+        <% [0, 120, 240].forEach(function (a) { %><path transform="rotate(<%= a %>)" d="M0 0c3-8 4-30 1-<%= Math.round(46 * t[2]) %>-3 8-5 30-1 <%= Math.round(46 * t[2]) %>z" fill="<%= escuraN ? '#b9a0a1' : '#fff' %>" stroke="<%= est %>" stroke-width=".8"/><% }) %>
+      </g>
+      <circle r="4" fill="url(#vinho<%= u %>)"/>
+    </g>
+  </g>
+  <% }) %>
+  <!-- painéis -->
+  <g>
+    <% for (let i = 0; i < 4; i++) { %>
+    <g transform="translate(<%= 20 + i * 52 %> 214) skewX(-24)">
+      <rect width="44" height="18" fill="<%= est2 %>"/>
+      <path d="M11 0v18M22 0v18M33 0v18M0 9h44" stroke="<%= escuraN ? '#6b5556' : '#6a7280' %>" stroke-width="1"/>
+    </g>
+    <path d="M<%= 30 + i * 52 %> 232v8M<%= 58 + i * 52 %> 232v8" stroke="<%= est %>" stroke-width="2"/>
+    <% } %>
+  </g>
+  <!-- torre de transmissão -->
+  <g stroke="<%= est %>" stroke-width="2.2" fill="none">
+    <path d="M318 214l18-130 18 130M326 160h20M322 186h28M330 130h12M336 84v-10M310 98h52M316 116h40"/>
+    <path d="M326 160l24 26M346 160l-24 26M330 130l16 30M342 130l-16 30"/>
+  </g>
+  <path d="M310 98C280 112 250 116 220 112M362 98c20 10 30 14 40 14" stroke="<%= est2 %>" stroke-width="1.2" fill="none"/>
+  <circle cx="310" cy="100" r="2.5" fill="#e8787c"/><circle cx="362" cy="100" r="2.5" fill="#e8787c"/>
+
+<% } else if (cena === 'mineracao') { %>
+  <!-- montanha, correia transportadora, pilha e silo -->
+  <path d="M0 170L70 92l40 30 60-62 90 110z" fill="<%= escuraN ? '#3a2a2b' : '#c8b2a6' %>"/>
+  <path d="M110 122l60-62 30 36-34 20z" fill="<%= escuraN ? '#4a3637' : '#ddc9be' %>"/>
+  <path d="M0 200h400v50H0z" fill="<%= solo %>"/>
+  <!-- pilha -->
+  <path d="M250 200c20-40 50-52 70-52s44 20 64 52z" fill="url(#vinho<%= u %>)"/>
+  <path d="M290 160c12-8 26-10 36-6" stroke="#e8787c" stroke-width="3" fill="none" opacity=".7"/>
+  <!-- correia -->
+  <path d="M40 196L318 128" stroke="<%= est2 %>" stroke-width="7" stroke-linecap="round"/>
+  <path d="M40 190L318 122" stroke="<%= escuraN ? '#8a7273' : '#6a7280' %>" stroke-width="2"/>
+  <g stroke="<%= est %>" stroke-width="3"><% for (let i = 1; i < 7; i++) { const x = 40 + i * 40; const y = 196 - i * 9.8; %><path d="M<%= x %> <%= y %>V200"/><% } %></g>
+  <g fill="#e8787c" class="correia-carga"><% for (let i = 0; i < 6; i++) { %><circle cx="<%= 60 + i * 44 %>" cy="<%= 187 - i * 10.7 %>" r="3.2"/><% } %></g>
+  <!-- silo -->
+  <g fill="<%= est %>">
+    <rect x="18" y="120" width="34" height="62" rx="4"/>
+    <path d="M18 182h34l-8 18H26z"/>
+    <rect x="14" y="114" width="42" height="8" rx="2" fill="url(#vinho<%= u %>)"/>
+  </g>
+  <!-- caminhão -->
+  <g transform="translate(150 206)">
+    <path d="M0 0h40l10-14h22v14h8v14H0z" fill="#e8787c"/>
+    <rect x="52" y="-12" width="16" height="10" fill="<%= escuraN ? '#2a1c1d' : '#fff' %>" opacity=".7"/>
+    <circle cx="14" cy="16" r="6" fill="<%= est2 %>"/><circle cx="62" cy="16" r="6" fill="<%= est2 %>"/>
+  </g>
+
+<% } else if (cena === 'paradas') { %>
+  <!-- planta com andaimes, guindaste e relógio -->
+  <path d="M0 204h400v46H0z" fill="<%= solo %>"/>
+  <g fill="<%= est %>">
+    <rect x="40" y="96" width="70" height="108"/>
+    <rect x="120" y="60" width="30" height="144" rx="4"/>
+    <rect x="160" y="120" width="80" height="84"/>
+    <rect x="200" y="74" width="16" height="46"/>
+  </g>
+  <rect x="116" y="56" width="38" height="8" rx="2" fill="url(#vinho<%= u %>)"/>
+  <!-- andaime -->
+  <g stroke="#e8787c" stroke-width="1.6">
+    <path d="M112 64v140M158 64v140"/>
+    <% for (let y = 72; y < 204; y += 18) { %><path d="M112 <%= y %>h46"/><% } %>
+    <% for (let y = 72; y < 190; y += 36) { %><path d="M112 <%= y %>l46 18M158 <%= y + 18 %>l-46 18"/><% } %>
+  </g>
+  <g fill="<%= escuraN ? '#2a1c1d' : '#e9e1dc' %>" opacity=".8"><% for (let r = 0; r < 3; r++) { for (let c = 0; c < 3; c++) { %><rect x="<%= 50 + c * 20 %>" y="<%= 110 + r * 28 %>" width="10" height="12"/><% } } %></g>
+  <!-- guindaste -->
+  <g stroke="<%= est2 %>" stroke-width="3" fill="none">
+    <path d="M262 204V60M262 60l110 20M262 60l-24 12M262 90l34-26"/>
+    <path d="M352 76v58" stroke-width="1.5"/>
+  </g>
+  <rect x="340" y="134" width="24" height="16" fill="url(#vinho<%= u %>)"/>
+  <rect x="248" y="194" width="30" height="10" fill="<%= est2 %>"/>
+  <!-- relógio -->
+  <g transform="translate(318 172)">
+    <circle r="26" fill="<%= escuraN ? '#2a1c1d' : '#fff' %>" stroke="#741112" stroke-width="4"/>
+    <% for (let a = 0; a < 12; a++) { %><path transform="rotate(<%= a * 30 %>)" d="M0 -20v4" stroke="<%= est %>" stroke-width="2"/><% } %>
+    <path d="M0 0V-14" stroke="#741112" stroke-width="3" stroke-linecap="round"/>
+    <path class="giro-ponteiro" d="M0 0h12" stroke="#e8787c" stroke-width="2.4" stroke-linecap="round"/>
+    <circle r="2.5" fill="#741112"/>
+  </g>
+
+<% } else { %>
+  <!-- infraestrutura: viaduto, rodovia, trem e porto -->
+  <path d="M0 186c60-10 120-6 180 0s140 4 220-6v70H0z" fill="<%= solo %>"/>
+  <!-- guindaste de porto -->
+  <g stroke="<%= est %>" stroke-width="3" fill="none">
+    <path d="M330 186V70l-30 0M330 70h50M346 70l-16 30M330 100l16-30"/>
+    <path d="M366 70v40" stroke-width="1.4"/>
+  </g>
+  <rect x="356" y="110" width="22" height="14" fill="url(#vinho<%= u %>)"/>
+  <g><rect x="290" y="170" width="28" height="16" fill="#e8787c"/><rect x="318" y="170" width="28" height="16" fill="<%= est %>"/><rect x="304" y="154" width="28" height="16" fill="url(#vinho<%= u %>)"/></g>
+  <!-- viaduto -->
+  <rect x="0" y="126" width="290" height="12" fill="<%= est2 %>"/>
+  <rect x="0" y="122" width="290" height="4" fill="<%= est %>"/>
+  <g fill="<%= est %>"><% for (let x = 30; x < 290; x += 64) { %><rect x="<%= x %>" y="138" width="12" height="56"/><% } %></g>
+  <path d="M0 131h290" stroke="#f4b6b3" stroke-width="1.2" stroke-dasharray="10 8"/>
+  <!-- trem -->
+  <g class="trem-andando">
+    <rect x="40" y="104" width="62" height="18" rx="5" fill="url(#vinho<%= u %>)"/>
+    <rect x="106" y="104" width="56" height="18" rx="3" fill="#e8787c"/>
+    <g fill="<%= escuraN ? '#2a1c1d' : '#fff' %>" opacity=".75"><rect x="50" y="108" width="10" height="6"/><rect x="66" y="108" width="10" height="6"/><rect x="114" y="108" width="10" height="6"/><rect x="130" y="108" width="10" height="6"/><rect x="146" y="108" width="10" height="6"/></g>
+  </g>
+  <!-- rodovia em perspectiva -->
+  <path d="M120 250l60-56h40l60 56z" fill="<%= est2 %>"/>
+  <path d="M200 198v8M200 214v12M200 234v16" stroke="#f4b6b3" stroke-width="3"/>
+<% } %>
+</svg>

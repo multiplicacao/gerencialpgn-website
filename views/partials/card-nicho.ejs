@@ -1,0 +1,26 @@
+<%#
+  Card de nicho (home e "Outros nichos" da página do nicho). Recebe n (lib/conteudo/nichos.js),
+  i (índice, para o atraso da animação) e compacto (true: sem o resumo).
+%>
+<% const iNicho = typeof i !== 'undefined' ? i : 0; const compactoN = typeof compacto !== 'undefined' && compacto; %>
+<article class="group relative flex flex-col overflow-hidden rounded-2xl border border-pgn-linha bg-white shadow-card transition-all duration-500 hover:-translate-y-2 hover:border-transparent hover:shadow-card-hover" data-revelar style="--atraso: <%= (iNicho * 0.1).toFixed(2) %>s">
+  <div class="relative <%= compactoN ? 'aspect-[16/9]' : 'aspect-[16/10]' %> overflow-hidden bg-pgn-nevoa">
+    <div class="absolute inset-0 transition-transform duration-[1.2s] ease-out group-hover:scale-110">
+      <% if (n.imagem) { %>
+      <img src="<%= n.imagem %>" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+      <% } else { %>
+      <%- include('../ilustracoes/cena-nicho', { cena: n.cena }) %>
+      <% } %>
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"></div>
+  </div>
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="font-titulo <%= compactoN ? 'text-[1rem]' : 'text-[1.15rem]' %> font-bold leading-snug text-pgn-grafite transition-colors group-hover:text-pgn-vinho">
+      <a href="/nichos/<%= n.slug %>" class="after:absolute after:inset-0 after:z-10 focus:outline-none"><%= n.titulo %></a>
+    </h3>
+    <% if (!compactoN) { %><p class="mt-2.5 text-[0.88rem] leading-relaxed text-pgn-suave"><%= n.resumo %></p><% } %>
+    <span class="mt-auto inline-flex items-center gap-2 pt-5 text-[0.82rem] font-semibold text-pgn-vinho">
+      Ver como o P6 ajuda <%- svg('seta', 'h-4 w-4 transition-transform duration-300 group-hover:translate-x-1', 2.4) %>
+    </span>
+  </div>
+</article>

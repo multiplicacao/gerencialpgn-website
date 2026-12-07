@@ -4,8 +4,9 @@ const { ultimasNoticias } = require('../lib/noticias');
 const { CURSOS } = require('../lib/conteudo/cursos');
 const { TIPOS } = require('../lib/conteudo/materiais');
 const site = require('../lib/conteudo/site');
+const { NICHOS } = require('../lib/conteudo/nichos');
 
-// Home: banner (slides), serviços, cursos em destaque, benefícios, consultoria e mentoria,
+// Home: banner (slides), serviços, cursos em destaque, nichos, benefícios, consultoria e mentoria,
 // materiais, últimos artigos do blog (conta 10, website 6) e newsletter.
 router.get('/', async (req, res, next) => {
   try {
@@ -19,6 +20,7 @@ router.get('/', async (req, res, next) => {
       beneficios: site.BENEFICIOS,
       temas: site.TEMAS,
       cursos: CURSOS,
+      nichos: NICHOS,
       tiposMaterial: TIPOS,
       artigos,
     });

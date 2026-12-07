@@ -21,9 +21,9 @@ Ajuda os buscadores a encontrar e indexar o site (robots, sitemaps, RSS, metadad
 |---|---|---|
 | GET | `/robots.txt` | Permite tudo menos `/api/` e `/contato/obrigado`; aponta `/sitemap.xml` |
 | GET | `/sitemap.xml` | Índice de sitemaps → `sitemap-paginas.xml` e `sitemap-blog.xml`, com `lastmod` do artigo mais recente |
-| GET | `/sitemap-paginas.xml` | Páginas fixas (descobertas nas rotas) + páginas dos cursos |
+| GET | `/sitemap-paginas.xml` | Páginas fixas (descobertas nas rotas) + páginas dos cursos e dos nichos |
 | GET | `/sitemap-blog.xml` | Todos os artigos (`lastmod` = `data_cadastro`, `<image:image>` com a foto) + páginas das categorias |
-| GET | `/mapa-do-site` | As mesmas URLs em HTML: páginas, cursos, categorias e artigos com data |
+| GET | `/mapa-do-site` | As mesmas URLs em HTML: páginas, cursos, nichos, categorias e artigos com data |
 | GET | `/feed.xml` | RSS com os 30 artigos mais recentes (pubDate em -03:00) |
 | GET | `/midia/*` | Busca `<PAINEL_URL>/storage/<caminho>` e repassa, só para imagens |
 
@@ -34,6 +34,7 @@ Os sitemaps saem com `Cache-Control: public, max-age=900` (buscadores e proxies 
 - **Página nova:** qualquer `router.get('/caminho')` sem parâmetro, montado na raiz do app, entra no `sitemap-paginas.xml` e no `/mapa-do-site` sem mexer em lista nenhuma. Para deixar uma rota de fora (página de confirmação, arquivo, API), coloque-a em `EXCLUIDAS` em `lib/sitemap.js`. O título no mapa HTML vem de `TITULOS`; sem entrada, é derivado do caminho (`/nova-pagina` → "Nova pagina").
 - **Rota com parâmetro nova** (ex.: `/eventos/:slug`): precisa de uma fonte em `FONTES` que liste as URLs reais. Sem fonte, o servidor avisa no console no primeiro acesso a um sitemap, e a rota não entra. Redirecionamentos com parâmetro ficam em `IGNORADAS`.
 - **Curso novo:** basta incluí-lo em `lib/conteudo/cursos.js`.
+- **Nicho novo:** basta incluí-lo em `lib/conteudo/nichos.js` (fonte `/nichos/:slug`).
 - **Artigo novo:** cadastrado no painel (conta 10, website 6), aparece no próximo acesso ao `sitemap-blog.xml`, com a capa do blog (`/blog`), a home e o índice ganhando o novo `lastmod`. Artigo apagado sai sozinho.
 
 ## Funções (`lib/sitemap.js`)

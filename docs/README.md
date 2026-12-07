@@ -88,7 +88,7 @@ Sem banco, o site continua no ar: usa título e descrição padrão, mostra o bl
   - `data-parallax`: parallax;
   - `data-contador`: números que contam até o valor;
   - guindastes animados em `views/ilustracoes/cenario-obra.ejs`.
-- Imagens: as capas são ilustrações SVG. Para usar foto, preencha `imagem` em `lib/conteudo/cursos.js`.
+- Imagens: as capas são ilustrações SVG. Para usar foto, preencha `imagem` em `lib/conteudo/cursos.js` ou `lib/conteudo/nichos.js`.
 
 ## Convenções
 

@@ -12,6 +12,7 @@
   const blocos = [
     { titulo: 'Páginas', icone: 'casa', itens: paginas },
     { titulo: 'Cursos', icone: 'certificado', itens: cursos },
+    { titulo: 'Nichos em que o P6 é padrão', icone: 'predio', itens: typeof nichos !== 'undefined' ? nichos : [] },
     { titulo: 'Categorias do blog', icone: 'documento', itens: categorias },
   ].filter((b) => b.itens.length);
 %>

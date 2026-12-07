@@ -114,6 +114,28 @@
 </section>
 
 <!-- ============================================================================================
+     NICHOS EM QUE O PRIMAVERA P6 É PADRÃO (lib/conteudo/nichos.js → /nichos/<slug>)
+     ============================================================================================ -->
+<section id="nichos" class="relative scroll-mt-24 bg-pgn-nevoa py-24">
+  <div class="grade-tecnica pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]"></div>
+  <div class="relative mx-auto max-w-site px-6">
+    <div class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end" data-revelar>
+      <div class="max-w-2xl">
+        <span class="traco"></span>
+        <h2 class="titulo-secao mt-5">Onde o Primavera P6 é praticamente padrão</h2>
+        <p class="mt-4 text-[1rem] leading-relaxed text-pgn-suave">Nestes mercados, o cronograma em P6 é exigência de contrato e ferramenta de decisão. Veja como o planejamento ajuda em cada um deles.</p>
+      </div>
+      <a href="/contato" class="botao-contorno">Fale com um especialista <%- svg('seta', 'seta', 2.2) %></a>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
+      <% nichos.forEach(function (n, idx) { %>
+      <div class="<%= idx < 2 ? 'lg:col-span-3' : 'lg:col-span-2' %> <%= idx === nichos.length - 1 && nichos.length % 2 === 1 ? 'sm:col-span-2 lg:col-span-2' : '' %> grid"><%- include('../partials/card-nicho', { n, i: idx }) %></div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================================================
      BENEFÍCIOS (faixa vinho) + letreiro de temas
      ============================================================================================ -->
 <section class="relative overflow-hidden bg-pgn-vinho text-white" data-desenhar>
