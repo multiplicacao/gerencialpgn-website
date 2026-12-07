@@ -143,9 +143,9 @@
     </div>
     <ul class="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
       <% clientes.forEach(function (c, idx) { %>
-      <li class="group grid h-28 place-items-center rounded-2xl border border-pgn-linha bg-white px-6 shadow-card transition-all duration-500 hover:-translate-y-1 hover:shadow-card-hover" data-revelar style="--atraso: <%= (idx % 5 * 0.06).toFixed(2) %>s">
+      <li class="group grid h-28 place-items-center rounded-2xl border border-pgn-linha bg-white px-5 shadow-card transition-all duration-500 hover:-translate-y-1 hover:shadow-card-hover" data-revelar style="--atraso: <%= (idx % 5 * 0.06).toFixed(2) %>s">
         <% if (c.marca) { %>
-        <img src="<%= c.marca %>" alt="<%= c.nome %>" loading="lazy" class="max-h-12 max-w-full object-contain opacity-70 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0" />
+        <img src="<%= c.marca %>" alt="<%= c.nome %>" loading="lazy" width="400" height="150" class="h-auto w-full max-w-[220px] object-contain transition-transform duration-500 group-hover:scale-105" />
         <% } else { %>
         <span class="text-center font-titulo text-[1.15rem] font-bold leading-tight tracking-tight text-pgn-grafite/70 transition-colors duration-500 group-hover:text-pgn-vinho"><%= c.nome %></span>
         <% } %>

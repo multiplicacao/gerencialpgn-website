@@ -49,7 +49,9 @@ A ordem do array é a de exibição: **mineração e siderurgia fica sempre em p
 
 ### Marcas dos clientes
 
-Coloque o arquivo em `public/imagens/clientes/<slug>.svg` (ou `.png`, `.webp`, `.jpg`). `marcaCliente(slug)` procura o arquivo a cada acesso à página e devolve o caminho público, ou `null`; sem arquivo, o nome aparece em tipografia. Slugs atuais: `vale`, `petrobras`, `nexa-resources`, `valec`, `samarco`, `gerdau`, `usiminas`, `csn`, `votorantim-metais`, `cbmm`, `csp`, `magnesita`, `albras`, `alunorte`, `piaui-niquel`.
+As 15 marcas estão em `public/imagens/clientes/<slug>.webp`: quadro de 400x150 px com fundo transparente, logo recortado (sem margens nem fundo branco) e centralizado, com tamanho ajustado pela área para que logos largos e quadrados tenham peso visual parecido. Uma marca nova deve seguir o mesmo padrão. A página mostra as marcas coloridas, com largura de até 220 px no card.
+
+Coloque o arquivo em `public/imagens/clientes/<slug>.webp` (ou `.svg`, `.png`, `.jpg`; nessa ordem de preferência). `marcaCliente(slug)` procura o arquivo a cada acesso à página e devolve o caminho público, ou `null`; sem arquivo, o nome aparece em tipografia. Slugs atuais: `vale`, `petrobras`, `nexa-resources`, `valec`, `samarco`, `gerdau`, `usiminas`, `csn`, `votorantim-metais`, `cbmm`, `csp`, `magnesita`, `albras`, `alunorte`, `piaui-niquel`.
 
 - **Chamada por:** `routes/institucional.js`.
 
