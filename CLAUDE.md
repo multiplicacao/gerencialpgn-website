@@ -4,7 +4,7 @@
 
 Site da Gerencial PGN: Node.js + Express + EJS + Tailwind + Alpine, conectado ao MySQL do Big CRM. Mesma arquitetura do `../saverr-website`.
 
-- Conta do site, rastreio e leads: **10** (`CRM_CONTA`). Blog: notícias da conta **6** (`BLOG_CONTA`).
+- Conta do site, rastreio e leads: **10** (`CRM_CONTA`). Blog: notícias da mesma conta 10, ligadas ao website **6** (`BLOG_CONTA`, `BLOG_WEBSITE`). A conta 6 é de outro cliente (Bee): nunca usar.
 - `npm run dev` (Tailwind em watch + node --watch), `npm run build` (gera `public/css/style.css`, ignorado no Git).
 - Tabelas do Big CRM pertencem ao `../bigcrm-painel`: não criar migrations aqui. Nomes com erro de grafia herdados (`cada_cadastro`, `obsevacao`) devem ser mantidos.
 - Código e textos em português. Visão completa em `docs/README.md`.

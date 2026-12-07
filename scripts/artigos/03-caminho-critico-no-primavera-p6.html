@@ -1,0 +1,73 @@
+<p>Em toda obra existe uma sequência de atividades que define a data de término. Se qualquer uma delas atrasa um dia, a obra inteira atrasa um dia. Essa sequência é o caminho crítico, e saber identificá-la, analisá-la e protegê-la é a habilidade mais importante de quem planeja e controla obras. O problema é que, em muitos cronogramas, o caminho crítico mostrado pelo software não é o caminho crítico real.</p>
+<p>Este artigo explica como o Oracle Primavera P6 calcula o caminho crítico, por que ele às vezes aparece errado, como validar se o cronograma está mostrando a verdade e como usar essa informação para tomar decisões que realmente protegem o prazo da obra.</p>
+<h2>Resumo: caminho crítico no P6 em 6 pontos</h2>
+<ol>
+<li>O caminho crítico é a sequência de atividades com menor folga, que determina o término.</li>
+<li>O P6 identifica as atividades críticas pela folga total ou pelo caminho mais longo.</li>
+<li>Restrições de data, lags e pontas soltas são as principais causas de caminho crítico falso.</li>
+<li>Folga negativa indica que o prazo contratual já está comprometido.</li>
+<li>O caminho crítico muda ao longo da obra e precisa ser acompanhado a cada atualização.</li>
+<li>Proteger o prazo significa agir nas atividades críticas e quase críticas, e não em todas.</li>
+</ol>
+<h2>Como o P6 calcula o caminho crítico</h2>
+<p>O cálculo é feito pelo método do caminho crítico (CPM). A partir da data de dados, o P6 percorre a rede de atividades em duas passadas:</p>
+<ul>
+<li><strong>Passada de ida</strong>: calcula as datas mais cedo de início e término de cada atividade, respeitando as relações, defasagens, calendários e restrições;</li>
+<li><strong>Passada de volta</strong>: partindo da data de término do projeto, calcula as datas mais tarde em que cada atividade pode começar e terminar sem atrasar o término.</li>
+</ul>
+<p>A diferença entre as datas mais tarde e mais cedo é a <strong>folga total</strong> (total float). Uma atividade com folga total de dez dias pode atrasar até dez dias sem afetar o término do projeto. Já a <strong>folga livre</strong> (free float) indica quanto a atividade pode atrasar sem afetar o início da sucessora imediata.</p>
+<p>No P6, há duas formas principais de definir o que é crítico, configuradas nas opções de cálculo do projeto:</p>
+<ul>
+<li><strong>Folga total menor ou igual a um valor</strong>, normalmente zero: todas as atividades com folga zero ou negativa são marcadas como críticas;</li>
+<li><strong>Caminho mais longo</strong> (longest path): o P6 identifica a cadeia contínua de atividades que leva ao término mais tarde do projeto, independentemente do valor da folga.</li>
+</ul>
+<p>O caminho mais longo costuma ser a referência mais confiável, principalmente quando o cronograma tem vários calendários ou restrições, porque a folga total pode ser distorcida por esses fatores.</p>
+<h2>Por que o caminho crítico aparece errado</h2>
+<p>Quando o planejador olha o cronograma e o caminho crítico passa por uma atividade administrativa isolada, ou quando metade das atividades aparece como crítica, algo está errado na construção do cronograma. As causas mais frequentes são:</p>
+<ul>
+<li><strong>Pontas soltas</strong>: atividades sem sucessora ficam com folga calculada até o fim do projeto, ou com folga enorme, e saem do caminho crítico mesmo sendo importantes;</li>
+<li><strong>Restrições de data</strong>: uma restrição do tipo "terminar em" ou "iniciar em" força datas e cria folgas artificiais, zero ou negativas, que não refletem a lógica real;</li>
+<li><strong>Defasagens exageradas</strong>: lags longos usados para posicionar atividades no tempo escondem a dependência verdadeira e distorcem a folga;</li>
+<li><strong>Calendários diferentes</strong>: atividades em calendários distintos calculam folgas em bases diferentes, o que pode quebrar a continuidade aparente do caminho;</li>
+<li><strong>Relações início-início sem término-término</strong>: a sucessora fica livre para terminar a qualquer momento, sem ligação com o restante da rede;</li>
+<li><strong>Atividades de longa duração</strong>: uma atividade de seis meses pode esconder dentro dela a parte que realmente é crítica.</li>
+</ul>
+<h2>Como validar se o caminho crítico está correto</h2>
+<p>Antes de usar o caminho crítico para decidir qualquer coisa, vale fazer uma verificação rápida da qualidade do cronograma:</p>
+<ul>
+<li>Leia o log do cálculo do P6 e corrija as atividades sem predecessoras ou sucessoras;</li>
+<li>Filtre as atividades com restrições de data e mantenha apenas as que têm justificativa contratual ou externa;</li>
+<li>Liste as relações com defasagem e questione cada lag maior do que alguns dias;</li>
+<li>Compare o caminho crítico por folga total com o caminho mais longo. Se forem muito diferentes, investigue;</li>
+<li>Percorra o caminho crítico do início ao fim e pergunte: essa sequência faz sentido técnico na obra?</li>
+<li>Verifique se o caminho é contínuo, do marco de início ao marco de término, sem interrupções.</li>
+</ul>
+<p>Uma boa prática é fazer um teste simples: aumente a duração de uma atividade que deveria ser crítica e recalcule. Se a data de término do projeto não muda, a atividade não está realmente no caminho crítico, e a lógica precisa ser revista.</p>
+<h2>Folga negativa: o alerta que não pode ser ignorado</h2>
+<p>Quando existe uma restrição de término no projeto, como a data contratual de entrega, e o cálculo mostra que a obra terminaria depois dela, o P6 apresenta <strong>folga negativa</strong>. Uma folga de menos 30 dias significa que, mantida a lógica e as durações atuais, a obra vai atrasar 30 dias em relação ao contrato.</p>
+<p>Folga negativa não é um erro do software. É a informação mais valiosa que o cronograma pode dar, porque mostra o problema antes que ele se concretize. O pior que se pode fazer é "corrigir" a folga negativa encurtando durações sem fundamento ou criando restrições para forçar datas. O correto é tratar o problema na raiz, com um plano de recuperação.</p>
+<h2>Caminhos quase críticos merecem a mesma atenção</h2>
+<p>Focar apenas no caminho crítico é um erro comum. Atividades com folga de cinco ou dez dias podem se tornar críticas com um único problema de suprimento ou de chuva. Por isso, além do caminho crítico, vale acompanhar os caminhos quase críticos.</p>
+<p>No P6, isso pode ser feito com filtros por faixa de folga, por exemplo, atividades com folga total entre zero e quinze dias, ou com a análise de múltiplos caminhos de folga (multiple float paths), que lista as cadeias de atividades em ordem de criticidade. Essa visão mostra quais sequências estão logo atrás do caminho crítico e precisam de vigilância.</p>
+<h2>O caminho crítico muda durante a obra</h2>
+<p>O caminho crítico da linha de base raramente é o mesmo do meio da obra. Atrasos em atividades que tinham folga, antecipações, mudanças de escopo e problemas de suprimento redesenham a rede. Uma fachada que tinha dois meses de folga pode se tornar crítica depois que a esquadria atrasou na fábrica.</p>
+<p>Por isso, a cada atualização do cronograma, a análise do caminho crítico precisa ser refeita. Um bom relatório periódico mostra:</p>
+<ul>
+<li>A sequência crítica atual e como ela mudou desde a última atualização;</li>
+<li>A variação da data de término prevista em relação à linha de base;</li>
+<li>As atividades que entraram no caminho crítico e o motivo;</li>
+<li>Os caminhos quase críticos e os riscos associados a eles.</li>
+</ul>
+<h2>Como proteger o prazo usando o caminho crítico</h2>
+<p>Saber onde está o caminho crítico só tem valor se isso orientar ações. As principais alavancas para proteger ou recuperar o prazo são:</p>
+<ul>
+<li><strong>Concentrar esforços</strong>: priorizar equipes, equipamentos e liberação de frentes nas atividades críticas, em vez de distribuir recursos igualmente;</li>
+<li><strong>Paralelismo</strong>: executar em paralelo atividades que estavam em sequência, quando tecnicamente possível, revisando as relações para refletir a nova estratégia;</li>
+<li><strong>Reforço de recursos</strong>: aumentar equipes ou turnos nas atividades críticas, avaliando o custo adicional contra o custo do atraso;</li>
+<li><strong>Antecipar suprimentos</strong>: acelerar compras e fabricação de itens que alimentam atividades críticas;</li>
+<li><strong>Remover restrições</strong>: resolver pendências de projeto, licenças e liberações antes que travem o caminho crítico.</li>
+</ul>
+<p>Cada uma dessas ações deve ser simulada no P6 antes de ser executada. Uma cópia do cronograma permite testar cenários e verificar se a ação realmente recupera o prazo ou apenas transfere o problema para outro caminho.</p>
+<h2>Conclusão: um caminho crítico confiável é uma vantagem competitiva</h2>
+<p>Obras que entregam no prazo não têm menos problemas do que as outras. Elas enxergam mais cedo onde os problemas vão impactar e agem antes. Um caminho crítico bem calculado, validado e acompanhado é o que torna isso possível.</p>
+<p>Na Gerencial PGN, a análise de caminho crítico e de cenários faz parte do curso Oracle Primavera P6 – Planejamento e Controle e da consultoria em planejamento de obras. Se você quer que o cronograma da sua obra mostre a verdade e oriente as decisões, fale com um especialista.</p>

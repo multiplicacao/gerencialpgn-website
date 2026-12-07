@@ -1,0 +1,93 @@
+<p>Um cronograma bem montado é só metade do trabalho. A outra metade, a que efetivamente controla a obra, é a atualização periódica: registrar o que aconteceu, recalcular o que falta e comparar com o que foi prometido. Sem essa rotina, o cronograma envelhece em poucas semanas e deixa de representar a realidade do canteiro.</p>
+<p>Este guia mostra como usar a linha de base e o ciclo de atualização no Oracle Primavera P6 para controlar o avanço físico da obra: como salvar e gerenciar linhas de base, como registrar o progresso corretamente, como medir desvios e como transformar esses números em decisões nas reuniões de planejamento.</p>
+<h2>Resumo: o ciclo de controle do cronograma no P6</h2>
+<ol>
+<li>Salvar a linha de base do cronograma aprovado.</li>
+<li>Definir a periodicidade e a data de corte das atualizações.</li>
+<li>Coletar o avanço real com critérios objetivos de medição.</li>
+<li>Registrar datas reais, durações restantes e percentuais no P6.</li>
+<li>Recalcular o cronograma a partir da nova data de dados.</li>
+<li>Comparar com a linha de base e analisar desvios de prazo e custo.</li>
+<li>Definir ações e simular seus efeitos antes de executar.</li>
+</ol>
+<h2>O que é a linha de base e por que ela é indispensável</h2>
+<p>A linha de base (baseline) é uma cópia congelada do cronograma aprovado. Ela guarda as datas, durações, recursos e custos planejados no momento da aprovação e serve como régua para medir todo o desempenho da obra. Sem ela, é possível saber onde a obra está, mas não se ela está atrasada, nem quanto.</p>
+<p>No P6, as linhas de base são gerenciadas pelo recurso de manutenção de baselines. É possível guardar várias linhas de base para o mesmo projeto e definir qual delas será usada nas comparações. Isso permite, por exemplo, manter a linha de base contratual original e uma linha de base revisada após um aditivo de prazo aprovado.</p>
+<p>Regras importantes para a linha de base:</p>
+<ul>
+<li>Salve a linha de base somente depois que o cronograma foi validado tecnicamente e aprovado pelas partes;</li>
+<li>Não altere a linha de base para "esconder" atrasos. Revisões só devem acontecer com mudanças formais de escopo ou prazo;</li>
+<li>Documente cada nova linha de base: data, motivo e aprovação;</li>
+<li>Mantenha a linha de base original sempre disponível para comparação.</li>
+</ul>
+<h2>Defina a rotina: periodicidade e data de corte</h2>
+<p>A atualização precisa ter uma cadência fixa. Para a maioria das obras, a atualização semanal é a mais eficiente: frequente o bastante para detectar desvios cedo e espaçada o bastante para não sobrecarregar a equipe. Obras de curta duração ou com prazos muito apertados podem exigir atualizações mais frequentes nas fases críticas.</p>
+<p>A data de corte é o momento a que se refere a informação coletada, por exemplo, toda sexta-feira ao fim do expediente. No P6, ela corresponde à <strong>data de dados</strong> (data date): tudo o que está antes dela é passado e deve refletir o que realmente aconteceu; tudo o que está depois é previsão.</p>
+<h2>Colete o avanço com critérios objetivos</h2>
+<p>A qualidade da atualização depende da qualidade da informação de campo. Percentuais estimados "no olho" geram cronogramas otimistas que mostram a obra em dia até o momento em que o atraso explode. Para evitar isso, é preciso definir critérios de medição antes de a obra começar.</p>
+<p>Alguns critérios comuns:</p>
+<ul>
+<li><strong>Por quantidade executada</strong>: metros cúbicos concretados, metros quadrados de alvenaria, metros de tubulação montada, comparados com o total previsto;</li>
+<li><strong>Por marcos físicos ponderados</strong>: para atividades como a estrutura de um pavimento, pesos predefinidos para formas, armação e concretagem;</li>
+<li><strong>Zero ou cem</strong>: para atividades curtas, a atividade só conta como concluída quando termina;</li>
+<li><strong>Cinquenta-cinquenta</strong>: metade do avanço no início e metade no término, útil para atividades de duração média e difícil medição intermediária.</li>
+</ul>
+<p>Além do percentual, a coleta precisa trazer as datas reais de início e término e, para atividades em andamento, a estimativa de quanto tempo falta. Uma planilha ou formulário padronizado, preenchido pelos responsáveis de cada frente, acelera muito o trabalho.</p>
+<h2>Registre o progresso corretamente no P6</h2>
+<p>No Primavera P6, a atualização de cada atividade envolve três informações principais:</p>
+<ul>
+<li><strong>Datas reais</strong> (actual start e actual finish): quando a atividade realmente começou e terminou;</li>
+<li><strong>Duração restante</strong> (remaining duration): quanto tempo ainda falta para concluir uma atividade em andamento, estimado pelo responsável;</li>
+<li><strong>Percentual completo</strong>: que pode ser do tipo duração, físico ou por unidades, conforme configurado em cada atividade.</li>
+</ul>
+<p>Um cuidado essencial: a duração restante deve refletir a realidade, e não ser calculada automaticamente a partir do percentual. Uma atividade com 50% de avanço físico pode precisar de muito mais do que metade da duração original para terminar, se a produtividade caiu. É a duração restante que define a previsão de término.</p>
+<p>Outros pontos de atenção no registro:</p>
+<ul>
+<li>Nenhuma data planejada pode ficar antes da data de dados. Atividades que deveriam ter começado e não começaram precisam ser reprogramadas para depois da data de corte;</li>
+<li>Nenhuma data real pode ficar depois da data de dados;</li>
+<li>Atividades executadas fora da sequência lógica exigem decisão sobre o método de cálculo: lógica retida (retained logic), que respeita as relações originais para o trabalho restante, ou sobreposição de progresso (progress override), que ignora a lógica das atividades já iniciadas;</li>
+<li>Recursos e custos reais devem ser registrados quando o controle financeiro faz parte do escopo.</li>
+</ul>
+<p>O P6 também oferece a funcionalidade de atualização automática do progresso, que considera que tudo aconteceu conforme o planejado até a data de dados. Ela pode ser útil como ponto de partida, mas nunca substitui a revisão atividade por atividade com base no que aconteceu de verdade.</p>
+<h2>Recalcule e compare com a linha de base</h2>
+<p>Com o progresso registrado, recalcule o cronograma a partir da nova data de dados. O P6 reposiciona todo o trabalho restante e mostra a nova previsão de término. A partir daí, a comparação com a linha de base revela o desempenho da obra.</p>
+<p>As análises mais úteis nesta etapa são:</p>
+<ul>
+<li><strong>Variação do término</strong>: a diferença entre a data de término prevista e a da linha de base, no projeto e nos marcos contratuais;</li>
+<li><strong>Gantt comparativo</strong>: barras atuais sobrepostas às barras da linha de base, que mostram visualmente onde estão os desvios;</li>
+<li><strong>Avanço previsto e realizado</strong>: a curva S física, comparando o percentual planejado acumulado com o realizado;</li>
+<li><strong>Folga total</strong>: a evolução da folga das atividades críticas e quase críticas desde a última atualização.</li>
+</ul>
+<h2>Valor agregado: prazo e custo na mesma análise</h2>
+<p>Quando o cronograma tem custos ou recursos carregados, o P6 calcula os indicadores da gestão do valor agregado, que integram prazo e custo em uma única leitura:</p>
+<ul>
+<li><strong>Valor planejado (VP)</strong>: quanto do orçamento deveria ter sido executado até a data de corte, segundo a linha de base;</li>
+<li><strong>Valor agregado (VA)</strong>: quanto do orçamento corresponde ao trabalho efetivamente realizado;</li>
+<li><strong>Custo real (CR)</strong>: quanto foi efetivamente gasto para realizar esse trabalho;</li>
+<li><strong>Índice de desempenho de prazo (IDP = VA / VP)</strong>: abaixo de 1, a obra está produzindo menos do que o planejado;</li>
+<li><strong>Índice de desempenho de custo (IDC = VA / CR)</strong>: abaixo de 1, a obra está gastando mais do que deveria para o que produziu.</li>
+</ul>
+<p>Esses índices permitem projetar a estimativa de custo no término e mostram tendências muito antes de os números finais aparecerem. Um IDC de 0,92 no primeiro terço da obra é um alerta claro de que o orçamento não será suficiente se nada mudar.</p>
+<h2>Transforme números em decisões</h2>
+<p>A atualização só cumpre seu papel se terminar em decisões. A reunião de planejamento semanal é o lugar para isso, e funciona melhor com uma pauta fixa e objetiva:</p>
+<ul>
+<li>Avanço da semana e comparação com o previsto;</li>
+<li>Variação do término e dos marcos contratuais;</li>
+<li>Caminho crítico atual e mudanças desde a última reunião;</li>
+<li>Restrições que impedem o avanço das próximas semanas, como projetos, materiais, equipes e liberações;</li>
+<li>Ações de recuperação, com responsável e prazo;</li>
+<li>Programação das próximas duas a quatro semanas, extraída do cronograma.</li>
+</ul>
+<p>Antes de aprovar uma ação de recuperação, simule seus efeitos em uma cópia do cronograma. Reforçar uma equipe ou alterar uma sequência pode recuperar o prazo, mas também pode criar conflitos de recursos ou deslocar o caminho crítico para outra frente.</p>
+<h2>Erros que comprometem o controle</h2>
+<p>Algumas práticas destroem a confiabilidade do cronograma e devem ser evitadas:</p>
+<ul>
+<li>Atualizar apenas o percentual, sem revisar a duração restante e as datas reais;</li>
+<li>Pular atualizações em semanas corridas, acumulando informação que depois não se consegue reconstituir;</li>
+<li>Revisar a linha de base a cada atraso, o que elimina qualquer referência de desempenho;</li>
+<li>Usar restrições de data para "segurar" o término previsto;</li>
+<li>Apresentar o cronograma atualizado sem análise, como uma lista de barras que ninguém interpreta.</li>
+</ul>
+<h2>Conclusão: controle é rotina</h2>
+<p>O que diferencia uma obra controlada de uma obra apenas acompanhada é a disciplina do ciclo: medir com critério, atualizar com honestidade, comparar com a linha de base e decidir com base nos números. O Primavera P6 oferece todos os recursos para isso, mas o resultado depende do método e da rotina da equipe.</p>
+<p>A Gerencial PGN apoia empresas na implantação dessa rotina de controle, com consultoria em planejamento e o curso Controle de Prazos, Custos e Recursos. Se a sua obra precisa de um controle que antecipe desvios em vez de apenas registrá-los, fale com um especialista.</p>

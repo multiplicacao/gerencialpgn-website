@@ -17,7 +17,7 @@ Esta pasta é **versionada no Git**, mas **não vai para o servidor web**: está
 - **Stack:** Node.js 20+ · Express 4 · EJS · Tailwind CSS 3 (build para `public/css/style.css`) · Alpine.js 3 + plugin Collapse (CDN) · MySQL (`mysql2`) · `sanitize-html`.
 - **Mesma arquitetura do `saverr-website`**, com estas diferenças:
   - conta do site e dos leads: **10** (`CRM_CONTA`);
-  - blog com as notícias da conta **6** (`BLOG_CONTA`), em `/blog`;
+  - blog com as notícias da conta **10** ligadas ao website **6** (`BLOG_CONTA`, `BLOG_WEBSITE`), em `/blog`;
   - o website é encontrado pela conta (não precisa de `WEBSITE_ID`);
   - o texto das notícias é HTML do editor rico do painel, sanitizado de novo ao exibir.
 - **Sem login.** Os formulários gravam lead no Big CRM, e o rastreio grava pageviews.
@@ -45,6 +45,7 @@ views/
 public/imagens/marca/  logotipo (versões para fundo claro e escuro)
 public/js/site.js      componentes Alpine e animações
 public/js/rastreio.js  pageviews → /api/rastreio
+scripts/               publicar-artigos.js + artigos/ (artigos do blog em HTML)
 src/input.css          fonte do Tailwind (design system)
 tailwind.config.js     paleta pgn-* (vinho #741112)
 ```
@@ -58,8 +59,8 @@ Ver `.env.example`. Principais:
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME` | — | MySQL do Big CRM |
 | `CRM_CONTA` | `10` | Conta do site, rastreio e leads |
 | `WEBSITE_ID` | vazio | Id em `websites`; vazio = primeiro website da conta |
-| `BLOG_CONTA` | `6` | Conta das notícias do blog |
-| `BLOG_WEBSITE` | vazio | Filtra notícias por `ferramenta_noticias.website` |
+| `BLOG_CONTA` | `10` (ou `CRM_CONTA`) | Conta das notícias do blog. A conta 6 é de outro cliente (Bee) |
+| `BLOG_WEBSITE` | `6` | Só notícias desse website (`ferramenta_noticias.website`); `0` desliga o filtro |
 | `BLOG_SO_PUBLICADAS` | `0` | `1` = só notícias com `publicar_blog = 1` |
 | `LEAD_FUNIL`, `LEAD_ETAPA` | vazio | Se os dois estiverem definidos, cada formulário também abre um negócio |
 | `PAINEL_URL` | `https://painel.bigcrm.app.br` | Origem das fotos (proxy `/midia`) |

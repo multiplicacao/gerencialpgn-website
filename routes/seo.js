@@ -1,33 +1,73 @@
 const express = require('express');
 const router = express.Router();
 const { todasParaSitemap } = require('../lib/noticias');
-const { CURSOS } = require('../lib/conteudo/cursos');
+const sitemap = require('../lib/sitemap');
 
-// robots.txt, sitemap.xml e feed RSS montados com o domínio cadastrado no website do Big CRM.
+// robots.txt, sitemaps, mapa do site e feed RSS montados com o domínio cadastrado no website do Big CRM.
+// Os sitemaps são gerados a cada acesso (lib/sitemap.js): rotas novas e artigos novos entram sozinhos.
+//   /sitemap.xml          índice → sitemap-paginas.xml + sitemap-blog.xml
+//   /sitemap-paginas.xml  páginas fixas (rotas GET do Express) + cursos
+//   /sitemap-blog.xml     artigos (com foto) + categorias do blog
+//   /mapa-do-site         as mesmas URLs em HTML, para visitantes
 
-const xml = (s) => String(s ?? '').replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
-
-const PAGINAS_FIXAS = ['/', '/cursos', '/consultoria', '/mentoria', '/materiais', '/blog', '/contato'];
+const { xml } = sitemap;
+// Buscadores e proxies podem guardar por até 15 min; o conteúdo é sempre montado na hora.
+const CACHE = 'public, max-age=900';
 
 router.get('/robots.txt', (req, res) => {
-  res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${res.locals.site.url}/sitemap.xml\n`);
+  res.type('text/plain').send(`User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /contato/obrigado
+
+Sitemap: ${res.locals.site.url}/sitemap.xml
+`);
 });
 
 router.get('/sitemap.xml', async (req, res, next) => {
   try {
-    const base = res.locals.site.url;
-    let noticias = [];
-    try {
-      noticias = await todasParaSitemap(req.app.locals.blog);
-    } catch (err) {
-      console.error('Sitemap sem artigos (erro no banco):', err.message);
-    }
-    const urls = [
-      ...PAGINAS_FIXAS.map((p) => `<url><loc>${xml(base + p)}</loc></url>`),
-      ...CURSOS.map((c) => `<url><loc>${xml(`${base}/cursos/${c.slug}`)}</loc></url>`),
-      ...noticias.map((n) => `<url><loc>${xml(base + n.url)}</loc><lastmod>${n.dataIso}</lastmod></url>`),
-    ];
-    res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+    const { artigos } = await sitemap.urlsBlog(req.app);
+    const ultimo = sitemap.maisRecente(artigos);
+    res.set('Cache-Control', CACHE).type('application/xml').send(sitemap.indice(res.locals.site.url, [
+      { url: '/sitemap-paginas.xml', lastmod: ultimo },
+      { url: '/sitemap-blog.xml', lastmod: ultimo },
+    ]));
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/sitemap-paginas.xml', async (req, res, next) => {
+  try {
+    const urls = await sitemap.urlsPaginas(req.app);
+    res.set('Cache-Control', CACHE).type('application/xml').send(sitemap.urlset(res.locals.site.url, urls));
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/sitemap-blog.xml', async (req, res, next) => {
+  try {
+    const { artigos, categorias } = await sitemap.urlsBlog(req.app);
+    res.set('Cache-Control', CACHE).type('application/xml').send(sitemap.urlset(res.locals.site.url, [...artigos, ...categorias]));
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/mapa-do-site', async (req, res, next) => {
+  try {
+    const [paginas, { artigos, categorias }] = await Promise.all([sitemap.urlsPaginas(req.app), sitemap.urlsBlog(req.app)]);
+    res.render('paginas/mapa-do-site', {
+      pagina: 'mapa-do-site',
+      titulo: 'Mapa do site',
+      descricao: 'Todas as páginas, cursos e artigos do site da Gerencial PGN.',
+      canonical: '/mapa-do-site',
+      paginas: paginas.filter((p) => !p.url.startsWith('/cursos/')),
+      cursos: paginas.filter((p) => p.url.startsWith('/cursos/')),
+      artigos,
+      categorias,
+    });
   } catch (err) {
     next(err);
   }

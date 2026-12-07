@@ -1,0 +1,66 @@
+<%- include('../partials/header') %>
+
+<%- include('../partials/cabecalho-pagina', {
+  migalhas: [{ label: 'Mapa do site' }],
+  sobretitulo: 'Navegação',
+  tituloH1: 'Mapa do <span class="text-pgn-salmao">site</span>',
+  texto: 'Todas as páginas, cursos e artigos do blog em um só lugar. A lista é atualizada sozinha sempre que uma página ou artigo novo é publicado.',
+}) %>
+
+<%
+  const dataBr = (iso) => iso ? iso.split('-').reverse().join('/') : '';
+  const blocos = [
+    { titulo: 'Páginas', icone: 'casa', itens: paginas },
+    { titulo: 'Cursos', icone: 'certificado', itens: cursos },
+    { titulo: 'Categorias do blog', icone: 'documento', itens: categorias },
+  ].filter((b) => b.itens.length);
+%>
+
+<section class="py-20 pb-36">
+  <div class="mx-auto grid max-w-site gap-10 px-6 lg:grid-cols-[1fr_1.6fr]">
+    <div class="space-y-10">
+      <% blocos.forEach(function (b) { %>
+      <div data-revelar>
+        <h2 class="flex items-center gap-2.5 font-titulo text-[1.35rem] font-bold text-pgn-grafite">
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-pgn-rosa-claro text-pgn-vinho"><%- svg(b.icone, 'h-[1.1rem] w-[1.1rem]') %></span>
+          <%= b.titulo %>
+        </h2>
+        <ul class="mt-5 divide-y divide-pgn-linha rounded-2xl border border-pgn-linha bg-white shadow-card">
+          <% b.itens.forEach(function (i) { %>
+          <li>
+            <a href="<%= i.url %>" class="group flex items-center gap-3 px-5 py-3.5 text-[0.95rem] text-pgn-grafite transition-colors hover:text-pgn-vinho">
+              <span class="flex-1"><%= i.titulo %><% if (i.total) { %> <span class="text-pgn-suave">(<%= i.total %>)</span><% } %></span>
+              <span class="text-pgn-vinho transition-transform duration-300 group-hover:translate-x-1"><%- svg('seta', 'h-4 w-4', 2.2) %></span>
+            </a>
+          </li>
+          <% }) %>
+        </ul>
+      </div>
+      <% }) %>
+    </div>
+
+    <div data-revelar>
+      <h2 class="flex items-center gap-2.5 font-titulo text-[1.35rem] font-bold text-pgn-grafite">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-pgn-rosa-claro text-pgn-vinho"><%- svg('cronograma', 'h-[1.1rem] w-[1.1rem]') %></span>
+        Artigos do blog <span class="text-[1rem] font-semibold text-pgn-suave">(<%= artigos.length %>)</span>
+      </h2>
+      <% if (artigos.length) { %>
+      <ul class="mt-5 divide-y divide-pgn-linha rounded-2xl border border-pgn-linha bg-white shadow-card">
+        <% artigos.forEach(function (a) { %>
+        <li>
+          <a href="<%= a.url %>" class="group flex items-baseline gap-4 px-5 py-3.5 text-[0.95rem] text-pgn-grafite transition-colors hover:text-pgn-vinho">
+            <time datetime="<%= a.lastmod %>" class="w-[5.5rem] shrink-0 text-[0.8rem] tabular-nums text-pgn-suave"><%= dataBr(a.lastmod) %></time>
+            <span class="flex-1"><%= a.titulo %></span>
+          </a>
+        </li>
+        <% }) %>
+      </ul>
+      <% } else { %>
+      <p class="mt-5 text-pgn-suave">Nenhum artigo publicado no momento.</p>
+      <% } %>
+      <p class="mt-8 text-[0.85rem] text-pgn-suave">Para buscadores: <a href="/sitemap.xml" class="font-semibold text-pgn-vinho hover:underline">sitemap.xml</a> · <a href="/feed.xml" class="font-semibold text-pgn-vinho hover:underline">Feed RSS</a></p>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

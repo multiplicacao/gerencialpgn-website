@@ -19,7 +19,7 @@ Sobe o Express, define os dados globais das views e a ordem dos middlewares e ro
 |---|---|
 | `conta` | `CRM_CONTA` (padrão 10) |
 | `websiteId` | `WEBSITE_ID` ou `null` |
-| `blog` | `{ conta: BLOG_CONTA (6), website: BLOG_WEBSITE, soPublicadas: BLOG_SO_PUBLICADAS === '1' }` |
+| `blog` | `{ conta: BLOG_CONTA (10), website: BLOG_WEBSITE (6), soPublicadas: BLOG_SO_PUBLICADAS === '1' }` |
 | `empresa` | `lib/empresa.js` |
 | `svg` | função de ícones |
 | `interesses`, `perfis` | opções dos formulários (`lib/leads.js`) |

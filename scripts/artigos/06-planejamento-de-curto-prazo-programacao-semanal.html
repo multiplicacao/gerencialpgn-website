@@ -1,0 +1,82 @@
+<p>Um cronograma de obra bem feito mostra o caminho até a entrega, mas não diz ao mestre de obras o que cada equipe deve fazer na segunda-feira. Entre o cronograma geral, com meses de horizonte, e o trabalho diário do canteiro existe uma lacuna. Quando ela não é preenchida, cada encarregado decide sozinho o que executar, as equipes trabalham onde é mais fácil, e não onde é mais importante, e o cronograma deixa de comandar a obra.</p>
+<p>Este artigo mostra como preencher essa lacuna com o planejamento em níveis: como desdobrar o cronograma em uma programação de médio prazo que remove restrições e em uma programação semanal que distribui o trabalho, e como medir se os compromissos assumidos estão sendo cumpridos.</p>
+<h2>Resumo: os três níveis do planejamento de obra</h2>
+<ol>
+<li>Longo prazo: o cronograma geral, com marcos, caminho crítico e estratégia.</li>
+<li>Médio prazo: a janela de quatro a seis semanas, focada em remover restrições.</li>
+<li>Curto prazo: a programação semanal, com tarefas e responsáveis por equipe.</li>
+<li>A medição do cumprimento dos compromissos fecha o ciclo e gera aprendizado.</li>
+</ol>
+<h2>Por que o cronograma geral não basta</h2>
+<p>O cronograma geral, normalmente construído no Oracle Primavera P6, é a referência estratégica da obra. Ele trabalha com atividades de uma a quatro semanas, define o caminho crítico e serve para controlar prazo e custo. Mas ele não foi feito para o nível de detalhe do dia a dia.</p>
+<p>Uma atividade como "Alvenaria do 5º pavimento", com três semanas de duração, envolve dezenas de decisões que o cronograma não mostra: por qual apartamento começar, quantos pedreiros alocar, quando os blocos precisam estar no pavimento, se a marcação foi liberada, se as instalações embutidas já estão definidas. É no planejamento de curto e médio prazo que essas decisões são tomadas.</p>
+<h2>Médio prazo: a janela de remoção de restrições</h2>
+<p>O planejamento de médio prazo, também chamado de lookahead, olha para as próximas quatro a seis semanas do cronograma e faz uma pergunta para cada atividade: o que precisa estar pronto para que ela possa começar na data prevista?</p>
+<p>As respostas são as restrições. As mais comuns em obra são:</p>
+<ul>
+<li>Projetos: falta de projeto liberado para construção, revisões pendentes, incompatibilidades entre disciplinas;</li>
+<li>Materiais: pedidos não emitidos, entregas atrasadas, falta de armazenamento no canteiro;</li>
+<li>Mão de obra: equipes não contratadas, empreiteiro sem efetivo suficiente;</li>
+<li>Equipamentos: grua, elevador de obra ou bomba de concreto indisponíveis;</li>
+<li>Frente de trabalho: serviço predecessor não concluído, área ocupada por outra equipe;</li>
+<li>Liberações: licenças, inspeções, aprovações do cliente ou da fiscalização;</li>
+<li>Segurança: proteções coletivas, andaimes e linhas de vida ainda não instalados.</li>
+</ul>
+<p>Cada restrição recebe um responsável e uma data-limite para ser removida. A reunião de médio prazo acompanha essa lista toda semana. O objetivo é simples: só programar para a semana seguinte as atividades que estejam realmente livres de restrições.</p>
+<p>Essa disciplina muda a dinâmica da obra. Em vez de descobrir na segunda-feira que o material não chegou, a equipe identifica o problema com semanas de antecedência, quando ainda há tempo de acelerar o pedido ou reorganizar a sequência.</p>
+<h2>Curto prazo: a programação semanal</h2>
+<p>Com as restrições removidas, a programação semanal define o que cada equipe vai executar na semana, onde e em que quantidade. Ela é construída em uma reunião rápida, geralmente no fim da semana anterior, com a participação dos encarregados e dos representantes dos empreiteiros.</p>
+<p>Uma boa programação semanal tem algumas características:</p>
+<ul>
+<li>As tarefas são específicas e mensuráveis, como "Alvenaria dos apartamentos 501 a 504", e não genéricas, como "Alvenaria do 5º";</li>
+<li>Cada tarefa tem um responsável que se compromete a executá-la;</li>
+<li>Só entram tarefas sem restrições pendentes;</li>
+<li>A quantidade programada é compatível com a capacidade real da equipe;</li>
+<li>As tarefas estão alinhadas com o cronograma geral, priorizando o caminho crítico;</li>
+<li>Existe uma pequena reserva de tarefas prontas para o caso de alguma programada ficar impedida.</li>
+</ul>
+<p>O ponto central é o compromisso. A programação semanal não é uma ordem de cima para baixo; é um acordo entre quem planeja e quem executa sobre o que é possível realizar. Quando o encarregado participa da definição, ele assume a responsabilidade pelo resultado.</p>
+<h2>Medindo o cumprimento: o percentual de planos concluídos</h2>
+<p>No fim da semana, cada tarefa programada é avaliada de forma objetiva: foi concluída ou não. A relação entre as tarefas concluídas e as programadas é o <strong>percentual de planos concluídos</strong> (PPC), um indicador central das metodologias de planejamento colaborativo, como o Last Planner System.</p>
+<p>O PPC mede a confiabilidade do planejamento. Um PPC baixo e recorrente indica que a equipe está programando mais do que consegue entregar, ou que as restrições não estão sendo removidas a tempo. Mais importante do que o número, porém, é a análise das causas de não cumprimento. Para cada tarefa não concluída, registra-se o motivo:</p>
+<ul>
+<li>Falta de material;</li>
+<li>Falta de projeto ou informação;</li>
+<li>Mão de obra insuficiente;</li>
+<li>Equipamento indisponível;</li>
+<li>Serviço predecessor não concluído;</li>
+<li>Condições climáticas;</li>
+<li>Superestimativa da produtividade;</li>
+<li>Mudança de prioridade.</li>
+</ul>
+<p>Com algumas semanas de registro, os padrões ficam claros. Se a maior parte das falhas vem de material, o problema está em suprimentos. Se vem de produtividade superestimada, as programações precisam ser mais realistas. Essa análise transforma cada falha em aprendizado e melhora continuamente o planejamento.</p>
+<h2>Integrando os níveis com o Primavera P6</h2>
+<p>Os três níveis precisam conversar entre si. O Primavera P6 é o lugar natural do longo prazo, mas também pode alimentar os outros níveis:</p>
+<ul>
+<li>Filtros por data no P6 geram a lista de atividades da janela de médio prazo, que serve de base para o levantamento de restrições;</li>
+<li>Códigos de atividade podem identificar o responsável ou o empreiteiro de cada atividade, facilitando a distribuição da programação;</li>
+<li>Restrições relevantes podem ser registradas como atividades ou marcos no próprio cronograma, como "Liberação do projeto de instalações do 6º", para que seu impacto no caminho crítico fique visível;</li>
+<li>O avanço da programação semanal alimenta a atualização do cronograma geral, mantendo os níveis coerentes.</li>
+</ul>
+<p>A regra é que a informação flua nos dois sentidos: o cronograma define as prioridades da programação semanal, e o que acontece no canteiro atualiza o cronograma.</p>
+<h2>A rotina semanal que funciona</h2>
+<p>Uma rotina enxuta, que muitas obras adotam com bons resultados, organiza a semana assim:</p>
+<ul>
+<li>Sexta-feira: medição do avanço da semana e cálculo do PPC;</li>
+<li>Sexta-feira ou segunda-feira cedo: atualização do cronograma geral com a data de corte;</li>
+<li>Segunda-feira: reunião de médio prazo, revisando restrições da janela de seis semanas;</li>
+<li>Quinta ou sexta-feira: reunião de curto prazo, definindo a programação da semana seguinte com os encarregados.</li>
+</ul>
+<p>As reuniões precisam ser curtas e objetivas. Uma reunião de curto prazo bem conduzida leva de 30 a 45 minutos. O segredo está na preparação: a lista de restrições e a proposta de programação chegam prontas, e a reunião serve para validar e assumir compromissos.</p>
+<h2>Erros comuns no planejamento de curto prazo</h2>
+<ul>
+<li>Programar a semana copiando o cronograma geral, sem verificar restrições;</li>
+<li>Programar mais tarefas do que a equipe consegue executar, para "garantir";</li>
+<li>Fazer a programação sem os encarregados, que depois não se comprometem com ela;</li>
+<li>Medir o PPC sem analisar as causas de não cumprimento;</li>
+<li>Deixar o cronograma geral desatualizado, de forma que os níveis deixam de conversar;</li>
+<li>Abandonar a rotina quando a obra aperta, justamente quando ela é mais necessária.</li>
+</ul>
+<h2>Conclusão: o cronograma ganha vida no canteiro</h2>
+<p>O planejamento em níveis é o que conecta a estratégia da obra ao trabalho de cada equipe. O cronograma define para onde ir; a programação de médio prazo garante que o caminho esteja livre; a programação semanal transforma o plano em compromissos concretos. É assim que o planejamento sai do escritório e passa a produzir resultado no canteiro.</p>
+<p>A Gerencial PGN apoia construtoras na implantação dessa rotina, integrando o cronograma no Primavera P6 com o planejamento de médio e curto prazo, por meio de consultoria e mentoria para equipes. Fale com um especialista para levar esse método para a sua obra.</p>

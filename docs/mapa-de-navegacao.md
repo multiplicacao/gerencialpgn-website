@@ -17,6 +17,8 @@ flowchart TD
     CT -->|POST sem JS| OB[/contato/obrigado]
     C1 & CO & ME & MA & CT -.->|form via fetch| API[(POST /contato → lead conta 10)]
     H & B -.->|newsletter| NL[(POST /newsletter → lead conta 10)]
+    H -.->|rodapé| MS[/mapa-do-site]
+    SM[(/sitemap.xml)] --> SP[(/sitemap-paginas.xml)] & SB[(/sitemap-blog.xml)]
 ```
 
 ## Páginas e rotas
@@ -38,7 +40,10 @@ flowchart TD
 | GET | `/contato/obrigado` | Confirmação (noindex) | `routes/contato.js` | `paginas/obrigado.ejs` |
 | POST | `/api/rastreio` | Pageview → `websites_visitas` (sempre 204) | `routes/rastreio.js` | — |
 | GET | `/midia/*` | Proxy das fotos do painel (só imagens) | `routes/midia.js` | — |
-| GET | `/robots.txt`, `/sitemap.xml`, `/feed.xml` | SEO | `routes/seo.js` | — |
+| GET | `/mapa-do-site` | Mapa do site em HTML: páginas, cursos, categorias e artigos (gerado das rotas e do banco) | `routes/seo.js` | `paginas/mapa-do-site.ejs` |
+| GET | `/sitemap.xml` | Índice de sitemaps → `/sitemap-paginas.xml` e `/sitemap-blog.xml` | `routes/seo.js` | — |
+| GET | `/sitemap-paginas.xml`, `/sitemap-blog.xml` | Sitemaps gerados a cada acesso (`lib/sitemap.js`): páginas novas e artigos novos entram sozinhos | `routes/seo.js` | — |
+| GET | `/robots.txt`, `/feed.xml` | SEO | `routes/seo.js` | — |
 | * | qualquer outra | 404 | `app.js` | `erros/404.ejs` |
 
 ## Menus
@@ -55,7 +60,7 @@ flowchart TD
 
 - Faixa "Vamos conversar sobre o seu projeto?" (oculta com `ocultarCta: true` em contato, obrigado, 404 e 500)
 - Colunas: marca e redes · Navegação · Cursos (+ in company → `/contato?interesse=in-company`) · Newsletter e contatos
-- Linha final: copyright, Feed RSS, Mapa do site, crédito Big CRM
+- Linha final: copyright, Feed RSS, Mapa do site (`/mapa-do-site`), crédito Big CRM
 - Elementos globais: modal de pedido rápido (`abrir-lead`), botão flutuante de WhatsApp (se `EMPRESA_WHATSAPP` estiver definido) e voltar ao topo
 
 ## Fluxos principais

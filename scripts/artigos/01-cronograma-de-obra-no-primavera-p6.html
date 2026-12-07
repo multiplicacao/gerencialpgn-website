@@ -1,0 +1,102 @@
+<p>Todo mundo concorda que uma obra precisa de cronograma. O problema é que boa parte dos cronogramas nasce para cumprir uma exigência contratual, é entregue ao cliente no início da obra e nunca mais é aberto. Quando o atraso aparece, ninguém consegue dizer onde ele começou, quanto ele custa nem o que precisa ser feito para recuperar o prazo. O cronograma existia, mas não servia para decidir nada.</p>
+<p>Este guia mostra, etapa por etapa, como montar um cronograma de obra no Oracle Primavera P6 do jeito certo: partindo do escopo real, construindo uma lógica que o software consegue calcular e chegando a um cronograma que a equipe usa para planejar a semana, prever o término e conversar com a diretoria. É o mesmo roteiro que a Gerencial PGN aplica nos cronogramas que estrutura com construtoras, gerenciadoras e indústrias.</p>
+<h2>Resumo: as 8 etapas para montar um cronograma de obra no P6</h2>
+<ol>
+<li>Organizar o ambiente: EPS, OBS e projeto cadastrados no lugar certo.</li>
+<li>Configurar calendários que reflitam a jornada real do canteiro.</li>
+<li>Estruturar a EAP a partir das entregas físicas da obra.</li>
+<li>Criar as atividades com nomes, durações e marcos objetivos.</li>
+<li>Ligar as atividades com relações de precedência coerentes.</li>
+<li>Calcular o cronograma e revisar folgas e caminho crítico.</li>
+<li>Carregar recursos e custos, quando o controle exigir.</li>
+<li>Validar, aprovar e salvar a linha de base.</li>
+</ol>
+<h2>Por que tantos cronogramas de obra não funcionam</h2>
+<p>Antes do passo a passo, vale entender o que costuma dar errado. Os motivos se repetem em praticamente todas as obras com cronograma "de gaveta":</p>
+<ul>
+<li>As datas foram digitadas à mão, sem relações entre as atividades, e o cronograma não reage quando algo atrasa;</li>
+<li>A EAP foi copiada de outra obra e não corresponde ao que está sendo construído;</li>
+<li>As atividades são longas demais, com meses de duração, e ninguém consegue medir o avanço;</li>
+<li>Há restrições de data espalhadas pelo cronograma, que escondem o caminho crítico verdadeiro;</li>
+<li>O calendário ignora feriados, chuvas e a jornada real do canteiro;</li>
+<li>Nunca foi salva uma linha de base, então não existe referência para medir desvios.</li>
+</ul>
+<p>Repare que nenhum desses problemas é limitação do Primavera P6. O software calcula exatamente o que recebe. Um cronograma confiável depende de método, e as etapas a seguir atacam cada um desses pontos.</p>
+<h2>Etapa 1: organize o ambiente antes de criar o projeto</h2>
+<p>O P6 é um sistema corporativo. Antes de criar a primeira atividade, o projeto precisa estar no lugar certo da <strong>EPS</strong> (Enterprise Project Structure), a árvore que organiza todos os projetos da empresa, normalmente por regional, unidade de negócio ou cliente. A <strong>OBS</strong> (Organizational Breakdown Structure) define quem responde por cada parte do projeto e controla as permissões de acesso.</p>
+<p>Na criação do projeto, defina com cuidado:</p>
+<ul>
+<li>A data de início planejada e, se houver, a data de término obrigatória do contrato;</li>
+<li>O calendário padrão do projeto;</li>
+<li>O prefixo dos códigos de atividade, para que os IDs fiquem legíveis, como OBR1000, OBR1010, OBR1020;</li>
+<li>As configurações de cálculo, como o tipo de duração padrão e a forma de cálculo da folga total.</li>
+</ul>
+<p>Esse cuidado parece burocrático, mas evita retrabalho. Projetos criados fora da EPS ou com configurações herdadas de outra obra geram relatórios corporativos errados e cálculos que ninguém entende.</p>
+<h2>Etapa 2: configure calendários que reflitam o canteiro</h2>
+<p>O calendário é o que transforma duração em data. Se ele estiver errado, todas as datas do cronograma estarão erradas, mesmo com a lógica perfeita. Um calendário de obra precisa considerar a jornada efetiva, os sábados trabalhados ou não, os feriados nacionais, estaduais e municipais e os períodos de parada previstos, como recesso de fim de ano.</p>
+<p>Boas práticas para calendários:</p>
+<ul>
+<li>Crie calendários específicos para frentes com jornadas diferentes, como uma equipe de concretagem que trabalha aos sábados ou uma montagem eletromecânica em turnos;</li>
+<li>Use um calendário de sete dias para atividades que correm sem interrupção, como a cura do concreto;</li>
+<li>Considere a sazonalidade de chuvas da região, reduzindo a produtividade ou incluindo dias improdutivos nos meses críticos;</li>
+<li>Documente cada calendário na descrição, para que qualquer planejador entenda a regra aplicada.</li>
+</ul>
+<h2>Etapa 3: estruture a EAP pelas entregas físicas da obra</h2>
+<p>A <strong>EAP</strong> (Estrutura Analítica do Projeto, a WBS do P6) é o esqueleto do cronograma. Ela decompõe o escopo em pacotes de trabalho que podem ser planejados, medidos e controlados. Uma EAP bem feita responde à pergunta "o que precisa ser entregue?" antes de responder "como e quando".</p>
+<p>Para obras, a estrutura que melhor funciona costuma combinar a localização física com as disciplinas. Um edifício residencial, por exemplo, pode ser organizado em: gerenciamento e marcos contratuais, serviços preliminares, infraestrutura e fundações, superestrutura por pavimento, vedações, instalações, esquadrias, acabamentos por pavimento, áreas comuns e entrega. Em obras industriais, a divisão por área ou unidade de processo, seguida da disciplina, costuma ser mais útil.</p>
+<p>O ponto de atenção é o nível de detalhe. Pouco detalhe esconde problemas; detalhe demais transforma o cronograma em uma planilha impossível de atualizar. A regra prática é decompor até o nível em que o avanço pode ser medido com clareza e em que existe um responsável definido pela entrega.</p>
+<h2>Etapa 4: crie atividades que possam ser medidas</h2>
+<p>Com a EAP pronta, cada pacote recebe suas atividades. Uma atividade bem definida tem um verbo e um objeto claros, como "Concretar laje do 3º pavimento", uma duração estimada a partir de quantidades e produtividade e um responsável.</p>
+<p>Critérios para atividades que funcionam:</p>
+<ul>
+<li>Durações entre uma e quatro semanas na maior parte do cronograma. Atividades muito longas dificultam a medição e escondem atrasos;</li>
+<li>Durações calculadas, e não chutadas: quantidade dividida pela produtividade da equipe, considerando o tamanho da equipe disponível;</li>
+<li>Marcos (milestones) com duração zero para eventos importantes, como emissão de alvará, liberação de frente, conclusão da estrutura e entrega das chaves;</li>
+<li>Atividades de suprimentos e projetos para itens críticos, como elevadores, estrutura metálica, esquadrias e equipamentos com longo prazo de fabricação;</li>
+<li>Uso de códigos de atividade (activity codes) para classificar por pavimento, disciplina, empreiteiro ou fase, o que facilita filtros e relatórios depois.</li>
+</ul>
+<p>Esquecer as atividades de suprimento é um dos erros mais caros em obra. O cronograma mostra a montagem do elevador em um mês, mas ninguém lembrou que o equipamento leva cinco meses para ser fabricado e entregue.</p>
+<h2>Etapa 5: ligue as atividades com lógica, e não com datas</h2>
+<p>Esta é a etapa que separa um cronograma de um desenho de barras. No P6, as datas devem ser consequência das relações de precedência, e não digitadas manualmente. Assim, quando uma atividade atrasa, todas as sucessoras se movem automaticamente e o impacto no término fica visível.</p>
+<p>O P6 trabalha com quatro tipos de relação:</p>
+<ul>
+<li><strong>Término-início (FS)</strong>: a sucessora começa quando a predecessora termina. É a relação mais comum e a mais fácil de entender;</li>
+<li><strong>Início-início (SS)</strong>: as duas começam juntas ou com defasagem, útil para serviços que avançam em paralelo, como alvenaria que começa alguns dias depois do início da estrutura de um pavimento;</li>
+<li><strong>Término-término (FF)</strong>: as duas terminam juntas ou com defasagem;</li>
+<li><strong>Início-término (SF)</strong>: raramente necessária e, na prática, deve ser evitada.</li>
+</ul>
+<p>Regras de ouro para a lógica:</p>
+<ul>
+<li>Toda atividade precisa ter ao menos uma predecessora e uma sucessora, exceto o marco de início e o de término. Atividades com pontas soltas (open ends) quebram o cálculo do caminho crítico;</li>
+<li>Use defasagens (lags) com moderação e sempre com justificativa. Um lag de 21 dias corridos para a cura do concreto é legítimo; lags usados para "empurrar" datas não são;</li>
+<li>Evite restrições de data (constraints) sempre que possível. Use apenas para marcos contratuais e datas externas reais, como a liberação de um terreno pelo cliente;</li>
+<li>Prefira relações término-início. Cronogramas com excesso de início-início e término-término ficam difíceis de analisar.</li>
+</ul>
+<h2>Etapa 6: calcule e revise folgas e caminho crítico</h2>
+<p>Com a lógica montada, é hora de calcular o cronograma (no P6, o comando Schedule, atalho F9) a partir da data de dados (data date). O software faz o cálculo de ida e volta e determina, para cada atividade, as datas mais cedo e mais tarde e a <strong>folga total</strong>, que é quanto a atividade pode atrasar sem atrasar o término do projeto.</p>
+<p>Depois do primeiro cálculo, revise o resultado com olhar crítico:</p>
+<ul>
+<li>Leia o log do cálculo (schedule log): ele lista atividades sem predecessoras ou sucessoras, restrições e relações fora de sequência;</li>
+<li>Verifique o caminho crítico, filtrando as atividades com folga total zero ou negativa, ou usando a opção de caminho mais longo (longest path);</li>
+<li>Questione folgas grandes demais. Uma atividade com seis meses de folga geralmente indica lógica faltando;</li>
+<li>Confira se o caminho crítico faz sentido técnico. Em um edifício, ele costuma passar por fundações, estrutura, vedações e acabamentos, e não por uma atividade administrativa isolada.</li>
+</ul>
+<p>Se a data de término calculada ultrapassa o prazo contratual, este é o momento de agir: revisar sequências, avaliar trabalho em paralelo, reforçar equipes nas atividades críticas ou renegociar marcos. Fazer isso no planejamento custa muito menos do que descobrir o problema no meio da obra.</p>
+<h2>Etapa 7: carregue recursos e custos quando o controle exigir</h2>
+<p>Nem todo cronograma precisa de recursos detalhados, mas obras de médio e grande porte ganham muito com eles. Ao associar mão de obra, equipamentos e materiais às atividades, o P6 passa a mostrar o histograma de cada recurso ao longo do tempo, a curva S de custos e as previsões de desembolso.</p>
+<p>O uso mais valioso é identificar conflitos antes que aconteçam. Um histograma que mostra a necessidade de 80 armadores em um mês e 20 no seguinte indica uma mobilização irrealista. Ajustar o sequenciamento ou nivelar os recursos nessa fase deixa o cronograma exequível.</p>
+<h2>Etapa 8: valide, aprove e salve a linha de base</h2>
+<p>Antes de declarar o cronograma pronto, faça uma revisão estruturada com a equipe de obra, os principais empreiteiros e a área de suprimentos. Eles conhecem as restrições reais do canteiro e quase sempre encontram sequências impossíveis ou durações otimistas.</p>
+<p>Um checklist de validação útil:</p>
+<ul>
+<li>Todas as atividades têm predecessora e sucessora, exceto início e término;</li>
+<li>Não há restrições de data sem justificativa documentada;</li>
+<li>As durações foram calculadas com quantidades e produtividades;</li>
+<li>Os marcos contratuais estão representados e cumpridos;</li>
+<li>O caminho crítico é contínuo e tecnicamente coerente;</li>
+<li>Os itens de longo prazo de fabricação estão no cronograma.</li>
+</ul>
+<p>Aprovado o cronograma, salve a <strong>linha de base</strong> (baseline). Ela é a fotografia do plano aprovado e será a referência para medir todos os desvios de prazo e custo ao longo da obra. Sem linha de base, não existe controle, só acompanhamento.</p>
+<h2>O cronograma pronto é o começo, não o fim</h2>
+<p>Um cronograma só gera valor se for atualizado com disciplina. A partir da linha de base, a rotina passa a ser registrar o avanço real, recalcular, comparar com o planejado e decidir. É essa rotina que transforma o Primavera P6 de uma ferramenta de desenho em um instrumento de gestão.</p>
+<p>Se a sua empresa quer estruturar cronogramas que realmente orientam a obra, a Gerencial PGN oferece o curso Oracle Primavera P6 – Planejamento e Controle, com aplicação prática em projetos reais, e consultoria para montar e implantar o planejamento junto com a sua equipe.</p>

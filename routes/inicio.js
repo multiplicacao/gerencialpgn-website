@@ -6,7 +6,7 @@ const { TIPOS } = require('../lib/conteudo/materiais');
 const site = require('../lib/conteudo/site');
 
 // Home: banner (slides), serviços, cursos em destaque, benefícios, consultoria e mentoria,
-// materiais, últimos artigos do blog (conta 6) e newsletter.
+// materiais, últimos artigos do blog (conta 10, website 6) e newsletter.
 router.get('/', async (req, res, next) => {
   try {
     const artigos = await ultimasNoticias(req.app.locals.blog, 3);

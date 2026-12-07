@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { listarNoticias, listarCategorias, buscarNoticia, vizinhasERelacionadas } = require('../lib/noticias');
 
-// Blog: notícias da conta BLOG_CONTA (padrão 6) do Big CRM.
+// Blog: notícias da conta BLOG_CONTA (padrão 10, website 6) do Big CRM.
 // /blog                 capa (destaque + grade), com busca (?q=), categoria (?categoria=<id>-<slug>) e paginação
 // /blog/<id>-<slug>     artigo. O id manda; slug diferente (título editado) → 301 para a URL canônica.
 

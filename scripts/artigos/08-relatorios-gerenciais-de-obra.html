@@ -1,0 +1,82 @@
+<p>Uma equipe de planejamento pode fazer um trabalho técnico impecável e, ainda assim, não gerar nenhum resultado para a empresa. Isso acontece quando a informação não chega a quem decide, ou chega em um formato que ninguém consegue interpretar. Relatórios com dezenas de páginas de barras de Gantt, tabelas sem análise e números sem contexto são lidos por poucos e usados por ninguém.</p>
+<p>Este artigo mostra como construir relatórios gerenciais de obra que levam a decisões: o que a diretoria e o cliente realmente precisam saber, quais indicadores usar, como estruturar o relatório, como extrair as informações do Primavera P6 e como conduzir a apresentação para que ela termine em ações concretas.</p>
+<h2>Resumo: o que um bom relatório gerencial precisa ter</h2>
+<ol>
+<li>Uma mensagem principal clara: a obra está ou não no rumo, e por quê.</li>
+<li>Poucos indicadores, sempre comparados com a linha de base e com o período anterior.</li>
+<li>Análise do caminho crítico e da previsão de término.</li>
+<li>Os principais desvios, suas causas e o plano de ação.</li>
+<li>As decisões que precisam ser tomadas por quem está lendo.</li>
+</ol>
+<h2>Cada público precisa de uma informação diferente</h2>
+<p>O primeiro erro dos relatórios de obra é tentar servir a todos com o mesmo documento. Cada público tem perguntas diferentes:</p>
+<ul>
+<li><strong>Diretoria da construtora</strong>: a obra vai terminar no prazo? A margem está preservada? Há riscos que exigem decisão ou investimento?</li>
+<li><strong>Cliente ou incorporador</strong>: os marcos contratuais serão cumpridos? O que mudou desde o último relatório? Há pendências do lado do cliente que afetam o prazo?</li>
+<li><strong>Gerência da obra</strong>: quais frentes estão atrasadas? Onde concentrar recursos? Quais restrições precisam ser removidas?</li>
+<li><strong>Fiscalização ou gerenciadora</strong>: o avanço medido corresponde ao executado? O cronograma segue os critérios contratuais?</li>
+</ul>
+<p>Um relatório executivo para a diretoria cabe em poucas páginas. O detalhamento técnico pode existir como anexo, para quem precisar.</p>
+<h2>Os indicadores que realmente importam</h2>
+<p>Mais indicadores não significam mais informação. Um conjunto enxuto, sempre apresentado da mesma forma, permite que o leitor entenda rapidamente a situação e acompanhe a tendência ao longo do tempo:</p>
+<ul>
+<li><strong>Avanço físico previsto x realizado</strong>: percentual acumulado planejado na linha de base comparado com o executado, de preferência em uma curva S;</li>
+<li><strong>Variação do término</strong>: diferença, em dias, entre a data de término prevista atual e a da linha de base, também para os marcos contratuais;</li>
+<li><strong>Índice de desempenho de prazo (IDP)</strong>: relação entre o trabalho realizado e o planejado, que mostra se o ritmo da obra está acima ou abaixo do previsto;</li>
+<li><strong>Índice de desempenho de custo (IDC)</strong>: relação entre o valor do trabalho realizado e o custo real, quando o controle de custos faz parte do escopo;</li>
+<li><strong>Consumo da reserva de prazo</strong>: quanto da reserva antes dos marcos críticos já foi utilizado;</li>
+<li><strong>Restrições críticas abertas</strong>: quantidade e situação das pendências que podem afetar o caminho crítico.</li>
+</ul>
+<p>Todo indicador precisa de duas comparações: com a meta, para saber se está bom ou ruim, e com o período anterior, para saber se está melhorando ou piorando. Um IDP de 0,95 que vinha de 0,90 conta uma história muito diferente de um IDP de 0,95 que vinha de 1,02.</p>
+<h2>A estrutura de um relatório que gera decisão</h2>
+<p>Um modelo de relatório gerencial mensal que funciona bem tem as seguintes seções, nessa ordem:</p>
+<p><strong>1. Resumo executivo.</strong> Em poucas linhas, a situação geral da obra, com um indicador visual simples, como verde, amarelo ou vermelho, para prazo, custo e riscos. Quem só ler esta parte precisa entender o essencial.</p>
+<p><strong>2. Indicadores principais.</strong> O painel com os indicadores listados acima, comparados com a meta e com o mês anterior.</p>
+<p><strong>3. Previsão de término e marcos.</strong> A data prevista para o término e para cada marco contratual, com a variação em relação à linha de base e à previsão do mês anterior.</p>
+<p><strong>4. Caminho crítico.</strong> A sequência de atividades que define o término, destacando o que mudou desde o último relatório e por quê.</p>
+<p><strong>5. Principais desvios e causas.</strong> As frentes ou atividades com maior desvio, com a causa real identificada, e não apenas a constatação do atraso.</p>
+<p><strong>6. Plano de ação.</strong> As ações para recuperar ou proteger o prazo, com responsável, data e efeito esperado no cronograma.</p>
+<p><strong>7. Riscos e restrições.</strong> Os principais riscos para os próximos meses e as restrições que dependem de terceiros, inclusive do próprio cliente.</p>
+<p><strong>8. Decisões necessárias.</strong> A lista objetiva do que precisa ser decidido por quem está recebendo o relatório: aprovação de reforço de equipe, definição de acabamento, aprovação de aditivo, liberação de recursos.</p>
+<p>A última seção é a mais importante e a mais esquecida. Um relatório que não pede nenhuma decisão é apenas informativo. Um relatório que termina com decisões claras transforma o planejamento em ação.</p>
+<h2>Extraindo as informações do Primavera P6</h2>
+<p>O Primavera P6 tem todos os dados necessários para esses relatórios, desde que o cronograma esteja atualizado e com linha de base. Algumas práticas tornam a extração rápida e confiável:</p>
+<ul>
+<li>Crie layouts salvos para cada visão do relatório: Gantt comparativo com a linha de base, atividades críticas, atividades com maior variação, próximas semanas;</li>
+<li>Use filtros padronizados, como folga total menor que zero, variação de término maior que um limite ou atividades com início previsto nos próximos 30 dias;</li>
+<li>Agrupe pela EAP para a visão gerencial e por códigos de atividade, como empreiteiro ou disciplina, para a visão operacional;</li>
+<li>Exporte as curvas de avanço e os dados de valor agregado para montar os gráficos do painel;</li>
+<li>Mantenha um histórico das principais datas e indicadores a cada atualização, para mostrar tendências.</li>
+</ul>
+<p>O ideal é que a montagem do relatório seja quase automática, com os mesmos layouts e filtros todo mês. O tempo da equipe de planejamento deve ir para a análise, e não para a formatação.</p>
+<h2>Visualização: menos é mais</h2>
+<p>A forma de apresentar faz diferença na compreensão. Alguns cuidados simples melhoram muito a leitura:</p>
+<ul>
+<li>Prefira gráficos de tendência, como a curva S e a evolução da previsão de término mês a mês, a tabelas extensas;</li>
+<li>Use um Gantt resumido, no nível da EAP ou dos marcos, em vez de imprimir o cronograma inteiro;</li>
+<li>Destaque com cor apenas o que exige atenção; quando tudo está colorido, nada se destaca;</li>
+<li>Escreva conclusões nos títulos dos gráficos, como "Avanço da estrutura 4% abaixo do previsto", e não apenas "Avanço da estrutura";</li>
+<li>Mantenha o mesmo formato todo mês, para que o leitor saiba onde encontrar cada informação.</li>
+</ul>
+<h2>Conduzindo a reunião de apresentação</h2>
+<p>O relatório é o ponto de partida de uma conversa, e não o fim. A reunião mensal de acompanhamento funciona melhor quando:</p>
+<ul>
+<li>O relatório é enviado com antecedência, para que a reunião não seja gasta lendo números;</li>
+<li>A apresentação começa pelo resumo executivo e pelas decisões necessárias;</li>
+<li>Os desvios são apresentados com causa e proposta de solução, e não apenas como constatação;</li>
+<li>As ações recuperatórias foram simuladas no cronograma antes da reunião, com o efeito esperado;</li>
+<li>As decisões tomadas são registradas em ata, com responsável e prazo, e acompanhadas no relatório seguinte.</li>
+</ul>
+<h2>Erros que tiram a credibilidade do relatório</h2>
+<ul>
+<li>Apresentar um cronograma desatualizado ou com datas reais inconsistentes;</li>
+<li>Mostrar a obra "no prazo" por meses e, de repente, anunciar um atraso grande;</li>
+<li>Revisar a linha de base sem explicar, apagando o histórico de desvios;</li>
+<li>Apresentar desvios sem causas e sem plano de ação;</li>
+<li>Usar indicadores diferentes a cada mês;</li>
+<li>Esconder problemas que dependem do cliente, que depois surgem como surpresa.</li>
+</ul>
+<p>A credibilidade é o maior patrimônio da equipe de planejamento. Um relatório que mostra os problemas cedo, mesmo quando a notícia é ruim, constrói confiança. Um relatório otimista que é desmentido pela realidade destrói essa confiança de uma vez.</p>
+<h2>Conclusão: o resultado acontece quando a informação vira decisão</h2>
+<p>Todo o esforço de planejar, atualizar e controlar uma obra só gera resultado quando leva a decisões tomadas a tempo. O relatório gerencial é a ponte entre o trabalho técnico do planejamento e as decisões da diretoria e do cliente. Quando essa ponte é bem construída, o planejamento deixa de ser um custo e passa a ser reconhecido como o que ele é: uma ferramenta de gestão que protege prazo, custo e margem.</p>
+<p>A Gerencial PGN ajuda empresas a estruturar relatórios gerenciais a partir do Primavera P6 e a implantar a rotina de controle que os alimenta, por meio de consultoria, cursos e mentoria. Fale com um especialista e transforme o planejamento da sua obra em resultados.</p>

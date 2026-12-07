@@ -14,10 +14,10 @@ app.locals.conta = Number(process.env.CRM_CONTA || 10);
 // Id do registro em `websites`. Vazio = primeiro website ativo da conta (resolvido em lib/website.js).
 app.locals.websiteId = Number(process.env.WEBSITE_ID) || null;
 
-// Blog: notícias (ferramenta_noticias) de outra conta do Big CRM. Padrão: conta 6.
+// Blog: notícias (ferramenta_noticias) da conta da Gerencial PGN (10), opcionalmente só as do website 6.
 app.locals.blog = {
-  conta: Number(process.env.BLOG_CONTA || 6),
-  website: Number(process.env.BLOG_WEBSITE) || null,
+  conta: Number(process.env.BLOG_CONTA || process.env.CRM_CONTA || 10),
+  website: Number(process.env.BLOG_WEBSITE ?? 6) || null,
   soPublicadas: process.env.BLOG_SO_PUBLICADAS === '1',
 };
 

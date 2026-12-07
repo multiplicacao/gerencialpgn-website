@@ -8,7 +8,7 @@ O site **não tem banco próprio**: usa o MySQL do **Big CRM** (o mesmo do paine
 - **Charset:** `utf8mb4`
 - **Datas:** `dateStrings: true`. O banco guarda datas sem fuso, no horário de Brasília, e o site grava `agoraBrasilia()` ("AAAA-MM-DD HH:MM:SS").
 - **Migrations:** nenhuma neste projeto. As tabelas pertencem ao painel do Big CRM.
-- **Contas:** site, rastreio e leads → `CRM_CONTA` (10). Blog → `BLOG_CONTA` (6).
+- **Contas:** site, rastreio e leads → `CRM_CONTA` (10). Blog → `BLOG_CONTA` (10), notícias do website 6 (`BLOG_WEBSITE`). A conta 6 é de outro cliente (Bee).
 
 ## Diagrama
 
@@ -39,14 +39,14 @@ erDiagram
 | Campo | Uso no site |
 |---|---|
 | `id` | id na URL `/blog/<id>-<slug>` |
-| `conta` | filtro obrigatório = `BLOG_CONTA` (6) |
-| `website` | filtro opcional = `BLOG_WEBSITE` |
+| `conta` | filtro obrigatório = `BLOG_CONTA` (10) |
+| `website` | filtro = `BLOG_WEBSITE` (padrão 6, o website gerencialpgn.com.br; `BLOG_WEBSITE=0` desliga o filtro) |
 | `categoria` | chip de categoria e filtro `?categoria=` |
 | `titulo`, `subtitulo` | título e resumo |
 | `noticia` | corpo: HTML do editor rico, sanitizado de novo; texto puro antigo vira parágrafos |
 | `foto` | capa (URL do painel reescrita para `/midia/...`) |
 | `publicar_blog` | filtro opcional (`BLOG_SO_PUBLICADAS=1`) |
-| `data_cadastro` | ordenação, data exibida, sitemap e RSS |
+| `data_cadastro` | ordenação, data exibida, `lastmod` dos sitemaps (artigos, categorias, capa do blog) e RSS |
 
 **Índices usados:** `idx_ferramenta_noticias_conta (conta, data_cadastro)`.
 **Usada por:** [blog](modulos/blog.md), [seo](modulos/seo.md).
@@ -89,4 +89,7 @@ Os nomes `cada_cadastro` e `obsevacao` têm erros de grafia herdados do banco e 
 
 | Data | Alteração |
 |---|---|
+| 2026-12-07 | Blog passa a ler a conta 10 / website 6 (a conta 6 é da Bee). `scripts/publicar-artigos.js` grava 4 artigos (ids 21–24) e a categoria "Primavera P6" (#2) |
+| 2026-12-07 | Mais 2 artigos (ids 29–30), datas 29/11 e 02/12/2026, categoria "Planejamento e resultados" |
+| 2026-12-07 | Mais 4 artigos (ids 25–28) com datas de novembro de 2026, categoria "Planejamento e resultados" (#3) |
 | 2026-12-06 | Criação do site: leitura de `websites`, `ferramenta_noticias(_categorias)`; escrita em `websites_visitas`, `crm_leads`, `crm_leads_historico`, `crm_negocios` |

@@ -2,7 +2,7 @@
   "name": "gerencialpgn-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Website Gerencial PGN - Node.js + Express + EJS, conectado ao Big CRM (site e leads da conta 10, blog com as notícias da conta 6)",
+  "description": "Website Gerencial PGN - Node.js + Express + EJS, conectado ao Big CRM (site e leads da conta 10, blog com as notícias do website 6)",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",

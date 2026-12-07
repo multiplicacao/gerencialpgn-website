@@ -1,0 +1,58 @@
+[
+  {
+    "arquivo": "01-cronograma-de-obra-no-primavera-p6.html",
+    "titulo": "Como montar um cronograma de obra no Primavera P6 em 8 etapas",
+    "subtitulo": "Do ambiente à linha de base: o roteiro para construir um cronograma que o P6 consegue calcular e que a equipe usa para decidir."
+  },
+  {
+    "arquivo": "02-eap-de-obra-no-primavera-p6.html",
+    "titulo": "EAP de obra no Primavera P6: como estruturar o projeto para controlar de verdade",
+    "subtitulo": "Critérios de decomposição, modelos para obras residenciais e industriais, erros comuns e o uso combinado com códigos de atividade."
+  },
+  {
+    "arquivo": "03-caminho-critico-no-primavera-p6.html",
+    "titulo": "Caminho crítico no Primavera P6: como identificar, validar e proteger o prazo da obra",
+    "subtitulo": "Como o P6 calcula folgas, por que o caminho crítico às vezes aparece errado e como usar essa informação para recuperar prazo."
+  },
+  {
+    "arquivo": "04-linha-de-base-e-atualizacao-no-primavera-p6.html",
+    "titulo": "Linha de base e atualização no Primavera P6: como controlar o avanço físico da obra",
+    "subtitulo": "O ciclo semanal de controle: medição com critério, registro correto do progresso, valor agregado e decisões na reunião de planejamento."
+  },
+  {
+    "arquivo": "05-planejamento-que-gera-resultado.html",
+    "titulo": "Transforme planejamento em resultados: por que obras bem planejadas custam menos",
+    "subtitulo": "Onde o planejamento gera economia, o que separa o cronograma de gaveta do planejamento que decide e os 7 hábitos das obras que entregam no prazo.",
+    "data": "2026-11-04 09:00:00"
+  },
+  {
+    "arquivo": "06-planejamento-de-curto-prazo-programacao-semanal.html",
+    "titulo": "Planejamento de curto prazo: do cronograma à programação semanal da obra",
+    "subtitulo": "Como desdobrar o cronograma em médio e curto prazo, remover restrições a tempo e medir o cumprimento dos compromissos semanais.",
+    "data": "2026-11-11 09:00:00"
+  },
+  {
+    "arquivo": "07-gestao-de-riscos-no-cronograma-de-obra.html",
+    "titulo": "Gestão de riscos no cronograma: como antecipar problemas antes que virem atraso",
+    "subtitulo": "Identificação, avaliação e resposta aos riscos de prazo, reservas gerenciadas e como refletir tudo isso no Primavera P6.",
+    "data": "2026-11-18 09:00:00"
+  },
+  {
+    "arquivo": "08-relatorios-gerenciais-de-obra.html",
+    "titulo": "Relatórios gerenciais de obra: como apresentar o planejamento para quem decide",
+    "subtitulo": "Indicadores que importam, estrutura de relatório que gera decisão, extração do Primavera P6 e condução da reunião mensal.",
+    "data": "2026-11-25 09:00:00"
+  },
+  {
+    "arquivo": "09-planejamento-com-metodo-ferramentas-e-resultado.html",
+    "titulo": "Planejamento de obras com método, ferramentas e resultado",
+    "subtitulo": "Por que ferramenta sem método não resolve, as cinco fases de um planejamento estruturado, as ferramentas de cada nível e os indicadores que mostram o resultado.",
+    "data": "2026-11-29 09:00:00"
+  },
+  {
+    "arquivo": "10-obra-no-prazo-com-controle-de-verdade.html",
+    "titulo": "Sua obra no prazo, com controle de verdade",
+    "subtitulo": "A diferença entre acompanhar e controlar, os sinais de alerta que antecedem o atraso, as estratégias de recuperação de prazo e a governança que garante decisões a tempo.",
+    "data": "2026-12-02 09:00:00"
+  }
+]

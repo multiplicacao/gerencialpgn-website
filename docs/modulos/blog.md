@@ -2,7 +2,7 @@
 
 ## Finalidade
 
-Exibe as notícias cadastradas no painel do Big CRM, conta **6** (`BLOG_CONTA`), em `/blog`.
+Exibe as notícias cadastradas no painel do Big CRM, conta **10** (`BLOG_CONTA`), ligadas ao website **6** (`BLOG_WEBSITE`), em `/blog`.
 
 ## Arquivos
 
@@ -37,7 +37,7 @@ Exibe as notícias cadastradas no painel do Big CRM, conta **6** (`BLOG_CONTA`),
 - **Retorno:** `{ noticias: Artigo[], total }`
 
 ### `listarCategorias(filtro)`
-- **Retorno:** `[{ id, nome, slug: '<id>-<slug>', total }]`, só categorias com notícias.
+- **Retorno:** `[{ id, nome, slug: '<id>-<slug>', total, ultimaIso }]`, só categorias com notícias. `ultimaIso` = data (`AAAA-MM-DD`) do artigo mais recente da categoria (lastmod no sitemap).
 
 ### `buscarNoticia(filtro, id)`
 - **Retorno:** `Artigo` + `{ html, indice }`, ou `null`.
@@ -49,7 +49,7 @@ Exibe as notícias cadastradas no painel do Big CRM, conta **6** (`BLOG_CONTA`),
 - **O que faz:** usada na home. Se der erro, devolve `[]` para a home não cair.
 
 ### `todasParaSitemap(filtro)`
-- **O que faz:** todas as notícias, sem paginação (sitemap e RSS).
+- **O que faz:** todas as notícias, sem paginação (sitemap, mapa do site e RSS). Chamada pela fonte `/blog/:idSlug` de `lib/sitemap.js` e por `/feed.xml`.
 
 ### `conteudoArtigo(conteudo)`
 - **O que faz:** se for HTML, sanitiza com as mesmas regras do painel (`OPCOES_SANITIZE`: só formatação, sem links, scripts ou imagens). Se for texto puro, chama `htmlDeTextoPuro`. Remove parágrafos vazios e adiciona `id` nos `<h2>`.
@@ -68,3 +68,20 @@ Exibe as notícias cadastradas no painel do Big CRM, conta **6** (`BLOG_CONTA`),
 
 - Sem banco, `/blog` mostra "Não conseguimos carregar os artigos" (`erroBanco`) e o artigo responde 500.
 - A barra de progresso do cabeçalho mede a leitura do artigo (`data-artigo`), e o índice destaca a seção em leitura (`data-indice`).
+
+## Publicação de artigos pelo repositório (`scripts/publicar-artigos.js`)
+
+Grava em `ferramenta_noticias` os artigos listados em `scripts/artigos/artigos.json` (o corpo de cada um fica num `.html` na mesma pasta).
+
+- **Uso:** `node scripts/publicar-artigos.js` faz só a simulação; `node scripts/publicar-artigos.js --gravar` grava. Usa o `.env` local ou o console do serviço no EasyPanel.
+- **O que grava:** conta `BLOG_CONTA` (10), website `BLOG_WEBSITE` (6), `publicar_blog = 1` e categoria `ARTIGOS_CATEGORIA` (padrão "Primavera P6", criada se não existir). O autor é o gestor ativo da conta. As datas ficam às 09:00, de um em um dia para trás, com o primeiro do JSON como o mais recente.
+- **Data opcional:** o campo `data` ("AAAA-MM-DD HH:MM:SS") em `artigos.json` fixa a data de publicação.
+- **Idempotente:** se um título já existir na conta, ele é ignorado.
+- **Sanitização:** o HTML passa pelas mesmas regras do painel antes de gravar.
+- Depois de publicados, os artigos podem ser editados normalmente no painel, em Notícias.
+
+Publicados em 2026-12-07 (ids 21 a 24, categoria #2): cronograma em 8 etapas, EAP de obra, caminho crítico e linha de base/atualização.
+
+Publicados em 2026-12-07 com datas de novembro de 2026 (ids 25 a 28, categoria "Planejamento e resultados" #3), sobre o tema "Transforme planejamento em resultados": por que obras bem planejadas custam menos (04/11), planejamento de curto prazo (11/11), gestão de riscos no cronograma (18/11) e relatórios gerenciais (25/11).
+
+Publicados em 2026-12-07 (ids 29 e 30, categoria "Planejamento e resultados"): "Planejamento de obras com método, ferramentas e resultado" (29/11) e "Sua obra no prazo, com controle de verdade" (02/12).

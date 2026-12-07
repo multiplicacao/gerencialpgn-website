@@ -1,0 +1,86 @@
+<p>Quando um cronograma de obra não funciona, a causa quase sempre está na base: a EAP. Uma estrutura mal desenhada gera atividades que ninguém consegue medir, relatórios que não respondem às perguntas da diretoria e um cronograma que precisa ser refeito a cada mudança de escopo. Por outro lado, uma EAP bem construída torna o planejamento, o controle e a comunicação muito mais simples.</p>
+<p>Este artigo mostra como estruturar a EAP de uma obra no Oracle Primavera P6 de forma que ela sirva ao controle de verdade: os critérios de decomposição, os modelos mais usados em obras residenciais, comerciais e industriais, os erros mais comuns e como usar a EAP junto com os códigos de atividade para gerar relatórios úteis.</p>
+<h2>Resumo: o que você precisa saber sobre EAP no P6</h2>
+<ol>
+<li>A EAP organiza o escopo em entregas, e não em tarefas ou departamentos.</li>
+<li>No P6, a EAP é a WBS do projeto e sustenta somatórios, pesos e relatórios.</li>
+<li>Obras funcionam melhor com EAP por localização física combinada com disciplina.</li>
+<li>O nível de detalhe ideal é aquele em que o avanço pode ser medido e há um responsável.</li>
+<li>Códigos de atividade complementam a EAP e criam outras visões sem duplicar estrutura.</li>
+<li>Uma EAP padronizada acelera os próximos projetos e permite comparar obras.</li>
+</ol>
+<h2>O que é a EAP e por que ela vem antes do cronograma</h2>
+<p>A Estrutura Analítica do Projeto é a decomposição hierárquica de todo o escopo em partes menores e gerenciáveis. O princípio central é simples: se algo não está na EAP, não faz parte do projeto; se faz parte do projeto, precisa estar na EAP. Ela responde "o que será entregue" antes de qualquer discussão sobre prazo, sequência ou recursos.</p>
+<p>No Primavera P6, a EAP é cadastrada como a WBS do projeto. Cada elemento da WBS agrupa atividades e consolida automaticamente suas datas, durações, custos e percentuais. É por isso que ela é tão importante: tudo o que a diretoria vê nos relatórios, como avanço por pavimento, custo por disciplina ou atraso por área, depende de como essa estrutura foi montada.</p>
+<p>Montar o cronograma sem antes pensar na EAP é como levantar uma estrutura sem projeto de fundação. Funciona no começo, mas qualquer carga extra, como uma revisão de escopo ou um pedido de relatório diferente, faz tudo ceder.</p>
+<h2>Os três princípios de uma boa EAP de obra</h2>
+<p>Independentemente do tipo de obra, toda EAP eficiente segue três princípios:</p>
+<ul>
+<li><strong>Regra dos 100%</strong>: a soma dos elementos filhos representa exatamente o elemento pai, sem faltar nem sobrar escopo. Se a estrutura de um pavimento tem formas, armação e concretagem, os três precisam estar lá;</li>
+<li><strong>Orientação a entregas</strong>: os elementos são produtos ou resultados, como "Superestrutura do bloco A", e não ações ou departamentos, como "Engenharia" ou "Compras";</li>
+<li><strong>Exclusividade</strong>: cada parte do escopo aparece em um único lugar. Itens duplicados geram dupla contagem de custo e avanço.</li>
+</ul>
+<h2>Modelos de EAP que funcionam em obras</h2>
+<p>Não existe uma EAP única para todas as obras, mas alguns modelos se repetem porque funcionam bem para o controle.</p>
+<p><strong>Edifícios residenciais e comerciais.</strong> A combinação mais eficiente costuma ser fase ou sistema construtivo no primeiro nível e localização no segundo. Por exemplo:</p>
+<ul>
+<li>Gerenciamento e marcos contratuais;</li>
+<li>Projetos, aprovações e suprimentos críticos;</li>
+<li>Serviços preliminares e canteiro;</li>
+<li>Infraestrutura: fundações, blocos e vigas baldrame;</li>
+<li>Superestrutura, decomposta por pavimento;</li>
+<li>Vedações e revestimentos, por pavimento;</li>
+<li>Instalações elétricas, hidráulicas e de incêndio, por pavimento ou prumada;</li>
+<li>Acabamentos, por pavimento;</li>
+<li>Fachada, cobertura e áreas comuns;</li>
+<li>Comissionamento, vistorias e entrega.</li>
+</ul>
+<p><strong>Obras industriais e de infraestrutura.</strong> Aqui a localização física costuma vir primeiro, seguida da disciplina: área ou unidade de processo no primeiro nível e, dentro dela, civil, estrutura metálica, mecânica, tubulação, elétrica e instrumentação. Essa estrutura conversa com a forma como os contratos são divididos e com o comissionamento por sistema.</p>
+<p><strong>Obras lineares</strong>, como rodovias, redes e dutos, normalmente se organizam por trecho ou quilômetro, com as disciplinas dentro de cada trecho, o que facilita o uso de linha de balanço e o controle de produção.</p>
+<h2>Qual o nível de detalhe ideal</h2>
+<p>Esta é a dúvida mais frequente. Pouco detalhe esconde problemas: se a EAP para em "Estrutura", não há como saber qual pavimento está atrasado. Detalhe demais paralisa: uma EAP com oito níveis e milhares de pacotes exige tanto esforço de atualização que a equipe desiste.</p>
+<p>Algumas regras práticas ajudam a encontrar o equilíbrio:</p>
+<ul>
+<li>Decomponha até o nível em que o avanço pode ser medido de forma objetiva, como um pavimento concretado ou um trecho de rede assentado;</li>
+<li>Pare quando cada pacote tem um responsável claro, seja uma equipe própria ou um empreiteiro;</li>
+<li>Considere como o cliente e a fiscalização medem a obra. Se a medição é por pavimento, a EAP precisa permitir isso;</li>
+<li>Para a maioria das obras, três a cinco níveis são suficientes;</li>
+<li>Evite pacotes com uma única atividade. Se isso acontece com frequência, a EAP está detalhada demais.</li>
+</ul>
+<h2>Os erros mais comuns na EAP de obra</h2>
+<p>Alguns erros aparecem em quase todos os cronogramas que precisam ser reestruturados:</p>
+<ul>
+<li>EAP por departamento, com elementos como "Engenharia", "Suprimentos" e "Produção", que mistura responsabilidade com escopo;</li>
+<li>EAP copiada de outra obra sem adaptação, carregando pacotes que não existem e esquecendo outros;</li>
+<li>Mistura de critérios no mesmo nível, como alguns elementos por pavimento e outros por disciplina, o que torna os somatórios incoerentes;</li>
+<li>Ausência dos pacotes de projetos, aprovações e suprimentos, que costumam estar no caminho crítico no início da obra;</li>
+<li>Gerenciamento e marcos contratuais espalhados pelo cronograma, em vez de concentrados em um elemento próprio;</li>
+<li>Nomes vagos, como "Diversos" ou "Outros", que viram depósito de escopo sem controle.</li>
+</ul>
+<h2>EAP e códigos de atividade: duas ferramentas complementares</h2>
+<p>Um erro conceitual frequente é tentar colocar todas as visões do projeto dentro da EAP. A diretoria quer ver por pavimento, o suprimento quer ver por empreiteiro, a qualidade quer ver por disciplina. Se tudo isso for parar na hierarquia, ela fica enorme e confusa.</p>
+<p>O Primavera P6 resolve isso com os <strong>códigos de atividade</strong> (activity codes). Eles são classificações independentes da EAP, que podem ser atribuídas a cada atividade e usadas para agrupar, filtrar e ordenar. Com uma única EAP e alguns códigos bem definidos, é possível gerar todas as visões necessárias.</p>
+<p>Códigos que costumam ser úteis em obras:</p>
+<ul>
+<li>Disciplina: civil, elétrica, hidráulica, mecânica, acabamento;</li>
+<li>Responsável ou empreiteiro;</li>
+<li>Pavimento, área ou trecho, quando a EAP não for organizada por localização;</li>
+<li>Fase: projeto, suprimento, construção, comissionamento;</li>
+<li>Frente de trabalho ou equipe.</li>
+</ul>
+<p>Com isso, o mesmo cronograma pode ser apresentado agrupado pela EAP na reunião com o cliente, por empreiteiro na reunião de produção e por fase na análise de suprimentos, sem nenhuma duplicação de estrutura.</p>
+<h2>Como cadastrar a EAP no P6 de forma eficiente</h2>
+<p>Na prática, alguns cuidados aceleram o cadastro e evitam retrabalho:</p>
+<ul>
+<li>Desenhe a EAP antes, em papel, planilha ou mapa mental, e valide com a equipe de obra antes de cadastrar;</li>
+<li>Use uma codificação padronizada nos elementos, como 1, 1.1, 1.1.1, ou códigos alfanuméricos ligados à localização, como BLA.PAV03;</li>
+<li>Defina pesos nos elementos quando o avanço for consolidado por peso físico ou financeiro;</li>
+<li>Crie um projeto-modelo com a EAP padrão da empresa e reutilize-o nas próximas obras, ajustando apenas o necessário;</li>
+<li>Bloqueie alterações de estrutura depois da linha de base, permitindo mudanças apenas com controle formal.</li>
+</ul>
+<h2>EAP padronizada: o ganho que aparece no segundo projeto</h2>
+<p>O maior benefício de uma EAP bem pensada aparece quando a empresa toca várias obras. Com uma estrutura padrão, os cronogramas ficam comparáveis: é possível saber quanto tempo a superestrutura leva em média por pavimento, quais pacotes costumam atrasar e como a produtividade varia entre equipes. Essa base histórica melhora cada novo orçamento e cada novo cronograma.</p>
+<p>Além disso, a padronização reduz drasticamente o tempo de montagem de novos cronogramas e facilita a vida de quem precisa ler vários projetos, como a diretoria e a área de planejamento corporativo.</p>
+<h2>Conclusão: invista tempo na estrutura</h2>
+<p>As horas gastas desenhando uma boa EAP são recuperadas muitas vezes ao longo da obra: na montagem do cronograma, na medição, nos relatórios e em cada revisão de escopo. Ela é a base sobre a qual o Primavera P6 calcula, consolida e apresenta tudo.</p>
+<p>Na Gerencial PGN, a estruturação da EAP é uma das primeiras etapas da consultoria em planejamento e um dos módulos centrais do curso Oracle Primavera P6 – Planejamento e Controle. Se a sua equipe quer padronizar a forma de estruturar os projetos, fale com um especialista.</p>
