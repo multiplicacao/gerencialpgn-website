@@ -11,7 +11,7 @@ router.get('/quem-somos', (req, res) => {
     canonical: '/quem-somos',
     identidade: inst.IDENTIDADE,
     fundador: inst.FUNDADOR,
-    clientes: inst.CLIENTES.map((c) => ({ ...c, marca: inst.marcaCliente(c.slug) })),
+    clientes: inst.clientesComMarca(),
     trajetoria: inst.TRAJETORIA,
   });
 });

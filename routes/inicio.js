@@ -5,9 +5,10 @@ const { CURSOS } = require('../lib/conteudo/cursos');
 const { TIPOS } = require('../lib/conteudo/materiais');
 const site = require('../lib/conteudo/site');
 const { NICHOS } = require('../lib/conteudo/nichos');
+const inst = require('../lib/conteudo/institucional');
 
 // Home: banner (slides), serviços, cursos em destaque, nichos, benefícios, consultoria e mentoria,
-// materiais, últimos artigos do blog (conta 10, website 6) e newsletter.
+// materiais, últimos artigos do blog (conta 10, website 6), newsletter e quem somos (com as marcas dos clientes).
 router.get('/', async (req, res, next) => {
   try {
     const artigos = await ultimasNoticias(req.app.locals.blog, 3);
@@ -21,6 +22,8 @@ router.get('/', async (req, res, next) => {
       temas: site.TEMAS,
       cursos: CURSOS,
       nichos: NICHOS,
+      numerosFundador: inst.FUNDADOR.numeros,
+      clientes: inst.clientesComMarca(),
       tiposMaterial: TIPOS,
       artigos,
     });

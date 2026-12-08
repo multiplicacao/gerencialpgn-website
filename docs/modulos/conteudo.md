@@ -10,7 +10,7 @@ Textos fixos do site (sem banco) e as rotas que montam as páginas institucionai
 |---|---|
 | `lib/conteudo/cursos.js` | `CURSOS` (3 cursos) e `buscar(slug)` |
 | `lib/conteudo/materiais.js` | `TIPOS` (e-book, planilha, template, ferramenta), `MATERIAIS`, `buscar`, `tipo` |
-| `lib/conteudo/institucional.js` | `IDENTIDADE` (propósito, missão, visão, valores), `FUNDADOR`, `CLIENTES`, `TRAJETORIA`, `marcaCliente(slug)`, `slugificar(texto)` |
+| `lib/conteudo/institucional.js` | `IDENTIDADE` (propósito, missão, visão, valores), `FUNDADOR`, `CLIENTES`, `TRAJETORIA`, `marcaCliente(slug)`, `clientesComMarca()`, `slugificar(texto)` |
 | `lib/conteudo/nichos.js` | `NICHOS` (5 nichos em que o P6 é padrão) e `buscar(slug)` |
 | `lib/conteudo/site.js` | `SLIDES`, `SERVICOS`, `BENEFICIOS`, `TEMAS`, `METODO`, `CONSULTORIA`, `MENTORIA`, `IN_COMPANY`, `FAQ` |
 | `routes/inicio.js` | `GET /` |
@@ -53,7 +53,9 @@ As 15 marcas estão em `public/imagens/clientes/<slug>.webp`: quadro de 400x150 
 
 Coloque o arquivo em `public/imagens/clientes/<slug>.webp` (ou `.svg`, `.png`, `.jpg`; nessa ordem de preferência). `marcaCliente(slug)` procura o arquivo a cada acesso à página e devolve o caminho público, ou `null`; sem arquivo, o nome aparece em tipografia. Slugs atuais: `vale`, `petrobras`, `nexa-resources`, `valec`, `samarco`, `gerdau`, `usiminas`, `csn`, `votorantim-metais`, `cbmm`, `csp`, `magnesita`, `albras`, `alunorte`, `piaui-niquel`.
 
-- **Chamada por:** `routes/institucional.js`.
+`clientesComMarca()` devolve `CLIENTES` com o campo `marca` (caminho ou `null`).
+
+- **Chamada por:** `routes/institucional.js` (página `/quem-somos`) e `routes/inicio.js` (seção quem somos da home, junto com `FUNDADOR.numeros`).
 
 ## Estrutura de um material
 

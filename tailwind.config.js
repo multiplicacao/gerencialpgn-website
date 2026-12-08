@@ -56,6 +56,7 @@ module.exports = {
         lanca: 'lanca 14s ease-in-out infinite',
         cabo: 'cabo 7s ease-in-out infinite',
         letreiro: 'letreiro 38s linear infinite',
+        'letreiro-lento': 'letreiro 55s linear infinite',
         pulso: 'pulso 2.4s cubic-bezier(.2,.7,.2,1) infinite',
         zoom: 'zoom 18s ease-out both',
       },

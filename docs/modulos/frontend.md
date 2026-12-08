@@ -46,7 +46,7 @@ Carrossel rotativo da seção de nichos da home. A trilha (`x-ref="trilha"`, cla
 | `iniciarRolagem` | `data-progresso`, `data-parallax="0.2"`, `data-artigo` | Barra de progresso e parallax num único rAF |
 | `iniciarIndice` | `data-indice` | Destaca a seção em leitura no índice do artigo |
 
-Classes CSS: `.gantt-barra` (cresce no eixo X), `.gantt-coluna` (cresce no eixo Y), `.traco-desenho` (`--comprimento`), `.slide-ativo .slide-texto > *`, `.anima-subir(-1..3)`, `.anima-carrinho`, `.anima-carga`, `.anima-piscar`, `.anima-linha-hoje`.
+Classes CSS: `.gantt-barra` (cresce no eixo X), `.gantt-coluna` (cresce no eixo Y), `.traco-desenho` (`--comprimento`), `.slide-ativo .slide-texto > *`, `.anima-subir(-1..3)`, `.anima-carrinho`, `.anima-carga`, `.anima-piscar`, `.anima-linha-hoje`. Letreiros (`tailwind.config.js`): `animate-letreiro` (temas, 38 s) e `animate-letreiro-lento` (marcas dos clientes na home, 55 s); ambos usam a lista duplicada e deslizam -50%, com pausa no hover.
 
 Sem JS, a classe `html.js` não é adicionada e tudo fica visível. Com `prefers-reduced-motion`, as animações são desligadas.
 
