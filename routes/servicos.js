@@ -6,7 +6,7 @@ const { NICHOS } = require('../lib/conteudo/nichos');
 const inst = require('../lib/conteudo/institucional');
 
 // Páginas de serviço: /consultoria, /mentoria e /in-company, cada uma com formulário (lead na conta 10).
-// /consultoria também mostra os resultados que o P6 ajuda a gerar, os nichos e a apresentação com as marcas dos clientes.
+// /consultoria e /mentoria também mostram os resultados que o P6 ajuda a gerar, os nichos e a apresentação com as marcas dos clientes.
 router.get('/consultoria', (req, res) => {
   res.render('paginas/consultoria', {
     pagina: 'consultoria',
@@ -29,6 +29,9 @@ router.get('/mentoria', (req, res) => {
     descricao: 'Mentoria individual e para equipes de planejamento: evolução técnica no Primavera P6, carreira e acompanhamento de projetos reais.',
     canonical: '/mentoria',
     mentoria: site.MENTORIA,
+    nichos: NICHOS,
+    numerosFundador: inst.FUNDADOR.numeros,
+    clientes: inst.clientesComMarca(),
     perfis: leads.PERFIS,
   });
 });

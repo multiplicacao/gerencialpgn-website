@@ -42,6 +42,23 @@
   </div>
 </section>
 
+<!-- Resultados: o que a mentoria em P6 ajuda a gerar (site.MENTORIA.resultados) -->
+<%- include('../partials/resultados-p6', {
+  resultados: mentoria.resultados,
+  titulo: 'Do conhecimento ao <span class="text-pgn-salmao">resultado</span>',
+  texto: 'Saber usar o Primavera P6 é diferente de gerar resultado com ele. Na mentoria, você aplica cada recurso nos seus projetos reais e vê o efeito no prazo, no custo, na equipe e na sua carreira.',
+  botao: { texto: 'Quero evoluir', href: '#agendar' },
+  rotulo: 'O que trabalhamos',
+}) %>
+
+<!-- Nichos de atuação (lib/conteudo/nichos.js: pgn.mentoria → /nichos/<slug>) -->
+<%- include('../partials/nichos-atuacao', {
+  nichos,
+  campo: 'mentoria',
+  titulo: 'Mentoria nos nichos em que o P6 é padrão',
+  texto: 'Mentoria com quem planejou obras nestes mercados: exigências de cada cliente, armadilhas comuns e boas práticas aplicadas ao seu projeto.',
+}) %>
+
 <!-- Jornada -->
 <section class="relative overflow-hidden bg-pgn-vinho py-24 text-white" data-desenhar>
   <div class="absolute inset-0 bg-gradient-to-br from-pgn-vinho-escuro via-pgn-vinho to-pgn-vinho-medio"></div>
@@ -65,6 +82,8 @@
     </ol>
   </div>
 </section>
+
+<%- include('../partials/quem-somos-marcas', { numerosFundador, clientes }) %>
 
 <!-- Formulário -->
 <section id="agendar" class="py-24 pb-36">

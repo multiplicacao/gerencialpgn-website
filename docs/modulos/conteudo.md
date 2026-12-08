@@ -29,9 +29,12 @@ Textos fixos do site (sem banco) e as rotas que montam as páginas institucionai
 
 Para **adicionar um curso**, inclua um objeto em `CURSOS`. Ele aparece automaticamente na vitrine, no menu, no rodapé, no sitemap e como interesse dos formulários.
 
-## Resultados da consultoria (`CONSULTORIA.resultados`)
+## Resultados da consultoria e da mentoria (`CONSULTORIA.resultados`, `MENTORIA.resultados`)
 
-Em `lib/conteudo/site.js`, ao lado de `entregas` e `paraQuem`: `[{ resultado, texto, recursos: [recurso do P6], icone }]`. São 6 resultados (prazo, custos, recursos, contratos, decisões, aprovação do cronograma) exibidos na seção "Do cronograma ao resultado" de `/consultoria`, cada um com os recursos do P6 que o geram.
+Em `lib/conteudo/site.js`, mesmo formato: `[{ resultado, texto, recursos: [etiqueta], icone }]`, exibidos pelo partial `views/partials/resultados-p6.ejs`.
+
+- `CONSULTORIA.resultados`: 6 resultados (prazo, custos, recursos, contratos, decisões, aprovação do cronograma), seção "Do cronograma ao resultado" de `/consultoria`; etiquetas "Recursos do P6".
+- `MENTORIA.resultados`: 6 resultados (cronogramas aprovados, atrasos antecipados, relatórios, produtividade, equipe no padrão, carreira), seção "Do conhecimento ao resultado" de `/mentoria`; etiquetas "O que trabalhamos".
 
 ## Estrutura de um nicho
 
@@ -42,7 +45,7 @@ Em `lib/conteudo/site.js`, ao lado de `entregas` e `paraQuem`: `[{ resultado, te
   pgn: { cursos: [slug do curso], cursoTexto, mentoria, inCompany, consultoria } }
 ```
 
-A ordem do array é a de exibição: **mineração e siderurgia fica sempre em primeiro**. Aparece no carrossel da seção `#nichos` da home (`views/partials/card-nicho.ejs`, componente `carrossel`), em `/nichos/<slug>` (`views/paginas/nicho.ejs`), na seção "Nichos em que atuamos" de `/consultoria` (com o texto `pgn.consultoria`), no sitemap (fonte em `lib/sitemap.js`) e no mapa do site. Para **adicionar um nicho**, inclua um objeto em `NICHOS` (e, se quiser uma ilustração nova, uma `cena` em `views/ilustracoes/cena-nicho.ejs`).
+A ordem do array é a de exibição: **mineração e siderurgia fica sempre em primeiro**. Aparece no carrossel da seção `#nichos` da home (`views/partials/card-nicho.ejs`, componente `carrossel`), em `/nichos/<slug>` (`views/paginas/nicho.ejs`), nas seções de nichos de `/consultoria` (texto `pgn.consultoria`) e de `/mentoria` (texto `pgn.mentoria`), pelo partial `views/partials/nichos-atuacao.ejs`, no sitemap (fonte em `lib/sitemap.js`) e no mapa do site. Para **adicionar um nicho**, inclua um objeto em `NICHOS` (e, se quiser uma ilustração nova, uma `cena` em `views/ilustracoes/cena-nicho.ejs`).
 
 ## Quem somos (`lib/conteudo/institucional.js`)
 
@@ -59,7 +62,7 @@ Coloque o arquivo em `public/imagens/clientes/<slug>.webp` (ou `.svg`, `.png`, `
 
 `clientesComMarca()` devolve `CLIENTES` com o campo `marca` (caminho ou `null`).
 
-- **Chamada por:** `routes/institucional.js` (página `/quem-somos`) `routes/inicio.js` (seção quem somos da home) e `routes/servicos.js` (`/consultoria`), ambos junto com `FUNDADOR.numeros` para o partial `views/partials/quem-somos-marcas.ejs`.
+- **Chamada por:** `routes/institucional.js` (página `/quem-somos`) `routes/inicio.js` (seção quem somos da home) e `routes/servicos.js` (`/consultoria` e `/mentoria`), ambos junto com `FUNDADOR.numeros` para o partial `views/partials/quem-somos-marcas.ejs`.
 
 ## Estrutura de um material
 

@@ -36,37 +36,12 @@
 </section>
 
 <!-- Resultados: onde o Primavera P6 ajuda a gerar resultado (site.CONSULTORIA.resultados) -->
-<section class="relative overflow-hidden bg-pgn-grafite py-24 text-white">
-  <div class="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-pgn-vinho/40 blur-3xl"></div>
-  <div class="pointer-events-none absolute -bottom-48 -left-40 h-[460px] w-[460px] rounded-full bg-pgn-salmao/10 blur-3xl"></div>
-  <div class="relative mx-auto max-w-site px-6">
-    <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end" data-revelar>
-      <div class="max-w-2xl">
-        <span class="traco"></span>
-        <h2 class="mt-5 font-titulo text-[2rem] font-extrabold leading-tight sm:text-[2.4rem]">Do cronograma ao <span class="text-pgn-salmao">resultado</span></h2>
-        <p class="mt-4 text-[1rem] leading-relaxed text-white/70">O Primavera P6 só gera resultado quando o cronograma é bem construído e usado na rotina da obra. É isso que a consultoria entrega: um planejamento que orienta decisões e se reflete em prazo, custo e contrato.</p>
-      </div>
-      <a href="#diagnostico" class="botao-primario self-start lg:self-end">Quero esses resultados <%- svg('seta', 'seta', 2.2) %></a>
-    </div>
-    <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      <% consultoria.resultados.forEach(function (r, idx) { %>
-      <article class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-pgn-salmao/40 hover:bg-white/[0.07]" data-revelar style="--atraso: <%= (idx % 3 * 0.1).toFixed(2) %>s">
-        <div class="flex items-center gap-4">
-          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-pgn-vinho text-white shadow-vinho transition-transform duration-500 group-hover:rotate-[-8deg]"><%- svg(r.icone, 'h-6 w-6') %></span>
-          <h3 class="font-titulo text-[1.15rem] font-bold leading-snug"><%= r.resultado %></h3>
-        </div>
-        <p class="mt-4 text-[0.9rem] leading-relaxed text-white/70"><%= r.texto %></p>
-        <p class="mt-auto pt-6 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-pgn-salmao">Recursos do P6</p>
-        <ul class="mt-3 flex flex-wrap gap-2">
-          <% r.recursos.forEach(function (rec) { %>
-          <li class="rounded-full border border-white/15 px-3 py-1 text-[0.78rem] text-white/80"><%= rec %></li>
-          <% }) %>
-        </ul>
-      </article>
-      <% }) %>
-    </div>
-  </div>
-</section>
+<%- include('../partials/resultados-p6', {
+  resultados: consultoria.resultados,
+  titulo: 'Do cronograma ao <span class="text-pgn-salmao">resultado</span>',
+  texto: 'O Primavera P6 só gera resultado quando o cronograma é bem construído e usado na rotina da obra. É isso que a consultoria entrega: um planejamento que orienta decisões e se reflete em prazo, custo e contrato.',
+  botao: { texto: 'Quero esses resultados', href: '#diagnostico' },
+}) %>
 
 <!-- Entregas -->
 <section class="relative bg-pgn-nevoa py-24">
@@ -100,32 +75,12 @@
 </section>
 
 <!-- Nichos de atuação (lib/conteudo/nichos.js: pgn.consultoria → /nichos/<slug>) -->
-<section class="py-24">
-  <div class="mx-auto max-w-site px-6">
-    <div class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end" data-revelar>
-      <div class="max-w-2xl">
-        <span class="traco"></span>
-        <h2 class="titulo-secao mt-5">Nichos em que atuamos</h2>
-        <p class="mt-4 text-[1rem] leading-relaxed text-pgn-suave">Mercados em que o cronograma em Primavera P6 é exigência de contrato e onde a nossa experiência de campo faz diferença desde o primeiro dia.</p>
-      </div>
-      <a href="/#nichos" class="botao-contorno self-start lg:self-end">Ver todos na home <%- svg('seta', 'seta', 2.2) %></a>
-    </div>
-    <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
-      <% nichos.forEach(function (n, idx) { %>
-      <article class="group relative flex flex-col rounded-2xl border border-pgn-linha bg-white p-7 shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:border-transparent hover:shadow-card-hover <%= idx < 3 ? 'lg:col-span-2' : 'lg:col-span-3' %>" data-revelar style="--atraso: <%= (idx % 3 * 0.1).toFixed(2) %>s">
-        <div class="flex items-center gap-4">
-          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-pgn-rosa-claro text-pgn-vinho transition-all duration-500 group-hover:bg-pgn-vinho group-hover:text-white"><%- svg(n.icone, 'h-6 w-6') %></span>
-          <h3 class="font-titulo text-[1.1rem] font-bold leading-snug text-pgn-grafite transition-colors group-hover:text-pgn-vinho">
-            <a href="/nichos/<%= n.slug %>" class="after:absolute after:inset-0 focus:outline-none"><%= n.titulo %></a>
-          </h3>
-        </div>
-        <p class="mt-4 text-[0.88rem] leading-relaxed text-pgn-suave"><%= n.pgn.consultoria %></p>
-        <span class="mt-auto inline-flex items-center gap-2 pt-5 text-[0.82rem] font-semibold text-pgn-vinho">Ver como o P6 ajuda <%- svg('seta', 'h-4 w-4 transition-transform duration-300 group-hover:translate-x-1', 2.4) %></span>
-      </article>
-      <% }) %>
-    </div>
-  </div>
-</section>
+<%- include('../partials/nichos-atuacao', {
+  nichos,
+  campo: 'consultoria',
+  titulo: 'Nichos em que atuamos',
+  texto: 'Mercados em que o cronograma em Primavera P6 é exigência de contrato e onde a nossa experiência de campo faz diferença desde o primeiro dia.',
+}) %>
 
 <%- include('../partials/quem-somos-marcas', { numerosFundador, clientes }) %>
 

@@ -1,0 +1,41 @@
+<%#
+  Seção escura de resultados que o Primavera P6 ajuda a gerar (/consultoria e /mentoria).
+  Recebe:
+    resultados  [{ resultado, texto, recursos: [], icone }] (site.CONSULTORIA.resultados, site.MENTORIA.resultados)
+    titulo      HTML do h2 (pode ter <span class="text-pgn-salmao">)
+    texto       parágrafo de introdução
+    botao       { texto, href } do botão ao lado do título
+    rotulo      título das etiquetas de cada card (padrão 'Recursos do P6')
+%>
+<% const rotuloRP = typeof rotulo !== 'undefined' ? rotulo : 'Recursos do P6'; %>
+<section class="relative overflow-hidden bg-pgn-grafite py-24 text-white">
+  <div class="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-pgn-vinho/40 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-48 -left-40 h-[460px] w-[460px] rounded-full bg-pgn-salmao/10 blur-3xl"></div>
+  <div class="relative mx-auto max-w-site px-6">
+    <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end" data-revelar>
+      <div class="max-w-2xl">
+        <span class="traco"></span>
+        <h2 class="mt-5 font-titulo text-[2rem] font-extrabold leading-tight sm:text-[2.4rem]"><%- titulo %></h2>
+        <p class="mt-4 text-[1rem] leading-relaxed text-white/70"><%= texto %></p>
+      </div>
+      <a href="<%= botao.href %>" class="botao-primario self-start lg:self-end"><%= botao.texto %> <%- svg('seta', 'seta', 2.2) %></a>
+    </div>
+    <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <% resultados.forEach(function (r, idx) { %>
+      <article class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-pgn-salmao/40 hover:bg-white/[0.07]" data-revelar style="--atraso: <%= (idx % 3 * 0.1).toFixed(2) %>s">
+        <div class="flex items-center gap-4">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-pgn-vinho text-white shadow-vinho transition-transform duration-500 group-hover:rotate-[-8deg]"><%- svg(r.icone, 'h-6 w-6') %></span>
+          <h3 class="font-titulo text-[1.15rem] font-bold leading-snug"><%= r.resultado %></h3>
+        </div>
+        <p class="mt-4 text-[0.9rem] leading-relaxed text-white/70"><%= r.texto %></p>
+        <p class="mt-auto pt-6 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-pgn-salmao"><%= rotuloRP %></p>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          <% r.recursos.forEach(function (rec) { %>
+          <li class="rounded-full border border-white/15 px-3 py-1 text-[0.78rem] text-white/80"><%= rec %></li>
+          <% }) %>
+        </ul>
+      </article>
+      <% }) %>
+    </div>
+  </div>
+</section>

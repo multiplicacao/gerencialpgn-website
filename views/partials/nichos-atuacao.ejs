@@ -1,0 +1,34 @@
+<%#
+  Cards dos nichos em que o P6 é padrão, com o texto de um serviço (/consultoria e /mentoria).
+  Recebe:
+    nichos  NICHOS (lib/conteudo/nichos.js)
+    campo   chave de n.pgn com o texto do card: 'consultoria' ou 'mentoria'
+    titulo  h2 da seção
+    texto   parágrafo de introdução
+%>
+<section class="py-24">
+  <div class="mx-auto max-w-site px-6">
+    <div class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end" data-revelar>
+      <div class="max-w-2xl">
+        <span class="traco"></span>
+        <h2 class="titulo-secao mt-5"><%= titulo %></h2>
+        <p class="mt-4 text-[1rem] leading-relaxed text-pgn-suave"><%= texto %></p>
+      </div>
+      <a href="/#nichos" class="botao-contorno self-start lg:self-end">Ver todos na home <%- svg('seta', 'seta', 2.2) %></a>
+    </div>
+    <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+      <% nichos.forEach(function (n, idx) { %>
+      <article class="group relative flex flex-col rounded-2xl border border-pgn-linha bg-white p-7 shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:border-transparent hover:shadow-card-hover <%= idx < 3 ? 'lg:col-span-2' : 'lg:col-span-3' %>" data-revelar style="--atraso: <%= (idx % 3 * 0.1).toFixed(2) %>s">
+        <div class="flex items-center gap-4">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-pgn-rosa-claro text-pgn-vinho transition-all duration-500 group-hover:bg-pgn-vinho group-hover:text-white"><%- svg(n.icone, 'h-6 w-6') %></span>
+          <h3 class="font-titulo text-[1.1rem] font-bold leading-snug text-pgn-grafite transition-colors group-hover:text-pgn-vinho">
+            <a href="/nichos/<%= n.slug %>" class="after:absolute after:inset-0 focus:outline-none"><%= n.titulo %></a>
+          </h3>
+        </div>
+        <p class="mt-4 text-[0.88rem] leading-relaxed text-pgn-suave"><%= n.pgn[campo] %></p>
+        <span class="mt-auto inline-flex items-center gap-2 pt-5 text-[0.82rem] font-semibold text-pgn-vinho">Ver como o P6 ajuda <%- svg('seta', 'h-4 w-4 transition-transform duration-300 group-hover:translate-x-1', 2.4) %></span>
+      </article>
+      <% }) %>
+    </div>
+  </div>
+</section>

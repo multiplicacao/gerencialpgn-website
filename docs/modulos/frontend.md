@@ -16,7 +16,9 @@ Design system, layout (cabeçalho, rodapé), componentes interativos e animaçõ
 | `views/partials/logo.ejs` | Logotipo em imagem (`tamanho`: altura = tamanho × 1,55 px; `claro`: versão branca/salmão para fundos escuros) |
 | `public/imagens/marca/` | `gerencialpgn-logo.png` (fundo claro) e `gerencialpgn-logo-claro.png` (fundo escuro), recortadas de `docs/gerencialpgn-logo.png` |
 | `views/partials/cabecalho-pagina.ejs` | Topo das páginas internas (migalhas, título, cenário) |
-| `views/partials/quem-somos-marcas.ejs` | Seção de apresentação (introdução, botões para `/quem-somos`, números do fundador e letreiro com as marcas dos clientes). Recebe `numerosFundador`, `clientes` e `espaco` (padding, padrão `py-24`). Usada na home e em `/consultoria` |
+| `views/partials/quem-somos-marcas.ejs` | Seção de apresentação (introdução, botões para `/quem-somos`, números do fundador e letreiro com as marcas dos clientes). Recebe `numerosFundador`, `clientes` e `espaco` (padding, padrão `py-24`). Usada na home, em `/consultoria` e em `/mentoria` |
+| `views/partials/resultados-p6.ejs` | Seção escura de resultados que o P6 ajuda a gerar. Recebe `resultados`, `titulo` (HTML), `texto`, `botao` `{ texto, href }` e `rotulo` das etiquetas (padrão "Recursos do P6"). Usada em `/consultoria` e `/mentoria` |
+| `views/partials/nichos-atuacao.ejs` | Cards dos nichos com o texto de um serviço. Recebe `nichos`, `campo` (chave de `n.pgn`: `consultoria` ou `mentoria`), `titulo` e `texto`. Usada em `/consultoria` e `/mentoria` |
 | `views/partials/card-curso.ejs`, `card-artigo.ejs`, `card-nicho.ejs` | Cards (o de nicho aceita `compacto` e `revelar`) |
 | `views/ilustracoes/cenario-obra.ejs` | Obra ao pôr do sol com guindastes animados (`compacto`) |
 | `views/ilustracoes/cenas-hero.ejs` | Cenas do banner: `gantt`, `p6`, `kpi` |
@@ -47,7 +49,7 @@ Carrossel rotativo da seção de nichos da home. A trilha (`x-ref="trilha"`, cla
 | `iniciarRolagem` | `data-progresso`, `data-parallax="0.2"`, `data-artigo` | Barra de progresso e parallax num único rAF |
 | `iniciarIndice` | `data-indice` | Destaca a seção em leitura no índice do artigo |
 
-Classes CSS: `.gantt-barra` (cresce no eixo X), `.gantt-coluna` (cresce no eixo Y), `.traco-desenho` (`--comprimento`), `.slide-ativo .slide-texto > *`, `.anima-subir(-1..3)`, `.anima-carrinho`, `.anima-carga`, `.anima-piscar`, `.anima-linha-hoje`. Letreiros (`tailwind.config.js`): `animate-letreiro` (temas, 38 s) e `animate-letreiro-lento` (marcas dos clientes na home e em `/consultoria`, 55 s); ambos usam a lista duplicada e deslizam -50%, com pausa no hover.
+Classes CSS: `.gantt-barra` (cresce no eixo X), `.gantt-coluna` (cresce no eixo Y), `.traco-desenho` (`--comprimento`), `.slide-ativo .slide-texto > *`, `.anima-subir(-1..3)`, `.anima-carrinho`, `.anima-carga`, `.anima-piscar`, `.anima-linha-hoje`. Letreiros (`tailwind.config.js`): `animate-letreiro` (temas, 38 s) e `animate-letreiro-lento` (marcas dos clientes na home, em `/consultoria` e em `/mentoria`, 55 s); ambos usam a lista duplicada e deslizam -50%, com pausa no hover.
 
 Sem JS, a classe `html.js` não é adicionada e tudo fica visível. Com `prefers-reduced-motion`, as animações são desligadas.
 
