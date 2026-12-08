@@ -1,0 +1,142 @@
+<p>Todo cronograma confiável tem, por baixo das barras do Gantt, uma rede de precedências bem construída. É essa rede que diz ao planejador o que pode ser feito em paralelo, o que obrigatoriamente espera, quanto cada atividade pode atrasar sem afetar o término e, principalmente, qual sequência de atividades determina a data final do projeto. Sem ela, o Gantt é apenas um desenho de datas digitadas à mão; com ela, o cronograma vira um modelo matemático capaz de responder perguntas do tipo "e se".</p>
+<p>Este artigo aprofunda os fundamentos da rede PERT/CPM: origem dos métodos, representação, cálculo das passadas de ida e de volta, tipos de folga, tratamento probabilístico de durações e critérios de qualidade da lógica. Ao longo do texto, usamos como exemplo real a rede de um projeto de mineração (instalação de uma peneira vibratória, com 440 dias úteis entre a engenharia básica e o comissionamento a quente) e mostramos como o Oracle Primavera P6 apoia o time de planejamento em cada etapa da construção dessa rede.</p>
+<h2>Resumo: a rede PERT/CPM em 8 pontos</h2>
+<ol>
+<li>A rede representa o projeto como atividades (nós) ligadas por relações de dependência (setas).</li>
+<li>O CPM calcula datas mais cedo e mais tarde com durações determinísticas; o PERT trata a duração como variável aleatória.</li>
+<li>A passada de ida gera início e término mais cedo; a passada de volta gera início e término mais tarde.</li>
+<li>Folga total é quanto a atividade pode atrasar sem atrasar o projeto; folga livre é quanto pode atrasar sem atrasar a sucessora.</li>
+<li>O caminho crítico é a cadeia contínua mais longa da rede, e define a duração mínima do projeto.</li>
+<li>Restrições de data, lags longos e pontas soltas distorcem a folga e produzem caminhos críticos falsos.</li>
+<li>O Primavera P6 automatiza o cálculo, mas a qualidade da rede depende da lógica que o planejador modela.</li>
+<li>Uma rede bem construída é a base para linha de base, controle de avanço, análise de atrasos e análise de riscos.</li>
+</ol>
+<h2>Origem: dois métodos, um mesmo problema</h2>
+<p>Os dois métodos surgiram quase ao mesmo tempo, no final da década de 1950, para resolver o mesmo problema: planejar empreendimentos grandes, com milhares de atividades interdependentes, de forma que a gestão soubesse onde concentrar esforço.</p>
+<ul>
+<li><strong>CPM (Critical Path Method)</strong>: desenvolvido em 1957 por Morgan Walker, da DuPont, e James Kelley, da Remington Rand, para o planejamento de paradas de manutenção em plantas químicas. Parte de durações conhecidas (determinísticas) e foca no equilíbrio entre prazo e custo, isto é, quanto custa encurtar uma atividade.</li>
+<li><strong>PERT (Program Evaluation and Review Technique)</strong>: criado em 1958 pela Marinha dos Estados Unidos, com a Booz Allen Hamilton e a Lockheed, para o programa do míssil Polaris. Como se tratava de desenvolvimento tecnológico inédito, as durações eram incertas, e o PERT passou a tratá-las com três estimativas e uma distribuição de probabilidade.</li>
+</ul>
+<p>Na prática atual de planejamento de obras e projetos industriais, os termos se fundiram. Quando se fala em "rede PERT/CPM", fala-se de uma rede de precedências calculada pelo método do caminho crítico, que pode (ou não) receber um tratamento probabilístico das durações.</p>
+<h2>Como a rede é representada</h2>
+<h3>Atividade no arco e atividade no nó</h3>
+<p>As primeiras redes usavam a notação <strong>atividade no arco</strong> (AOA, Activity on Arrow): as setas eram as atividades e os nós eram eventos. A notação exigia atividades fantasmas (dummies) para representar algumas dependências e só admitia relações término-início.</p>
+<p>O padrão atual é o <strong>método do diagrama de precedências</strong> (PDM, ou AON, Activity on Node): cada atividade é um nó, e as setas representam as relações. É a notação usada pelo Primavera P6 e pelo PMBOK, e é a que permite os quatro tipos de relação e as defasagens.</p>
+<h3>Os quatro tipos de relação</h3>
+<ul>
+<li><strong>Término-Início (TI / FS)</strong>: a sucessora só começa depois que a predecessora termina. É a relação mais clara e deve representar a grande maioria da rede; boas práticas de mercado recomendam pelo menos 90% de relações TI.</li>
+<li><strong>Início-Início (II / SS)</strong>: a sucessora começa depois que a predecessora começa, normalmente com uma defasagem. Útil para atividades que avançam em paralelo, como lançamento de cabos atrás da montagem de bandejas.</li>
+<li><strong>Término-Término (TT / FF)</strong>: a sucessora termina depois que a predecessora termina. Costuma fechar o par com a II, para que a sucessora não fique "solta" no fim.</li>
+<li><strong>Início-Término (IT / SF)</strong>: a sucessora termina depois que a predecessora começa. É rara, contraintuitiva e, na maioria das vezes, indica lógica mal modelada.</li>
+</ul>
+<h3>Defasagens (lags e leads)</h3>
+<p>A defasagem desloca a relação no tempo. Um TI com +20 dias diz que a sucessora começa 20 dias depois do término da predecessora; uma defasagem negativa (lead) antecipa a sucessora. Defasagens devem representar esperas físicas reais e mensuráveis. No nosso exemplo, a cura do concreto da fundação foi modelada como uma atividade própria de 20 dias, e não como um lag escondido na relação, o que deixa a espera visível, rastreável e atualizável.</p>
+<h2>O cálculo: passada de ida e passada de volta</h2>
+<p>O CPM calcula, para cada atividade, quatro datas: início mais cedo (ES), término mais cedo (EF), início mais tarde (LS) e término mais tarde (LF). Em notação de dias de projeto, para relações TI sem defasagem:</p>
+<ul>
+<li><strong>Passada de ida</strong>: ES = maior EF entre as predecessoras; EF = ES + duração.</li>
+<li><strong>Passada de volta</strong>: LF = menor LS entre as sucessoras; LS = LF − duração.</li>
+<li><strong>Folga total (FT)</strong> = LS − ES = LF − EF.</li>
+<li><strong>Folga livre (FL)</strong> = menor ES entre as sucessoras − EF.</li>
+</ul>
+<p>Com outros tipos de relação, a lógica é a mesma, mas a data de referência muda: numa II com defasagem L, a sucessora tem ES ≥ ES da predecessora + L; numa TT, EF da sucessora ≥ EF da predecessora + L. A passada de volta aplica as mesmas regras no sentido inverso.</p>
+<h3>Exemplo real: a rede da peneira vibratória</h3>
+<p>A rede do exemplo tem quatro grandes blocos: engenharia (especificações técnicas, aprovação dos desenhos de fornecedor e engenharia detalhada), suprimento (compra e fabricação da estrutura metálica, da peneira e dos materiais elétricos), construção (fundação, montagem de estrutura, montagem mecânica e elétrica, testes e completação mecânica) e comissionamento (pré-comissionamento, comissionamento a frio e a quente). O projeto começa em 04/01/2027 e termina em 10/10/2028, num calendário de cinco dias por semana.</p>
+<p>A passada de ida, com as durações em dias úteis, produz a seguinte cadeia:</p>
+<ul>
+<li>Elaborar especificações técnicas para suprimento (15d): ES 0, EF 15;</li>
+<li>Requisição de compra da peneira (10d): 15 a 25;</li>
+<li>Processo de compra, OC e contrato da peneira (60d): 25 a 85;</li>
+<li>Desenhos e dados básicos do fornecedor da peneira (45d): 85 a 130;</li>
+<li>Aprovar desenhos de fornecedor, os DFs (20d): 130 a 150;</li>
+<li>Fabricação e transporte da peneira (120d): 150 a 270;</li>
+<li>Montagem da estrutura metálica (10d): 270 a 280;</li>
+<li>Montagem mecânica (30d): 280 a 310;</li>
+<li>Montagem elétrica (20d) e interligação (10d): 310 a 340;</li>
+<li>Testes de montagem (15d) e completação mecânica (20d): 340 a 375;</li>
+<li>Pré-comissionamento (15d), comissionamento a frio (20d) e a quente (30d): 375 a 440.</li>
+</ul>
+<p>A soma dessa cadeia é exatamente 440 dias úteis, a duração total do projeto. Ela é o caminho crítico: todas as atividades têm folga total zero. Qualquer dia perdido na compra da peneira, na aprovação dos DFs ou na fabricação se transforma, sem amortecimento, em um dia a mais na partida da planta.</p>
+<p>A passada de volta revela as folgas das cadeias paralelas, e é aí que a rede começa a orientar a gestão:</p>
+<ul>
+<li><strong>Compra da estrutura metálica</strong> (requisição 10d, processo 50d, desenhos 45d): termina no dia 120, mas a aprovação dos DFs só começa no dia 130. Folga total de 10 dias: é uma cadeia quase crítica, e um atraso de duas semanas no processo de compra já a coloca no caminho crítico.</li>
+<li><strong>Engenharia detalhada, fundação e cura do concreto</strong> (60d + 35d + 20d): terminam no dia 265, contra um início da montagem da estrutura no dia 270. Folga de 5 dias. É a cadeia mais sensível da obra civil, e a interface externa de liberação da terraplenagem (marco de 01/11/2027) precisa ser acompanhada de perto.</li>
+<li><strong>Fabricação da estrutura metálica</strong> (75d): termina no dia 225 e só é necessária no dia 270. Folga de 45 dias, o que permite negociar com o fabricante ou absorver retrabalho sem afetar o término.</li>
+<li><strong>Materiais elétricos</strong> (bandeja, cabo e suporte: requisição 6d, compra 10d, fornecimento 45d): chegam no dia 271 e só são consumidos no dia 310. Folga de 39 dias.</li>
+</ul>
+<p>Repare na informação gerencial que sai desse cálculo: o equipamento de longo prazo de entrega (a peneira, com 120 dias de fabricação) domina o prazo. A decisão de antecipar a requisição de compra, de negociar um prazo de fabricação menor ou de aprovar os DFs em paralelo com a compra tem impacto direto no término. Já reforçar a equipe de compra de materiais elétricos não traz nenhum ganho de prazo. A rede diz onde o esforço gerencial rende.</p>
+<h2>Folga total, folga livre e caminho mais longo</h2>
+<p>A folga total pertence à cadeia, não à atividade isolada. No exemplo, as três atividades de compra da estrutura compartilham os mesmos 10 dias: se a requisição consumir os 10, o processo de compra e os desenhos ficam com folga zero. Por isso, folga total não deve ser "distribuída" como se cada atividade tivesse a sua reserva.</p>
+<p>A folga livre é mais conservadora: indica quanto uma atividade pode atrasar sem mexer em nenhuma sucessora. Na cadeia da estrutura, apenas a última atividade (desenhos) tem folga livre de 10 dias; as anteriores têm folga livre zero, porque qualquer atraso empurra a atividade seguinte, ainda que não empurre o projeto.</p>
+<p>Há duas formas de definir o caminho crítico:</p>
+<ul>
+<li><strong>Por folga total</strong>: são críticas as atividades com FT menor ou igual a um limite, normalmente zero. Funciona bem em redes simples, com um único calendário e sem restrições.</li>
+<li><strong>Pelo caminho mais longo</strong> (longest path): a cadeia contínua de atividades que conduz à data de término mais tarde, rastreada pelas relações que efetivamente determinam as datas (relações direcionadoras, ou driving). É a definição mais robusta quando há vários calendários ou restrições, porque a folga total pode ser distorcida por esses fatores.</li>
+</ul>
+<p>Quando o projeto tem uma data contratual de término anterior à data calculada, surge a <strong>folga negativa</strong>: o modelo está dizendo que, mantidas as durações e a lógica, o prazo contratual não será cumprido. Folga negativa não é erro de software; é o alerta mais valioso que a rede pode dar.</p>
+<h2>O componente probabilístico: o PERT</h2>
+<p>O CPM trabalha com uma única duração por atividade. Mas a fabricação de 120 dias da peneira é uma estimativa, e estimativas têm dispersão. O PERT trata essa incerteza com três estimativas:</p>
+<ul>
+<li><strong>Otimista (O)</strong>: a duração se tudo correr bem;</li>
+<li><strong>Mais provável (M)</strong>: a duração em condições normais;</li>
+<li><strong>Pessimista (P)</strong>: a duração se os problemas previsíveis ocorrerem.</li>
+</ul>
+<p>Assumindo uma distribuição beta, a duração esperada e o desvio padrão são:</p>
+<ul>
+<li><strong>Duração esperada</strong>: Te = (O + 4M + P) / 6</li>
+<li><strong>Desvio padrão</strong>: σ = (P − O) / 6, e variância σ²</li>
+</ul>
+<p>Suponha, para a fabricação da peneira, O = 100, M = 120 e P = 160 dias. A duração esperada é (100 + 480 + 160) / 6 = 123,3 dias, e o desvio padrão é 60 / 6 = 10 dias. Note que a assimetria do pessimista desloca a média para além do valor mais provável: é exatamente o que acontece com equipamentos de fabricação sob encomenda.</p>
+<p>O PERT clássico soma as durações esperadas e as variâncias ao longo do caminho crítico e, pelo teorema central do limite, aproxima o término por uma distribuição normal. A probabilidade de cumprir uma data D é obtida pelo fator Z = (D − Te do caminho) / σ do caminho. Se o caminho crítico do exemplo tivesse duração esperada de 452 dias e desvio padrão de 18 dias, a chance de terminar em 440 dias seria a de Z = −0,67, cerca de 25%. Para ter 85% de confiança, seria necessário um prazo de aproximadamente 452 + 1,04 × 18 ≈ 471 dias.</p>
+<p>Esse cálculo tem uma limitação conhecida, o <strong>viés de convergência</strong> (merge bias): o PERT analisa só o caminho crítico e ignora que cadeias quase críticas, como as de 5 e 10 dias de folga do exemplo, também podem atrasar e assumir o controle do término. Por isso, a prática atual substitui o PERT analítico pela <strong>simulação de Monte Carlo</strong> sobre a rede completa, que considera todos os caminhos ao mesmo tempo e gera a curva de probabilidade do término e o índice de criticidade de cada atividade.</p>
+<h2>Critérios de qualidade de uma rede</h2>
+<p>O cálculo é mecânico; a qualidade está na lógica. Uma rede só produz um caminho crítico confiável quando atende a alguns critérios, muitos deles consolidados na avaliação de 14 pontos da DCMA (Defense Contract Management Agency), referência no mercado:</p>
+<ul>
+<li><strong>Sem pontas soltas</strong>: toda atividade, exceto o marco de início e o de término, tem pelo menos uma predecessora e uma sucessora. Uma atividade sem sucessora fica com folga até o fim do projeto e "some" do controle. No exemplo, a emissão de listas de materiais (EWP-ENG-025) aparece desconectada no início da rede, e esse é exatamente o tipo de ponta solta a corrigir.</li>
+<li><strong>Restrições mínimas e justificadas</strong>: restrições de data (iniciar em ou depois de, terminar até) devem representar interfaces externas reais, como a liberação da terraplenagem no exemplo, marcada com asterisco no cronograma. Restrições usadas para "segurar" datas criam folgas artificiais.</li>
+<li><strong>Defasagens curtas e documentadas</strong>: lags longos escondem trabalho e esperas que deveriam ser atividades. Leads (defasagens negativas) devem ser evitados.</li>
+<li><strong>Predominância de relações TI</strong>, com II e TT usadas em pares quando houver sobreposição real.</li>
+<li><strong>Durações compatíveis com o controle</strong>: atividades muito longas (acima de 44 dias úteis, no critério DCMA) escondem a parte crítica e dificultam a medição. A fabricação de 120 dias do exemplo é aceitável apenas porque é monitorada por marcos do fornecedor (desenhos aprovados, matéria-prima, montagem em fábrica, teste de aceitação e embarque).</li>
+<li><strong>Folga total coerente</strong>: folgas muito altas (acima de 44 dias) costumam indicar lógica faltando; folgas negativas precisam de plano de recuperação.</li>
+<li><strong>Caminho crítico contínuo</strong> do marco de início ao marco de término, e um teste de integridade simples: aumentar a duração de uma atividade crítica e confirmar que o término se move na mesma medida.</li>
+</ul>
+<h2>Como o Primavera P6 apoia o time de planejamento</h2>
+<p>O Oracle Primavera P6 é o padrão de mercado para projetos de engenharia, construção, mineração, óleo e gás e energia justamente porque foi desenhado em torno da rede de precedências. O cronograma do exemplo, com a estrutura por fases e os códigos de pacotes de trabalho (EWP para engenharia, PWP para suprimento e CWP para construção), é típico de um projeto planejado no P6 com a metodologia de AWP (Advanced Work Packaging). Veja como o software atua em cada etapa da elaboração da rede.</p>
+<h3>Estrutura e tipos de atividade</h3>
+<p>A EAP (WBS) organiza a rede em níveis, e os tipos de atividade definem como cada nó se comporta no cálculo:</p>
+<ul>
+<li><strong>Task Dependent</strong>: a duração segue o calendário da atividade; é o tipo padrão para trabalho de campo e de escritório;</li>
+<li><strong>Resource Dependent</strong>: a duração respeita o calendário de cada recurso alocado;</li>
+<li><strong>Start Milestone e Finish Milestone</strong>: marcos de duração zero, como as interfaces externas de liberação da terraplenagem e de recebimento de bandejas e cabos do exemplo;</li>
+<li><strong>Level of Effort</strong>: atividades de apoio cuja duração acompanha as atividades a que estão ligadas, como gerenciamento e fiscalização. Não devem dirigir o caminho crítico;</li>
+<li><strong>WBS Summary</strong>: resume um ramo da EAP, útil para relatórios gerenciais.</li>
+</ul>
+<h3>Modelagem das relações</h3>
+<p>O P6 aceita os quatro tipos de relação, com defasagens positivas ou negativas, e permite escolher o calendário usado para contar o lag (o da predecessora, o da sucessora, o de 24 horas ou o padrão do projeto). A edição pode ser feita na aba de relações dos detalhes da atividade, por arrasto no Gantt ou diretamente na visão em rede.</p>
+<p>A visão <strong>Activity Network</strong> exibe a rede em notação de precedências, com caixas configuráveis (código, duração, ES, EF, LS, LF, folgas) e agrupamento pela EAP, que é a representação PERT clássica dentro do software. O recurso <strong>Trace Logic</strong> mostra, em um painel inferior, as predecessoras e sucessoras de qualquer atividade, em quantos níveis se quiser, e é a ferramenta mais prática para revisar a lógica com a equipe de engenharia, suprimento e construção.</p>
+<h3>Cálculo (Schedule, F9) e as opções que mudam o resultado</h3>
+<p>O comando de cálculo executa as passadas de ida e de volta a partir da data de dados. As opções de cálculo do projeto influenciam diretamente o caminho crítico e precisam ser definidas de forma consciente:</p>
+<ul>
+<li><strong>Definição de atividade crítica</strong>: folga total menor ou igual a um valor, ou caminho mais longo;</li>
+<li><strong>Cálculo da folga total</strong>: pela folga de início, de término ou pela menor das duas;</li>
+<li><strong>Atividades fora de sequência</strong>: Retained Logic (mantém a lógica para o trabalho restante), Progress Override (ignora a lógica de quem já começou) ou Actual Dates. A escolha muda as datas restantes após cada atualização;</li>
+<li><strong>Tornar críticas as atividades sem sucessora</strong> (open ends) e ignorar ou não relações com outros projetos;</li>
+<li><strong>Cálculo de múltiplos caminhos de folga</strong> (Multiple Float Paths): o P6 ordena as cadeias por criticidade, a partir de uma atividade-alvo, mostrando o caminho 1 (crítico), o caminho 2 (quase crítico) e assim por diante. É a análise que identifica, no exemplo, a cadeia da fundação logo atrás da cadeia da peneira.</li>
+</ul>
+<h3>Diagnóstico da rede</h3>
+<p>Ao final de cada cálculo, o P6 gera o <strong>log de cálculo</strong> (Schedule Log), que lista atividades sem predecessoras ou sucessoras, atividades com restrições, atividades fora de sequência e relações com projetos externos. Combinado com filtros por folga, por tipo de relação e por defasagem, o log é o ponto de partida da revisão de qualidade. Ferramentas complementares, como as verificações de qualidade de cronograma do próprio ecossistema Oracle ou de mercado, automatizam os 14 pontos da DCMA sobre o arquivo XER.</p>
+<h3>Linha de base, atualização e comparação</h3>
+<p>Com a rede validada, o P6 salva a <strong>linha de base</strong> (no exemplo, a barra amarela da Primary Baseline sob cada barra atual). A cada atualização, o planejador registra datas reais, percentual e duração remanescente, ajusta a data de dados e recalcula. A comparação entre a rede atual e a linha de base, inclusive com o recurso <strong>Claim Digger</strong>, que lista as diferenças de lógica, duração e datas entre duas versões, é a base para análise de atrasos e pleitos.</p>
+<h3>Integração com a análise de riscos</h3>
+<p>O P6 não faz o PERT de três estimativas no cálculo padrão; essa análise é feita pelo <strong>Oracle Primavera Risk Analysis</strong> (antigo Pertmaster) ou por ferramentas equivalentes, que importam a rede do P6, recebem as estimativas otimista, mais provável e pessimista, além dos riscos discretos, e executam a simulação de Monte Carlo. O resultado (curvas P50 e P80 do término e índice de criticidade) só é confiável se a rede de origem for de boa qualidade, o que reforça o ponto central deste artigo: a lógica vem antes de qualquer análise.</p>
+<h2>Erros que destroem uma rede PERT/CPM</h2>
+<ul>
+<li><strong>Digitar datas em vez de modelar lógica</strong>: restrições "iniciar em" no lugar de relações transformam o cronograma em um Gantt estático, que não reage aos atrasos.</li>
+<li><strong>Usar o P6 como desenho</strong>: rodar o cálculo sem revisar o log e aceitar o caminho crítico que aparecer.</li>
+<li><strong>Esquecer as interfaces externas</strong>: liberações de área, licenças, fornecimentos do cliente e entregas de terceiros precisam ser marcos ligados à rede.</li>
+<li><strong>Ignorar o suprimento</strong>: em projetos industriais e de mineração, o caminho crítico quase sempre passa por equipamentos de longo prazo de entrega, como no exemplo da peneira. Uma rede que começa na obra civil já nasce errada.</li>
+<li><strong>Não reanalisar o caminho crítico a cada atualização</strong>: a rede é dinâmica. Uma cadeia com 10 dias de folga hoje pode ser a crítica no próximo mês.</li>
+</ul>
+<h2>Conclusão</h2>
+<p>A rede PERT/CPM é o esqueleto do planejamento. É ela que transforma uma lista de atividades em um modelo capaz de calcular o término, identificar a sequência que governa o prazo, quantificar a margem de cada frente de trabalho e estimar a probabilidade de cumprir uma data. No exemplo da peneira vibratória, a rede mostrou que o prazo de 440 dias é decidido no suprimento do equipamento, muito antes da primeira concretagem, e apontou onde estão as cadeias que precisam de vigilância.</p>
+<p>O Primavera P6 executa os cálculos em segundos, oferece as visões, os filtros, os diagnósticos e o rastreamento de lógica que o time de planejamento precisa, e conecta a rede à linha de base, ao controle e à análise de riscos. Mas o software calcula o que recebe: a qualidade do caminho crítico depende do domínio que o planejador tem sobre o método. Dominar a rede PERT/CPM e as opções de cálculo do P6 é o que separa o cronograma que apenas ilustra o projeto do cronograma que comanda o projeto.</p>

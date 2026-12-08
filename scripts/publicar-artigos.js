@@ -6,7 +6,8 @@
 //   node scripts/publicar-artigos.js --gravar   → grava de fato
 //
 // Idempotente: artigo com o mesmo título já existente na conta é ignorado.
-// Campo opcional `data` em artigos.json ("AAAA-MM-DD HH:MM:SS") define a data de publicação.
+// Campos opcionais em artigos.json: `data` ("AAAA-MM-DD HH:MM:SS") define a data de publicação e
+// `foto` define a capa (URL do painel ou caminho em public/, como /imagens/blog/capa.jpg).
 // Opções de ambiente: BLOG_CONTA, BLOG_WEBSITE (website da notícia), ARTIGOS_CATEGORIA (nome da
 // categoria; criada na conta se não existir; padrão "Primavera P6").
 require('dotenv').config({ quiet: true });
@@ -74,7 +75,8 @@ async function main() {
       titulo: a.titulo,
       subtitulo: a.subtitulo || null,
       noticia: html,
-      foto: null,
+      // `foto` opcional: URL do painel ou caminho do próprio site (ex.: /imagens/blog/capa.jpg).
+      foto: (a.foto || '').trim() || null,
       publicar_areacliente: 0,
       publicar_blog: 1,
       usuario_cadastro: autor ? autor.id : null,

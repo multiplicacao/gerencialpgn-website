@@ -1,5 +1,12 @@
 [
   {
+    "arquivo": "11-rede-pert-cpm-no-primavera-p6.html",
+    "titulo": "Rede PERT/CPM: o que é e por que ela é a base do planejamento de projetos",
+    "subtitulo": "Passadas de ida e de volta, folgas, PERT probabilístico, critérios de qualidade da lógica e como o Primavera P6 apoia o time de planejamento, com o exemplo real de uma rede de mineração.",
+    "data": "2026-12-08 09:00:00",
+    "foto": "/imagens/blog/rede-pert-cpm-primavera-p6.jpg"
+  },
+  {
     "arquivo": "01-cronograma-de-obra-no-primavera-p6.html",
     "titulo": "Como montar um cronograma de obra no Primavera P6 em 8 etapas",
     "subtitulo": "Do ambiente à linha de base: o roteiro para construir um cronograma que o P6 consegue calcular e que a equipe usa para decidir."
