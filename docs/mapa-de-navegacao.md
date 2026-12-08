@@ -14,6 +14,8 @@ flowchart TD
     H -.->|rodapé e seção quem somos| QS[/quem-somos]
     H -->|seção #nichos| N[/nichos/:slug]
     N -.->|cursos, mentoria, in company| C & ME & IC
+    CO -.->|nichos de atuação| N
+    CO -.->|seção quem somos| QS
     C -->|card in company| IC[/in-company]
     H --> MA[/materiais]
     H --> B[/blog]
@@ -35,7 +37,7 @@ flowchart TD
 | GET | `/cursos/:slug` | Página do curso com inscrição (404 se o slug não existir) | `routes/cursos.js` | `paginas/curso.ejs` |
 | GET | `/nichos/:slug` | Nicho em que o P6 é padrão (óleo e gás, energia, mineração e siderurgia, paradas, infraestrutura): obras típicas, contexto, exigências do cliente, desafios, como o P6 ajuda, indicadores, como a Gerencial PGN ajuda (cursos, mentoria, in company) e outros nichos. 404 se o slug não existir; migalha "Nichos" → `/#nichos` | `routes/nichos.js` | `paginas/nicho.ejs` |
 | GET | `/quem-somos` | Quem somos: números, a Gerencial PGN, propósito, missão, visão e valores, fundador (Pedro Gariglio Neto), empresas e projetos em que atuou (marcas) e linha do tempo da trajetória | `routes/institucional.js` | `paginas/quem-somos.ejs` |
-| GET | `/consultoria` | Método, entregas, formulário de diagnóstico | `routes/servicos.js` | `paginas/consultoria.ejs` |
+| GET | `/consultoria` | Método, resultados que o P6 ajuda a gerar (com os recursos do P6), entregas, nichos de atuação (→ `/nichos/:slug`), apresentação com letreiro das marcas dos clientes (→ `/quem-somos`), formulário de diagnóstico | `routes/servicos.js` | `paginas/consultoria.ejs` |
 | GET | `/mentoria` | Formatos, jornada, formulário | `routes/servicos.js` | `paginas/mentoria.ejs` |
 | GET | `/in-company` | Treinamento in company: números, o que é, por que, trilhas, formatos, etapas, entregas e público, FAQ e formulário de proposta (`#proposta`, interesse `in-company`) | `routes/servicos.js` | `paginas/in-company.ejs` |
 | GET | `/materiais` | Materiais gratuitos com filtro por tipo; pedido pelo modal | `routes/materiais.js` | `paginas/materiais.ejs` |

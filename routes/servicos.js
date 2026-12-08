@@ -2,8 +2,11 @@ const express = require('express');
 const router = express.Router();
 const site = require('../lib/conteudo/site');
 const leads = require('../lib/leads');
+const { NICHOS } = require('../lib/conteudo/nichos');
+const inst = require('../lib/conteudo/institucional');
 
 // Páginas de serviço: /consultoria, /mentoria e /in-company, cada uma com formulário (lead na conta 10).
+// /consultoria também mostra os resultados que o P6 ajuda a gerar, os nichos e a apresentação com as marcas dos clientes.
 router.get('/consultoria', (req, res) => {
   res.render('paginas/consultoria', {
     pagina: 'consultoria',
@@ -12,6 +15,9 @@ router.get('/consultoria', (req, res) => {
     canonical: '/consultoria',
     metodo: site.METODO,
     consultoria: site.CONSULTORIA,
+    nichos: NICHOS,
+    numerosFundador: inst.FUNDADOR.numeros,
+    clientes: inst.clientesComMarca(),
     perfis: leads.PERFIS,
   });
 });
