@@ -5,7 +5,13 @@
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
-  body { @apply bg-pgn-creme text-pgn-texto font-sans antialiased; overflow-x: hidden; }
+  /* No celular, overflow-x só no body não basta: o navegador ignora quando propaga para a viewport
+     e a página ganha rolagem lateral. Recorta também no html e no main (clip não cria contêiner de
+     rolagem, então não quebra position: sticky). */
+  html, body { overflow-x: hidden; }
+  @supports (overflow: clip) { html, body { overflow-x: clip; } }
+  body { @apply bg-pgn-creme text-pgn-texto font-sans antialiased; }
+  main { overflow-x: clip; }
   h1, h2, h3, h4 { @apply font-titulo; letter-spacing: -0.02em; }
   img { display: block; max-width: 100%; }
   ::selection { @apply bg-pgn-vinho text-white; }
@@ -97,6 +103,8 @@
 .js [data-revelar] { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--atraso, 0s); }
 .js [data-revelar="esquerda"] { transform: translateX(-36px); }
 .js [data-revelar="direita"] { transform: translateX(36px); }
+/* No celular a entrada lateral empurrava o elemento para fora da tela (rolagem horizontal): sobe em vez de deslizar. */
+@media (max-width: 767px) { .js [data-revelar="esquerda"], .js [data-revelar="direita"] { transform: translateY(28px); } }
 .js [data-revelar="zoom"] { transform: scale(.94); }
 .js [data-revelar].visivel { opacity: 1; transform: none; }
 

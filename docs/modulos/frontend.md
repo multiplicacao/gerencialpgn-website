@@ -43,7 +43,7 @@ Carrossel rotativo da seção de nichos da home. A trilha (`x-ref="trilha"`, cla
 
 | Função | Atributo | Efeito |
 |---|---|---|
-| `iniciarRevelar` | `data-revelar` (`""`, `esquerda`, `direita`, `zoom`), `data-gantt`, `data-desenhar` | Adiciona `.visivel` ao entrar na tela (IntersectionObserver). `--atraso` escalona a entrada |
+| `iniciarRevelar` | `data-revelar` (`""`, `esquerda`, `direita`, `zoom`), `data-gantt`, `data-desenhar` | Adiciona `.visivel` ao entrar na tela (IntersectionObserver). `--atraso` escalona a entrada. Abaixo de 768px, `esquerda` e `direita` sobem (translateY) em vez de deslizar, para não criar rolagem horizontal no celular |
 | `iniciarContadores` | `data-contador="68"` `data-sufixo="%"` | Contagem até o valor |
 | `iniciarInclinar` | `data-inclinar="5"` | Inclinação 3D com o mouse (só com mouse) |
 | `iniciarRolagem` | `data-progresso`, `data-parallax="0.2"`, `data-artigo` | Barra de progresso e parallax num único rAF |
