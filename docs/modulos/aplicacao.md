@@ -26,7 +26,13 @@ Sobe o Express, define os dados globais das views e a ordem dos middlewares e ro
 | `cursosMenu` | resumo dos cursos para o menu e o rodapé |
 | `versaoCss`, `versaoJs` | hash MD5 de `style.css`/`site.js` (cache busting) |
 
-`res.locals.caminho` (path atual) e `res.locals.site` (website) são definidos por requisição.
+`res.locals.caminho` (path atual), `res.locals.idUnico` e `res.locals.site` (website) são definidos por requisição.
+
+`idUnico()` devolve `1`, `2`, `3`… (base 36) a cada chamada na mesma página. É usado nos ids de `form-lead.ejs` e nos gradientes de `capa-curso.ejs` no lugar de `Math.random()`: o mesmo conteúdo gera o mesmo HTML, condição para o hash das datas do sitemap ([seo.md](seo.md)).
+
+## Inicialização
+
+`app.js` exporta o `app`. Só quando executado direto (`node app.js`) ele chama `listen` e, em seguida, `iniciar(app, porta)` de `lib/sitemap-datas.js` (rotina das datas do sitemap). `scripts/atualizar-sitemap.js` importa o `app` e o sobe numa porta livre.
 
 ## Ordem dos middlewares
 

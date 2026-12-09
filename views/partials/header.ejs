@@ -5,6 +5,8 @@
     <%
       const menu = [
         { label: 'Início', href: '/', slug: 'inicio' },
+        // Só no menu mobile (no desktop o quem somos fica fora da barra principal).
+        { label: 'Quem somos', href: '/quem-somos', slug: 'quem-somos', soMobile: true },
         { label: 'Cursos', href: '/cursos', slug: 'cursos', submenu: true },
         { label: 'In company', href: '/in-company', slug: 'in-company' },
         { label: 'Consultoria', href: '/consultoria', slug: 'consultoria' },
@@ -31,7 +33,7 @@
           </a>
 
           <nav class="mx-auto hidden items-center gap-0 lg:flex xl:gap-1" aria-label="Principal">
-            <% menu.forEach(function (item) { const ativo = paginaAtual === item.slug; %>
+            <% menu.filter(function (item) { return !item.soMobile; }).forEach(function (item) { const ativo = paginaAtual === item.slug; %>
             <% if (item.submenu) { %>
             <div class="relative" @mouseenter="cursos = true" @mouseleave="cursos = false">
               <a href="<%= item.href %>" class="group relative flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-[0.9425rem] xl:px-3.5 font-medium transition-colors <%= ativo ? 'text-pgn-vinho' : 'text-pgn-grafite hover:text-pgn-vinho' %>" <% if (ativo) { %>aria-current="page"<% } %> @focus="cursos = true" :aria-expanded="cursos">

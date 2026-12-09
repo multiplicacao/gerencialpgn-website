@@ -9,7 +9,9 @@
     "dev": "concurrently -k -n css,app \"npm:css:watch\" \"node --watch app.js\"",
     "build": "npm run css:build",
     "css:build": "tailwindcss -i src/input.css -o public/css/style.css --minify",
-    "css:watch": "tailwindcss -i src/input.css -o public/css/style.css --watch"
+    "css:watch": "tailwindcss -i src/input.css -o public/css/style.css --watch",
+    "sitemap": "node scripts/atualizar-sitemap.js",
+    "prepare": "node -e \"try{require('./scripts/instalar-hooks.js')}catch{}\""
   },
   "engines": {
     "node": ">=20"

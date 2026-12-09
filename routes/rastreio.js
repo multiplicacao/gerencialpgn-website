@@ -4,6 +4,7 @@ const UAParser = require('ua-parser-js');
 const geoip = require('geoip-lite');
 const pool = require('../db');
 const { carregarWebsite } = require('../lib/website');
+const { origemDoAcesso } = require('../lib/origem');
 
 const router = express.Router();
 
@@ -132,16 +133,14 @@ function semWww(host) {
   return host.toLowerCase().replace(/^www\./, '');
 }
 
-// Domínio de origem; navegação interna (referer do próprio site) não é origem.
-function dominioReferer(referer, hostSite) {
-  if (!referer) return null;
+// Hosts que contam como o próprio site: o da requisição e o da URL da página enviada pelo cliente
+// (por trás de proxy o req.hostname pode não ser o domínio público).
+function hostsDoSite(req, paginaUrl) {
+  const hosts = [semWww(req.hostname || '')];
   try {
-    const host = semWww(new URL(referer).hostname);
-    if (!host || host === semWww(hostSite || '')) return null;
-    return host.slice(0, 255);
-  } catch {
-    return null;
-  }
+    if (paginaUrl) hosts.push(semWww(new URL(paginaUrl).hostname));
+  } catch {}
+  return hosts;
 }
 
 async function registrar(req) {
@@ -182,7 +181,11 @@ async function registrar(req) {
     idioma: texto(b.idioma, 20),
     resolucao: resolucao && /^\d{1,5}x\d{1,5}$/.test(resolucao) ? resolucao : null,
     referer,
-    referer_dominio: dominioReferer(referer, req.hostname),
+    referer_dominio: origemDoAcesso({
+      referer,
+      utmSource: texto(b.utm_source, 255),
+      hostsDoSite: hostsDoSite(req, texto(b.pagina_url, 2000)),
+    }),
     utm_source: texto(b.utm_source, 255),
     utm_medium: texto(b.utm_medium, 255),
     utm_campaign: texto(b.utm_campaign, 255),

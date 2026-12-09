@@ -250,6 +250,8 @@
         </div>
         <a href="/blog" class="group inline-flex items-center gap-2 text-[0.9rem] font-semibold text-pgn-vinho">Ver todos os artigos <span class="transition-transform group-hover:translate-x-1"><%- svg('seta', 'h-4 w-4', 2.2) %></span></a>
       </div>
+      <%# Lista de artigos: fora do hash da página (lib/sitemap-datas.js); o lastmod da home segue o artigo mais recente. %>
+      <!--sitemap:ignorar-->
       <% if (artigos.length) { %>
       <div class="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         <% artigos.forEach(function (n, idx) { %><%- include('../partials/card-artigo', { n, i: idx }) %><% }) %>
@@ -261,6 +263,7 @@
         <p class="mt-1 text-[0.9rem] text-pgn-suave">Assine a newsletter e receba os conteúdos assim que forem publicados.</p>
       </div>
       <% } %>
+      <!--/sitemap:ignorar-->
     </div>
 
     <aside class="relative self-end overflow-hidden rounded-[1.5rem] bg-pgn-grafite p-8 text-white shadow-card-hover" data-revelar="direita">

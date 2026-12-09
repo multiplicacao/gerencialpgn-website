@@ -34,7 +34,9 @@ lib/                   regras e acesso a dados
   midia.js             URLs das fotos do painel → /midia
   empresa.js           contatos e redes (variáveis de ambiente)
   icones.js            ícones SVG
-  conteudo/            textos fixos: cursos, materiais, home/serviços
+  sitemap.js           URLs e XML dos sitemaps
+  sitemap-datas.js     datas de alteração (lastmod) por hash do conteúdo
+  conteudo/            textos fixos: cursos, materiais, home/serviços, sitemap-datas.json
 routes/                uma rota por arquivo (ver mapa de navegação)
 views/
   partials/            head, header, footer, logo, cards, formulários
@@ -43,9 +45,13 @@ views/
   blog/                capa e artigo
   erros/               404 e 500
 public/imagens/marca/  logotipo (versões para fundo claro e escuro)
+public/imagens/blog/   capas dos artigos publicados pelo repositório (campo `foto`)
 public/js/site.js      componentes Alpine e animações
 public/js/rastreio.js  pageviews → /api/rastreio
-scripts/               publicar-artigos.js + artigos/ (artigos do blog em HTML)
+scripts/               publicar-artigos.js + artigos/ (artigos do blog em HTML),
+                       atualizar-sitemap.js (npm run sitemap), instalar-hooks.js
+.githooks/pre-commit   atualiza as datas do sitemap antes de cada commit
+dados/                 datas do sitemap detectadas pelo servidor (fora do Git)
 src/input.css          fonte do Tailwind (design system)
 tailwind.config.js     paleta pgn-* (vinho #741112)
 ```
@@ -64,6 +70,8 @@ Ver `.env.example`. Principais:
 | `BLOG_SO_PUBLICADAS` | `0` | `1` = só notícias com `publicar_blog = 1` |
 | `LEAD_FUNIL`, `LEAD_ETAPA` | vazio | Se os dois estiverem definidos, cada formulário também abre um negócio |
 | `PAINEL_URL` | `https://painel.bigcrm.app.br` | Origem das fotos (proxy `/midia`) |
+| `SITEMAP_DADOS` | `dados/sitemap-datas.json` | Arquivo onde o servidor guarda hashes e datas de artigos (e páginas alteradas fora do script). Em produção, apontar para um volume |
+| `SITEMAP_INTERVALO_MIN` | `60` | Intervalo (min, mínimo 5) da verificação de artigos editados |
 | `EMPRESA_EMAIL`, `EMPRESA_WHATSAPP`, `EMPRESA_LINKEDIN`, `EMPRESA_YOUTUBE`, `EMPRESA_INSTAGRAM` | vazio | Contatos exibidos (vazio = oculto) |
 
 ## Rodar localmente
@@ -72,7 +80,10 @@ Ver `.env.example`. Principais:
 npm install
 cp .env.example .env   # preencher DB_*
 npm run dev            # Tailwind em watch + node --watch
+npm run sitemap        # atualiza as datas (lastmod) de páginas e cursos no sitemap
 ```
+
+O `npm install` ativa o hook `.githooks/pre-commit` (`core.hooksPath`), que roda `npm run sitemap` sozinho antes de cada commit que mexe no site. Ver [modulos/seo.md](modulos/seo.md#datas-de-alteração-lastmod).
 
 Sem banco, o site continua no ar: usa título e descrição padrão, mostra o blog vazio e os formulários respondem com erro 503.
 
@@ -98,4 +109,4 @@ Sem banco, o site continua no ar: usa título e descrição padrão, mostra o bl
 
 ## Deploy
 
-Docker (`Dockerfile`), igual ao saverr-website no EasyPanel: `npm ci` → `npm run build` → `npm prune --omit=dev` → `node app.js`. O `.dockerignore` exclui `docs/` e `CLAUDE.md`. Qualquer outro processo de deploy precisa manter essa exclusão.
+Docker (`Dockerfile`), igual ao saverr-website no EasyPanel: `npm ci` → `npm run build` → `npm prune --omit=dev` → `node app.js`. O `.dockerignore` exclui `docs/`, `CLAUDE.md`, `.githooks` e `dados`. Para não perder as edições de artigos detectadas entre deploys, monte um volume em `/app/dados` no EasyPanel (ver [modulos/seo.md](modulos/seo.md)). Qualquer outro processo de deploy precisa manter essa exclusão.

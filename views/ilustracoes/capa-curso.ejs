@@ -2,7 +2,8 @@
   Capa ilustrada do curso (aspecto livre, preenche o contêiner). `capa`: 'p6' | 'obra' | 'tubos'.
   `uid` evita ids repetidos de gradiente quando há várias capas na página.
 %>
-<% const u = (typeof uid !== 'undefined' ? uid : capa) + Math.random().toString(36).slice(2, 6); %>
+<%# Sufixo sequencial por página (idUnico, app.js): o HTML sai igual a cada acesso, o que o hash do sitemap exige. %>
+<% const u = (typeof uid !== 'undefined' ? uid : capa) + (typeof idUnico === 'function' ? idUnico() : Math.random().toString(36).slice(2, 6)); %>
 <% if (capa === 'p6') { %>
 <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 h-full w-full" aria-hidden="true">
   <defs>

@@ -10,6 +10,8 @@
 
 <section class="py-16 pb-36">
   <div class="mx-auto max-w-site px-6">
+    <%# Categorias, artigos e paginação: fora do hash da página (lib/sitemap-datas.js); o lastmod de /blog segue o artigo mais recente. %>
+    <!--sitemap:ignorar-->
     <% if (categorias.length) { %>
     <div class="mb-12 flex flex-wrap gap-2" data-revelar>
       <a href="/blog" class="rounded-full px-4 py-2 text-[0.82rem] font-semibold transition-all <%= !categoriaAtual && !busca ? 'bg-pgn-vinho text-white shadow-vinho' : 'bg-white text-pgn-grafite ring-1 ring-pgn-linha hover:ring-pgn-vinho' %>">Todos</a>
@@ -73,6 +75,7 @@
       <% if (paginaAtual < totalPaginas) { %><a href="<%= qs(paginaAtual + 1) %>" class="grid h-11 w-11 place-items-center rounded-xl bg-white text-pgn-grafite ring-1 ring-pgn-linha transition hover:bg-pgn-vinho hover:text-white" aria-label="Próxima página"><%- svg('seta', 'h-4 w-4', 2.2) %></a><% } %>
     </nav>
     <% } %>
+    <!--/sitemap:ignorar-->
   </div>
 </section>
 

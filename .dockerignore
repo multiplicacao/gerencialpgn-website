@@ -6,3 +6,6 @@ npm-debug.log*
 # Documentação: vai para o Git, nunca para o servidor
 docs
 CLAUDE.md
+# Hooks do Git e datas locais do sitemap (o servidor gera as suas)
+.githooks
+dados

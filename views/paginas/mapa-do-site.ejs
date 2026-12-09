@@ -50,7 +50,7 @@
         <% artigos.forEach(function (a) { %>
         <li>
           <a href="<%= a.url %>" class="group flex items-baseline gap-4 px-5 py-3.5 text-[0.95rem] text-pgn-grafite transition-colors hover:text-pgn-vinho">
-            <time datetime="<%= a.lastmod %>" class="w-[5.5rem] shrink-0 text-[0.8rem] tabular-nums text-pgn-suave"><%= dataBr(a.lastmod) %></time>
+            <time datetime="<%= a.publicado || a.lastmod %>" class="w-[5.5rem] shrink-0 text-[0.8rem] tabular-nums text-pgn-suave"><%= dataBr(a.publicado || a.lastmod) %></time>
             <span class="flex-1"><%= a.titulo %></span>
           </a>
         </li>

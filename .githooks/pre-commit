@@ -1,0 +1,15 @@
+#!/bin/sh
+# Atualiza as datas (lastmod) das páginas e cursos no sitemap quando o commit mexe no site.
+# Ativado por `npm install` (script "prepare" → scripts/instalar-hooks.js).
+# Para pular uma vez: SITEMAP_HOOK=0 git commit ...
+
+[ "$SITEMAP_HOOK" = "0" ] && exit 0
+
+if git diff --cached --name-only | grep -qE '^(views|routes|lib|public/js)/'; then
+  if node scripts/atualizar-sitemap.js; then
+    git add lib/conteudo/sitemap-datas.json
+  else
+    echo "Sitemap: datas não atualizadas (veja o erro acima); o commit segue assim mesmo." >&2
+  fi
+fi
+exit 0

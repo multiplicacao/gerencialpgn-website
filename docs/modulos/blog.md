@@ -51,6 +51,11 @@ Exibe as notícias cadastradas no painel do Big CRM, conta **10** (`BLOG_CONTA`)
 ### `todasParaSitemap(filtro)`
 - **O que faz:** todas as notícias, sem paginação (sitemap, mapa do site e RSS). Chamada pela fonte `/blog/:idSlug` de `lib/sitemap.js` e por `/feed.xml`.
 
+### `hashesParaSitemap(filtro)`
+- **O que faz:** para cada notícia do filtro, o MD5 (calculado em Node; o MySQL do Big CRM não tem `MD5()`) de título, subtítulo, texto, foto e categoria, e a data de cadastro. Serve para detectar artigos editados, já que a tabela não tem data de alteração.
+- **Retorno:** `Promise<[{ id, hash, dataIso }]>`.
+- **Chamada por:** `conferirArtigos` em `lib/sitemap-datas.js`.
+
 ### `conteudoArtigo(conteudo)`
 - **O que faz:** se for HTML, sanitiza com as mesmas regras do painel (`OPCOES_SANITIZE`: só formatação, sem links, scripts ou imagens). Se for texto puro, chama `htmlDeTextoPuro`. Remove parágrafos vazios e adiciona `id` nos `<h2>`.
 - **Retorno:** `{ html, indice: [{ id, texto }] }`
@@ -76,6 +81,7 @@ Grava em `ferramenta_noticias` os artigos listados em `scripts/artigos/artigos.j
 - **Uso:** `node scripts/publicar-artigos.js` faz só a simulação; `node scripts/publicar-artigos.js --gravar` grava. Usa o `.env` local ou o console do serviço no EasyPanel.
 - **O que grava:** conta `BLOG_CONTA` (10), website `BLOG_WEBSITE` (6), `publicar_blog = 1` e categoria `ARTIGOS_CATEGORIA` (padrão "Primavera P6", criada se não existir). O autor é o gestor ativo da conta. As datas ficam às 09:00, de um em um dia para trás, com o primeiro do JSON como o mais recente.
 - **Data opcional:** o campo `data` ("AAAA-MM-DD HH:MM:SS") em `artigos.json` fixa a data de publicação.
+- **Capa opcional:** o campo `foto` em `artigos.json` grava a capa em `ferramenta_noticias.foto`. Aceita URL do painel (`<PAINEL_URL>/storage/...`, servida por `/midia/...`) ou caminho do próprio site, como `/imagens/blog/<arquivo>.jpg` (arquivo em `public/imagens/blog/`, proporção 16:9). O `head.ejs` e o sitemap tornam o caminho absoluto. Como o arquivo vem do deploy, publique o site antes de gravar o artigo, para a capa não aparecer quebrada.
 - **Idempotente:** se um título já existir na conta, ele é ignorado.
 - **Sanitização:** o HTML passa pelas mesmas regras do painel antes de gravar.
 - Depois de publicados, os artigos podem ser editados normalmente no painel, em Notícias.
@@ -85,3 +91,5 @@ Publicados em 2026-12-07 (ids 21 a 24, categoria #2): cronograma em 8 etapas, EA
 Publicados em 2026-12-07 com datas de novembro de 2026 (ids 25 a 28, categoria "Planejamento e resultados" #3), sobre o tema "Transforme planejamento em resultados": por que obras bem planejadas custam menos (04/11), planejamento de curto prazo (11/11), gestão de riscos no cronograma (18/11) e relatórios gerenciais (25/11).
 
 Publicados em 2026-12-07 (ids 29 e 30, categoria "Planejamento e resultados"): "Planejamento de obras com método, ferramentas e resultado" (29/11) e "Sua obra no prazo, com controle de verdade" (02/12).
+
+Publicado em 2026-12-08 (id 31, categoria "Primavera P6" #2, data 08/12): "Rede PERT/CPM: o que é e por que ela é a base do planejamento de projetos" (`11-rede-pert-cpm-no-primavera-p6.html`), com a capa `public/imagens/blog/rede-pert-cpm-cronograma-p6.jpg` (2400x1350), que reproduz o layout do cronograma P6 do projeto de exemplo (tabela de atividades com as cores da EAP, Gantt com caminho crítico em vermelho, linha de base e lógica).

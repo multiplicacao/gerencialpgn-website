@@ -17,7 +17,7 @@
   const fEscuro = typeof escuro !== 'undefined' && escuro;
   const fValores = typeof valores !== 'undefined' && valores ? valores : {};
   const fErros = typeof erros !== 'undefined' && erros ? erros : {};
-  const fId = 'f' + Math.random().toString(36).slice(2, 8);
+  const fId = 'f' + (typeof idUnico === 'function' ? idUnico() : Math.random().toString(36).slice(2, 8));
   const rot = fEscuro ? 'rotulo !text-white/85' : 'rotulo';
   const grupos = [...new Set(interesses.map((i) => i.grupo))];
 %>

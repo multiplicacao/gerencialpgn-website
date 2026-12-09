@@ -42,11 +42,11 @@ erDiagram
 | `conta` | filtro obrigatório = `BLOG_CONTA` (10) |
 | `website` | filtro = `BLOG_WEBSITE` (padrão 6, o website gerencialpgn.com.br; `BLOG_WEBSITE=0` desliga o filtro) |
 | `categoria` | chip de categoria e filtro `?categoria=` |
-| `titulo`, `subtitulo` | título e resumo |
+| `titulo`, `subtitulo` | título e resumo (também entram no hash de edição do sitemap) |
 | `noticia` | corpo: HTML do editor rico, sanitizado de novo; texto puro antigo vira parágrafos |
 | `foto` | capa (URL do painel reescrita para `/midia/...`) |
 | `publicar_blog` | filtro opcional (`BLOG_SO_PUBLICADAS=1`) |
-| `data_cadastro` | ordenação, data exibida, `lastmod` dos sitemaps (artigos, categorias, capa do blog) e RSS |
+| `data_cadastro` | ordenação, data exibida, `lastmod` inicial dos sitemaps (artigos, categorias, capa do blog) e RSS. Edições posteriores são detectadas pelo hash de `titulo`, `subtitulo`, `noticia`, `foto`, `categoria` (`hashesParaSitemap`), pois a tabela não tem data de alteração |
 
 **Índices usados:** `idx_ferramenta_noticias_conta (conta, data_cadastro)`.
 **Usada por:** [blog](modulos/blog.md), [seo](modulos/seo.md).
@@ -59,6 +59,7 @@ erDiagram
 
 **Finalidade:** pageviews. Uma linha por visualização, com `website` = id resolvido em `websites` e `conta` = `CRM_CONTA`.
 Colunas preenchidas: `ip, sessao, visitante, pais, regiao, cidade, user_agent, sistema_operacional(_versao), navegador(_versao), dispositivo, idioma, resolucao, referer, referer_dominio, utm_*, pagina_url, pagina_path, pagina_titulo, pagina_anterior`.
+`referer_dominio` é a origem padronizada (ver [rastreio](modulos/rastreio.md)): domínio do referer externo ou, na falta dele, o `utm_source`; `NULL` = direto. `referer` repete, em todas as páginas da sessão, o referer externo da entrada.
 Sem website cadastrado na conta, nada é gravado (`website` é NOT NULL).
 **Usada por:** [rastreio](modulos/rastreio.md).
 
@@ -89,6 +90,8 @@ Os nomes `cada_cadastro` e `obsevacao` têm erros de grafia herdados do banco e 
 
 | Data | Alteração |
 |---|---|
+| 2026-12-09 | Rastreio: `referer_dominio` passa a ser padronizado (`lib/origem.js`) e `referer` carrega a origem da sessão inteira; sem alteração de estrutura |
+| 2026-12-07 | Sitemap: `hashesParaSitemap` lê `titulo`, `subtitulo`, `noticia`, `foto`, `categoria` de `ferramenta_noticias` para detectar edições (somente leitura, sem alteração de estrutura) |
 | 2026-12-07 | Blog passa a ler a conta 10 / website 6 (a conta 6 é da Bee). `scripts/publicar-artigos.js` grava 4 artigos (ids 21–24) e a categoria "Primavera P6" (#2) |
 | 2026-12-07 | Mais 2 artigos (ids 29–30), datas 29/11 e 02/12/2026, categoria "Planejamento e resultados" |
 | 2026-12-07 | Mais 4 artigos (ids 25–28) com datas de novembro de 2026, categoria "Planejamento e resultados" (#3) |

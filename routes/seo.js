@@ -26,11 +26,10 @@ Sitemap: ${res.locals.site.url}/sitemap.xml
 
 router.get('/sitemap.xml', async (req, res, next) => {
   try {
-    const { artigos } = await sitemap.urlsBlog(req.app);
-    const ultimo = sitemap.maisRecente(artigos);
+    const [paginas, { artigos, categorias }] = await Promise.all([sitemap.urlsPaginas(req.app), sitemap.urlsBlog(req.app)]);
     res.set('Cache-Control', CACHE).type('application/xml').send(sitemap.indice(res.locals.site.url, [
-      { url: '/sitemap-paginas.xml', lastmod: ultimo },
-      { url: '/sitemap-blog.xml', lastmod: ultimo },
+      { url: '/sitemap-paginas.xml', lastmod: sitemap.maisRecente(paginas) },
+      { url: '/sitemap-blog.xml', lastmod: sitemap.maisRecente([...artigos, ...categorias]) },
     ]));
   } catch (err) {
     next(err);

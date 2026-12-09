@@ -54,6 +54,10 @@ app.use(require('./routes/midia'));
 // Caminho atual (menu ativo e campo `origem` dos formulários).
 app.use((req, res, next) => {
   res.locals.caminho = req.path;
+  // Ids únicos na página (formulários, gradientes das capas): sequenciais e não aleatórios, para o mesmo
+  // conteúdo gerar o mesmo HTML (o hash de lib/sitemap-datas.js detecta só alterações reais).
+  let seq = 0;
+  res.locals.idUnico = () => (++seq).toString(36);
   next();
 });
 
@@ -82,5 +86,14 @@ app.use((err, req, res, next) => {
   });
 });
 
-const port = process.env.PORT || 3000;
-app.listen(port, '0.0.0.0', () => console.log(`Gerencial PGN em http://localhost:${port}`));
+module.exports = app;
+
+// Executado direto (node app.js): sobe o servidor e a rotina de datas do sitemap (lib/sitemap-datas.js).
+// Importado (scripts/atualizar-sitemap.js): só exporta o app.
+if (require.main === module) {
+  const port = process.env.PORT || 3000;
+  app.listen(port, '0.0.0.0', () => {
+    console.log(`Gerencial PGN em http://localhost:${port}`);
+    require('./lib/sitemap-datas').iniciar(app, port);
+  });
+}

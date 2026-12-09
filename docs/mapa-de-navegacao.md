@@ -11,7 +11,7 @@ flowchart TD
     H --> CO[/consultoria]
     H --> ME[/mentoria]
     H --> IC
-    H -.->|rodapé e seção quem somos| QS[/quem-somos]
+    H -.->|menu mobile, rodapé e seção quem somos| QS[/quem-somos]
     H -->|seção #nichos| N[/nichos/:slug]
     N -.->|cursos, mentoria, in company| C & ME & IC
     CO -.->|nichos de atuação| N
@@ -65,7 +65,7 @@ flowchart TD
 - Início · **Cursos** (mega menu com os 3 cursos + "Ver todos") · In company · Consultoria · Mentoria · Materiais · Blog
 - Lupa: abre uma sobreposição de busca, que envia para `/blog?q=`
 - Botão **Fale conosco** → `/contato`
-- Mobile: menu hambúrguer em tela cheia, com os cursos como subitens
+- Mobile: menu hambúrguer em tela cheia, com os cursos como subitens e "Quem somos" logo abaixo de Início (item `soMobile`, que não aparece na barra do desktop)
 - Barra de progresso de rolagem na base do cabeçalho (no artigo, mede a leitura do texto)
 
 ### Rodapé (`views/partials/footer.ejs`)

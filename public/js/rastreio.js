@@ -53,16 +53,31 @@
     return id;
   }
 
-  // { id, ultimo, anterior, utm }; vira nova sessão após 30 min sem hits.
+  // { id, ultimo, anterior, utm, origem }; vira nova sessão após 30 min sem hits.
   function sessaoAtual() {
     var s = null;
     try {
       s = JSON.parse(ler('sessionStorage', CHAVE_SESSAO) || 'null');
     } catch (e) {}
     if (!s || !s.id || !(Date.now() - s.ultimo < SESSAO_EXPIRA_MS)) {
-      s = { id: novoId(), anterior: null, utm: {} };
+      s = { id: novoId(), anterior: null, utm: {}, origem: '' };
     }
     return s;
+  }
+
+  function semWww(host) {
+    return String(host || '').toLowerCase().replace(/^www\./, '');
+  }
+
+  // document.referrer só conta como origem se vier de fora do site (navegação interna não é origem).
+  function refererExterno() {
+    var r = document.referrer;
+    if (!r) return '';
+    try {
+      return semWww(new URL(r).hostname) === semWww(location.hostname) ? '' : r;
+    } catch (e) {
+      return '';
+    }
   }
 
   // UTMs da URL substituem as da sessão; sem UTM na URL, a página herda a atribuição da sessão.
@@ -105,13 +120,17 @@
     try {
       var sessao = sessaoAtual();
       var utm = utms(sessao);
+      // A origem da sessão é a de quem chegou de fora; as demais páginas da visita herdam essa origem
+      // (senão só a primeira página teria referer e o resto apareceria como "direto").
+      var externo = refererExterno();
+      var origem = externo || sessao.origem || '';
       var dados = {
         sessao: sessao.id,
         visitante: visitante(),
         pagina_url: corta(location.href, 1000),
         pagina_path: corta(location.pathname, 500),
         pagina_titulo: corta(document.title, 300),
-        referer: corta(document.referrer, 800),
+        referer: corta(origem, 800),
         pagina_anterior: corta(sessao.anterior || document.referrer, 800),
         idioma: corta(navigator.language, 20),
         resolucao: screen.width + 'x' + screen.height,
@@ -125,6 +144,7 @@
         ultimo: Date.now(),
         anterior: location.href,
         utm: utm,
+        origem: corta(origem, 800),
       }));
       enviar(dados);
     } catch (e) {}

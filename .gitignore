@@ -5,6 +5,8 @@ node_modules
 !.vscode/extensions.json
 .DS_Store
 public/css/style.css
+# Datas do sitemap detectadas pelo servidor (lib/sitemap-datas.js, SITEMAP_DADOS)
+dados/
 
 # ---------------------------------------------------------------
 # docs/ — documentação do sistema
