@@ -19,6 +19,7 @@ flowchart TD
     ME -.->|nichos de atuação| N
     ME -.->|seção quem somos| QS
     C -->|card in company| IC[/in-company]
+    C1 & C2 & C3 -.->|Comprar| CK[checkout /comprar?cursos=id]
     H --> MA[/materiais]
     H --> B[/blog]
     B --> BA[/blog/:id-slug]
@@ -36,7 +37,7 @@ flowchart TD
 |---|---|---|---|---|
 | GET | `/` | Home: banner com 3 slides, serviços, cursos, carrossel dos nichos em que o P6 é padrão (`#nichos`, mineração primeiro), benefícios, consultoria/mentoria, materiais, últimos do blog, newsletter, quem somos (introdução, números e letreiro com as marcas dos clientes) | `routes/inicio.js` | `paginas/inicio.ejs` |
 | GET | `/cursos` | Vitrine de cursos + card in company (→ `/in-company`) | `routes/cursos.js` | `paginas/cursos.ejs` |
-| GET | `/cursos/:slug` | Página do curso com inscrição (404 se o slug não existir) | `routes/cursos.js` | `paginas/curso.ejs` |
+| GET | `/cursos/:slug` | Página do curso com botão de compra (→ checkout) e formulário "Tire suas dúvidas" (404 se o slug não existir) | `routes/cursos.js` | `paginas/curso.ejs` |
 | GET | `/nichos/:slug` | Nicho em que o P6 é padrão (óleo e gás, energia, mineração e siderurgia, paradas, infraestrutura): obras típicas, contexto, exigências do cliente, desafios, como o P6 ajuda, indicadores, como a Gerencial PGN ajuda (cursos, mentoria, in company) e outros nichos. 404 se o slug não existir; migalha "Nichos" → `/#nichos` | `routes/nichos.js` | `paginas/nicho.ejs` |
 | GET | `/quem-somos` | Quem somos: números, a Gerencial PGN, propósito, missão, visão e valores, fundador (Pedro Gariglio Neto), empresas e projetos em que atuou (marcas) e linha do tempo da trajetória | `routes/institucional.js` | `paginas/quem-somos.ejs` |
 | GET | `/consultoria` | Método, resultados que o P6 ajuda a gerar (com os recursos do P6), entregas, nichos de atuação (→ `/nichos/:slug`), apresentação com letreiro das marcas dos clientes (→ `/quem-somos`), formulário de diagnóstico | `routes/servicos.js` | `paginas/consultoria.ejs` |
@@ -77,12 +78,18 @@ flowchart TD
 
 ## Fluxos principais
 
-### Inscrição em curso
+### Compra de curso
 
-1. `/cursos/:slug` → botão "Inscreva-se" rola até o formulário lateral (`#inscricao`).
+1. `/cursos/:slug` (topo e lateral) e os cards de curso (home, `/cursos`, "Continue sua formação") têm o botão "Comprar" → `<CHECKOUT_URL>/comprar?cursos=<checkoutId>`.
+2. A URL leva só os ids (vários: `?cursos=1,3`). Preço, promoção, combo e cupom são calculados pelo checkout a partir do banco; nunca mandar valor na URL.
+3. A seleção substitui o carrinho do checkout e vai direto à identificação e ao pagamento. Id inexistente ou curso oculto é ignorado; sem curso válido, o checkout volta para `/cursos`.
+4. A compra gera a matrícula com status 0, que vira 1 quando o pagamento é confirmado. O EAD só libera o curso com status 1.
+
+### Dúvidas sobre um curso
+
+1. Formulário lateral "Tire suas dúvidas" (`#inscricao`) ou botão "Tire suas dúvidas" do topo (modal).
 2. Envio via fetch → `POST /contato` com `interesse=curso:<slug>`.
 3. Sucesso: animação de confirmação no próprio formulário. O lead é criado ou reaproveitado na conta 10.
-4. "Tire suas dúvidas" abre o modal com o mesmo interesse.
 
 ### Pedido de material
 

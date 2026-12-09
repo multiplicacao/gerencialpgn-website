@@ -22,7 +22,8 @@
     <div class="mt-auto flex items-center gap-4 pt-5 text-[0.78rem] text-pgn-suave">
       <span class="inline-flex items-center gap-1.5"><%- svg('relogio', 'h-4 w-4') %> <%= c.carga %></span>
       <span class="inline-flex items-center gap-1.5"><%- svg('monitor', 'h-4 w-4') %> <%= c.modalidade %></span>
-      <span class="ml-auto grid h-9 w-9 place-items-center rounded-lg bg-pgn-vinho text-white shadow-vinho transition-all duration-300 group-hover:w-12 group-hover:bg-pgn-vinho-medio">
+      <a href="<%= checkoutUrl %>/comprar?cursos=<%= c.checkoutId %>" class="relative z-20 ml-auto rounded-lg bg-pgn-rosa-claro px-3 py-2 text-[0.75rem] font-semibold text-pgn-vinho transition-colors hover:bg-pgn-vinho hover:text-white">Comprar <%= c.preco %></a>
+      <span class="grid h-9 w-9 place-items-center rounded-lg bg-pgn-vinho text-white shadow-vinho transition-all duration-300 group-hover:w-12 group-hover:bg-pgn-vinho-medio">
         <%- svg('seta', 'h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5', 2.4) %>
       </span>
     </div>

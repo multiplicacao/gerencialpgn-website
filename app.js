@@ -21,6 +21,9 @@ app.locals.blog = {
   soPublicadas: process.env.BLOG_SO_PUBLICADAS === '1',
 };
 
+// Checkout (serviço à parte): o botão de compra leva para <checkoutUrl>/comprar?cursos=<ids>.
+app.locals.checkoutUrl = (process.env.CHECKOUT_URL || 'https://checkout.gerencialpgn.com.br').replace(/\/+$/, '');
+
 // Disponíveis em todas as views.
 app.locals.empresa = empresa;
 app.locals.svg = svg;

@@ -19,7 +19,7 @@ Design system, layout (cabeçalho, rodapé), componentes interativos e animaçõ
 | `views/partials/quem-somos-marcas.ejs` | Seção de apresentação (introdução, botões para `/quem-somos`, números do fundador e letreiro com as marcas dos clientes). Recebe `numerosFundador`, `clientes` e `espaco` (padding, padrão `py-24`). Usada na home, em `/consultoria` e em `/mentoria` |
 | `views/partials/resultados-p6.ejs` | Seção escura de resultados que o P6 ajuda a gerar. Recebe `resultados`, `titulo` (HTML), `texto`, `botao` `{ texto, href }` e `rotulo` das etiquetas (padrão "Recursos do P6"). Usada em `/consultoria` e `/mentoria` |
 | `views/partials/nichos-atuacao.ejs` | Cards dos nichos com o texto de um serviço. Recebe `nichos`, `campo` (chave de `n.pgn`: `consultoria` ou `mentoria`), `titulo` e `texto`. Usada em `/consultoria` e `/mentoria` |
-| `views/partials/card-curso.ejs`, `card-artigo.ejs`, `card-nicho.ejs` | Cards (o de nicho aceita `compacto` e `revelar`) |
+| `views/partials/card-curso.ejs`, `card-artigo.ejs`, `card-nicho.ejs` | Cards (o de nicho aceita `compacto` e `revelar`). O de curso tem o botão "Comprar <preço>" para o checkout, acima do link que cobre o card |
 | `views/ilustracoes/cenario-obra.ejs` | Obra ao pôr do sol com guindastes animados (`compacto`) |
 | `views/ilustracoes/cenas-hero.ejs` | Cenas do banner: `gantt`, `p6`, `kpi` |
 | `views/ilustracoes/capa-curso.ejs` | Capas: `p6`, `obra`, `tubos` |

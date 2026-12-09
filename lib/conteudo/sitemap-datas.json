@@ -1,35 +1,35 @@
 {
   "/": {
-    "hash": "85c0a03183515eb3cef290d9b1f9841b",
-    "lastmod": "2026-12-07"
+    "hash": "1dd75e56e61ab97bcba9f6182708060a",
+    "lastmod": "2026-12-09"
   },
   "/blog": {
     "hash": "97a84e9143bf655fefd2e79aa4ad4d3f",
     "lastmod": "2026-12-07"
   },
   "/consultoria": {
-    "hash": "61139ae6b0356754b7f98e25ff925f8a",
-    "lastmod": "2026-12-07"
+    "hash": "9a79384e1ef886d939dde866cafb1f74",
+    "lastmod": "2026-12-09"
   },
   "/contato": {
     "hash": "598c148ec433ecd46b6de5dc3cd2fc78",
     "lastmod": "2026-12-07"
   },
   "/cursos": {
-    "hash": "e3f53a64ce0dad245d1d76f77dd9e290",
-    "lastmod": "2026-12-07"
+    "hash": "51812263d62f25e921560da2d2dc48d1",
+    "lastmod": "2026-12-09"
   },
   "/cursos/controle-de-prazos-custos-e-recursos": {
-    "hash": "0106d6532ae23ed7c876bf25d5528c4b",
-    "lastmod": "2026-12-07"
+    "hash": "09d660974e11f95e06a65970c4a14997",
+    "lastmod": "2026-12-09"
   },
   "/cursos/oracle-primavera-p6": {
-    "hash": "63e83a88f1a6d225d1b52a6f8d6e61e2",
-    "lastmod": "2026-12-07"
+    "hash": "d23ef305494c3d3134b2667c0f70c828",
+    "lastmod": "2026-12-09"
   },
   "/cursos/planejamento-de-obras-na-pratica": {
-    "hash": "6751dc3edfa3bd416244b4b5fb7e006b",
-    "lastmod": "2026-12-07"
+    "hash": "f0dccbd8c63edb4d6604324ed76ffea7",
+    "lastmod": "2026-12-09"
   },
   "/in-company": {
     "hash": "ef4845d64584a5aae16ec9f9d8ad2e19",
@@ -40,7 +40,31 @@
     "lastmod": "2026-12-07"
   },
   "/mentoria": {
-    "hash": "3fec9c602b881ec97b693d3fed259273",
-    "lastmod": "2026-12-07"
+    "hash": "4c4da425610d5b09c6b86f10eec173f8",
+    "lastmod": "2026-12-09"
+  },
+  "/nichos/energia": {
+    "hash": "0c5175dbd668778d480ca4be0a055ea3",
+    "lastmod": "2026-12-09"
+  },
+  "/nichos/infraestrutura-e-concessoes": {
+    "hash": "417078cb9826175cdfc44e3ed13198eb",
+    "lastmod": "2026-12-09"
+  },
+  "/nichos/mineracao-e-siderurgia": {
+    "hash": "1c4fa1f80b51dd8123fb878317ceb650",
+    "lastmod": "2026-12-09"
+  },
+  "/nichos/oleo-e-gas": {
+    "hash": "c66c3fb6c12825bd90c18a0a6957e7e8",
+    "lastmod": "2026-12-09"
+  },
+  "/nichos/paradas-de-manutencao": {
+    "hash": "6dd01d67a372981415c895eff3531112",
+    "lastmod": "2026-12-09"
+  },
+  "/quem-somos": {
+    "hash": "b5e471ef90b5e029f76479d4d65a677c",
+    "lastmod": "2026-12-09"
   }
 }

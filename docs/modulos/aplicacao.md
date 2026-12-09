@@ -23,6 +23,7 @@ Sobe o Express, define os dados globais das views e a ordem dos middlewares e ro
 | `empresa` | `lib/empresa.js` |
 | `svg` | função de ícones |
 | `interesses`, `perfis` | opções dos formulários (`lib/leads.js`) |
+| `checkoutUrl` | `CHECKOUT_URL` sem `/` no fim (padrão `https://checkout.gerencialpgn.com.br`) |
 | `cursosMenu` | resumo dos cursos para o menu e o rodapé |
 | `versaoCss`, `versaoJs` | hash MD5 de `style.css`/`site.js` (cache busting) |
 

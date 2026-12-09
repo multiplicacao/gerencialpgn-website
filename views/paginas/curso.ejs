@@ -39,7 +39,7 @@
       </dl>
 
       <div class="anima-subir-3 mt-8 flex flex-wrap gap-3">
-        <a href="#inscricao" class="botao-primario">Inscreva-se no curso <%- svg('seta', 'seta', 2.2) %></a>
+        <a href="<%= checkoutUrl %>/comprar?cursos=<%= curso.checkoutId %>" class="botao-primario">Comprar por <%= curso.preco %> <%- svg('seta', 'seta', 2.2) %></a>
         <button type="button" class="botao-contorno" @click="$dispatch('abrir-lead', { interesse: 'curso:<%= curso.slug %>', titulo: 'Tire suas dúvidas', texto: 'Deixe seu contato e um especialista responde sobre o curso <%= tituloCurso %>.' })">
           <%- svg('chat', 'h-[18px] w-[18px]', 2) %> Tire suas dúvidas
         </button>
@@ -148,10 +148,12 @@
             <span class="traco !bg-pgn-salmao"></span>
             <p class="mt-4 font-titulo text-[1.45rem] font-bold leading-tight">Pronto para dominar <%= curso.slug === 'oracle-primavera-p6' ? 'o Primavera P6' : 'o planejamento' %>?</p>
             <p class="mt-2 text-[0.88rem] text-white/75">Garanta a sua vaga e leve mais controle e previsibilidade para os seus projetos.</p>
+            <a href="<%= checkoutUrl %>/comprar?cursos=<%= curso.checkoutId %>" class="botao-primario mt-6 w-full !py-4">Comprar por <%= curso.preco %> <%- svg('seta', 'seta', 2.2) %></a>
           </div>
         </div>
         <div class="p-7">
-          <%- include('../partials/form-lead', { interesse: 'curso:' + curso.slug, variante: 'curto', botao: 'Inscreva-se agora' }) %>
+          <p class="mb-5 font-titulo text-[1.05rem] font-bold text-pgn-grafite">Tire suas dúvidas</p>
+          <%- include('../partials/form-lead', { interesse: 'curso:' + curso.slug, variante: 'curto', botao: 'Falar com um especialista' }) %>
         </div>
       </div>
     </aside>

@@ -68,6 +68,7 @@ Ver `.env.example`. Principais:
 | `BLOG_CONTA` | `10` (ou `CRM_CONTA`) | Conta das notícias do blog. A conta 6 é de outro cliente (Bee) |
 | `BLOG_WEBSITE` | `6` | Só notícias desse website (`ferramenta_noticias.website`); `0` desliga o filtro |
 | `BLOG_SO_PUBLICADAS` | `0` | `1` = só notícias com `publicar_blog = 1` |
+| `CHECKOUT_URL` | `https://checkout.gerencialpgn.com.br` | Endereço do checkout; os botões de compra levam para `/comprar?cursos=<ids>` |
 | `LEAD_FUNIL`, `LEAD_ETAPA` | vazio | Se os dois estiverem definidos, cada formulário também abre um negócio |
 | `PAINEL_URL` | `https://painel.bigcrm.app.br` | Origem das fotos (proxy `/midia`) |
 | `SITEMAP_DADOS` | `dados/sitemap-datas.json` | Arquivo onde o servidor guarda hashes e datas de artigos (e páginas alteradas fora do script). Em produção, apontar para um volume |

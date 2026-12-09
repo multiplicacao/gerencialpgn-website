@@ -23,11 +23,14 @@ Textos fixos do site (sem banco) e as rotas que montam as páginas institucionai
 ## Estrutura de um curso
 
 ```js
-{ slug, titulo, subtitulo, destaque?, capa: 'p6'|'obra'|'tubos', icone, imagem: null|'/imagens/..',
+{ slug, checkoutId, preco, titulo, subtitulo, destaque?, capa: 'p6'|'obra'|'tubos', icone, imagem: null|'/imagens/..',
   carga, modalidade, nivel, chamada, resumo, aprendizados[], publico, modulos: [{ titulo, topicos[] }] }
 ```
 
-Para **adicionar um curso**, inclua um objeto em `CURSOS`. Ele aparece automaticamente na vitrine, no menu, no rodapé, no sitemap e como interesse dos formulários.
+- `checkoutId`: id do curso na tabela `cursos` do checkout (1 = P6, 2 = Obras, 3 = Controle). Os botões de compra levam para `<checkoutUrl>/comprar?cursos=<checkoutId>`.
+- `preco`: texto do botão de compra (ex.: `'R$ 997,00'`). Escrito à mão: se o preço mudar no painel, atualize aqui também. O checkout calcula o valor real pelo banco.
+
+Para **adicionar um curso**, inclua um objeto em `CURSOS` com o `checkoutId` do painel. Ele aparece automaticamente na vitrine, no menu, no rodapé, no sitemap e como interesse dos formulários.
 
 ## Resultados da consultoria e da mentoria (`CONSULTORIA.resultados`, `MENTORIA.resultados`)
 
