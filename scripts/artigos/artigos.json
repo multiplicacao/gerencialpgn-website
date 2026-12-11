@@ -1,5 +1,12 @@
 [
   {
+    "arquivo": "12-tipos-de-relacao-no-primavera-p6.html",
+    "titulo": "Os 4 tipos de relação no P6 (TI, II, TT e IT): quando usar cada um e quando não usar",
+    "subtitulo": "Como cada relação entra no cálculo do caminho crítico, exemplos de obra, o par II + TT, defasagens e calendário do lag no Primavera P6 e os limites de auditoria da DCMA.",
+    "data": "2026-12-11 09:00:00",
+    "foto": "/imagens/blog/tipos-de-relacao-primavera-p6.jpg"
+  },
+  {
     "arquivo": "11-rede-pert-cpm-no-primavera-p6.html",
     "titulo": "Rede PERT/CPM: o que é e por que ela é a base do planejamento de projetos",
     "subtitulo": "Passadas de ida e de volta, folgas, PERT probabilístico, critérios de qualidade da lógica e como o Primavera P6 apoia o time de planejamento, com o exemplo real de uma rede de mineração.",

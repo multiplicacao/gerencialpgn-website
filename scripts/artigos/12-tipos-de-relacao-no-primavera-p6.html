@@ -1,0 +1,96 @@
+<p>A qualidade de um cronograma no Primavera P6 é decidida, em grande parte, na escolha de cada relação entre atividades. É a relação que diz ao algoritmo do caminho crítico quando uma atividade pode começar ou terminar, e é ela que define se um atraso será absorvido pela folga ou transmitido até a data final do projeto. Escolher o tipo errado, ou acertar o tipo e errar a defasagem, produz um cronograma que calcula sem erros e mente com convicção.</p>
+<p>Este artigo detalha os quatro tipos de relação do método do diagrama de precedências (TI, II, TT e IT, ou FS, SS, FF e SF no P6), com exemplos de obra, o comportamento de cada um no cálculo, o uso correto das defasagens, as configurações do P6 que interferem no resultado e os limites que as auditorias de cronograma adotam como referência. Ele aprofunda um ponto apresentado no artigo sobre a rede PERT/CPM: a lógica vem antes de qualquer análise.</p>
+<h2>Resumo: os 4 tipos de relação em 7 pontos</h2>
+<ol>
+<li>Término-Início (TI / FS) é a relação padrão e deve representar pelo menos 90% da rede.</li>
+<li>Início-Início (II / SS) modela atividades que avançam em paralelo, sempre com uma defasagem que represente a frente mínima de trabalho.</li>
+<li>Término-Término (TT / FF) amarra o fim de uma atividade ao fim de outra e deve acompanhar quase toda relação II.</li>
+<li>Início-Término (IT / SF) é rara e, na maior parte dos cronogramas, sinal de lógica invertida.</li>
+<li>No P6, a defasagem é sempre um tempo, nunca um percentual, e é contada no calendário escolhido nas opções de cálculo.</li>
+<li>Relações II sem TT deixam a atividade com término solto e distorcem a folga total.</li>
+<li>O P6 mostra quais relações direcionam as datas (driving) e quanto de folga cada relação tem; essas informações são a base da revisão de lógica.</li>
+</ol>
+<h2>O ponto de partida: o que a relação diz ao algoritmo</h2>
+<p>Toda relação liga um evento da predecessora (início ou término) a um evento da sucessora (início ou término). A primeira letra do tipo indica o evento da predecessora; a segunda, o evento da sucessora. Uma relação TI diz: "o início da sucessora depende do término da predecessora". Uma relação TT diz: "o término da sucessora depende do término da predecessora".</p>
+<p>Na passada de ida do método do caminho crítico, cada relação gera uma restrição de data mínima para a sucessora. Para uma defasagem L, as regras são:</p>
+<ul>
+<li><strong>TI</strong>: início mais cedo da sucessora ≥ término mais cedo da predecessora + L;</li>
+<li><strong>II</strong>: início mais cedo da sucessora ≥ início mais cedo da predecessora + L;</li>
+<li><strong>TT</strong>: término mais cedo da sucessora ≥ término mais cedo da predecessora + L;</li>
+<li><strong>IT</strong>: término mais cedo da sucessora ≥ início mais cedo da predecessora + L.</li>
+</ul>
+<p>Quando uma atividade tem várias predecessoras, vale a mais restritiva, isto é, a que produz a data mais tarde. É essa relação que o P6 marca como direcionadora (driving). Na passada de volta, as mesmas regras se aplicam em sentido inverso, gerando as datas mais tarde e, por diferença, as folgas.</p>
+<p>Um detalhe que costuma passar despercebido: nas relações TT e IT, a data controlada é o término da sucessora. O início dela é obtido subtraindo a duração remanescente. Por isso, uma relação TT pode empurrar o início de uma atividade, mesmo sem ligar nada ao início dela.</p>
+<h2>1. Término-Início (TI / FS)</h2>
+<p>É a relação mais simples de ler e de auditar: a sucessora só começa depois que a predecessora termina. No exemplo da imagem deste artigo, a montagem de uma peneira vibratória em uma usina de beneficiamento, a fundação da peneira (24 dias úteis, de 01/03 a 02/04) é predecessora TI da cura do concreto (13 dias, até 21/04), que por sua vez é predecessora TI da montagem da estrutura metálica (12 dias, até 07/05). Não existe sobreposição possível: não se monta estrutura sobre concreto que não atingiu a resistência necessária.</p>
+<p><strong>Quando usar:</strong> sempre que a sucessora precisar do produto completo da predecessora. Projeto aprovado antes da fabricação, fundação curada antes da montagem, teste hidrostático concluído antes do isolamento térmico.</p>
+<p><strong>Cuidados:</strong></p>
+<ul>
+<li>Se a sucessora pode começar com parte do produto da predecessora, a relação TI alonga o cronograma sem motivo. Nesse caso, o caminho é dividir a predecessora em etapas (por trecho, pavimento ou sistema) ou usar II com TT;</li>
+<li>Espera física entre as duas atividades (cura, secagem, liberação de licença) fica melhor como uma atividade própria do que como defasagem. A espera passa a aparecer no Gantt, pode ser atualizada e entra nos relatórios, como foi feito com a cura do concreto no exemplo;</li>
+<li>Relação TI com defasagem negativa (lead) significa que a sucessora começa antes do fim da predecessora. É uma sobreposição disfarçada e deve ser substituída por uma relação II com defasagem positiva.</li>
+</ul>
+<h2>2. Início-Início (II / SS)</h2>
+<p>A sucessora pode começar depois que a predecessora começa, normalmente com uma defasagem que represente a frente mínima de trabalho. É a relação das atividades em paralelo, que avançam uma atrás da outra.</p>
+<p>No exemplo, o lançamento de cabos de força e controle depende da montagem de bandejas e eletrocalhas, mas não precisa esperar que todas as bandejas fiquem prontas. Com uma relação II de +5 dias, o lançamento começa em 10/05, uma semana depois do início das bandejas (03/05), quando já existe frente para puxar cabos.</p>
+<p><strong>Quando usar:</strong> serviços que seguem a mesma frente física (escavação e escoramento, montagem de tubulação e solda, alvenaria e instalações embutidas), revisões de documentos que começam quando o primeiro lote é emitido e qualquer atividade que trabalha "atrás" de outra.</p>
+<p><strong>O erro mais comum:</strong> usar só a relação II. Com ela, a sucessora fica amarrada no início e solta no término. Se as bandejas atrasarem duas semanas no meio do serviço, o cronograma continua mostrando o lançamento de cabos terminando na data original, o que é fisicamente impossível. O P6 não reclama: ele calcula exatamente o que foi modelado.</p>
+<h2>3. Término-Término (TT / FF)</h2>
+<p>O término da sucessora depende do término da predecessora. É a relação que fecha a sobreposição criada pela II e que representa atividades que acompanham outra até o fim.</p>
+<p>No exemplo há dois usos típicos:</p>
+<ul>
+<li><strong>Par II + TT</strong>: além da II +5 dias, o lançamento de cabos tem uma TT +5 dias com as bandejas. As bandejas terminam em 11/06 e o lançamento só pode terminar em 18/06, cinco dias depois, que é o tempo para puxar o último trecho. Agora qualquer atraso nas bandejas, no início ou no fim, chega ao lançamento de cabos;</li>
+<li><strong>TT isolada</strong>: a elaboração do data book de montagem acompanha a montagem mecânica da peneira e só pode terminar 10 dias depois dela (montagem até 11/06, data book até 25/06), porque precisa dos registros finais de inspeção. O início do data book não depende da montagem: ele é posicionado pela duração (20 dias) a partir do término.</li>
+</ul>
+<p><strong>Quando usar:</strong> para fechar toda relação II em que a sucessora não pode terminar antes da predecessora; para documentação, inspeção, fiscalização e controle de qualidade que acompanham um serviço; e para atividades de apoio cujo término é dado pela atividade principal.</p>
+<p><strong>Cuidado:</strong> uma atividade com predecessora apenas TT tem o início livre. Se ela não tiver outra predecessora que controle o início, o P6 vai posicioná-la pela duração, e o planejador precisa confirmar que esse início faz sentido.</p>
+<h2>4. Início-Término (IT / SF)</h2>
+<p>O término da sucessora depende do início da predecessora. A lógica é invertida em relação ao fluxo do tempo: um evento que acontece depois controla o fim de algo que já está em andamento.</p>
+<p>O exemplo clássico, usado na imagem, é a operação de um gerador provisório. O gerador opera desde o início da obra (01/03) e só pode ser desligado quando a subestação definitiva for energizada (18/06). A energização é predecessora IT da operação do gerador: se a energização atrasar, a operação do gerador se estende automaticamente. Outros exemplos são a vigilância de um canteiro até o início da operação assistida e o aluguel de um equipamento até a chegada do equipamento definitivo.</p>
+<p><strong>Por que é rara:</strong> na maior parte dos cronogramas, uma relação IT é um erro de modelagem, normalmente uma TI cadastrada ao contrário (predecessora e sucessora trocadas). Ela também dificulta a leitura do caminho crítico, porque uma atividade que está no fim da rede passa a controlar outra que começou meses antes. Muitas especificações contratuais de planejamento proíbem a relação IT ou exigem justificativa para cada uso.</p>
+<h2>Defasagens: o tempo dentro da relação</h2>
+<p>A defasagem (lag) desloca a relação no tempo. No P6, ela tem três características que precisam ser conhecidas:</p>
+<ul>
+<li><strong>É sempre um tempo, nunca um percentual.</strong> O P6 não oferece defasagem como "50% da predecessora", como outros softwares fazem. Uma II de +5 dias continua com 5 dias mesmo que a duração da predecessora mude de 30 para 60 dias. Por isso, a defasagem precisa ser revista quando a duração da predecessora é reestimada;</li>
+<li><strong>É contada em um calendário escolhido.</strong> Nas opções de cálculo do projeto (Schedule Options), o campo "Calendar for Scheduling Relationship Lag" define se a defasagem usa o calendário da predecessora, o da sucessora, o calendário de 24 horas ou o padrão do projeto. A mesma defasagem de 7 dias pode significar 7 dias corridos, no calendário de 24 horas, ou 7 dias úteis, cerca de 9 dias corridos num calendário de cinco dias por semana;</li>
+<li><strong>Defasagem negativa (lead) é aceita pelo software, mas deve ser evitada.</strong> Ela antecipa a sucessora com base em uma estimativa do futuro e torna a rede mais difícil de auditar.</li>
+</ul>
+<p>A regra prática: defasagem só para esperas curtas, inerentes à própria relação e mensuráveis (frente mínima de trabalho, tempo de deslocamento de equipe). Esperas longas ou que podem ser atualizadas (cura, aprovação, licença, transporte) viram atividades.</p>
+<h2>Como o Primavera P6 trata as relações</h2>
+<h3>Criando e editando relações</h3>
+<p>No P6, as relações podem ser criadas de três formas: pelas abas de predecessoras e sucessoras nos detalhes da atividade, por arrasto entre as barras no Gantt ou com o comando de ligar atividades selecionadas, que cria uma sequência TI na ordem da seleção. Nas abas de relação, é possível escolher o tipo, informar a defasagem e ver, para cada ligação, se ela é direcionadora (Driving) e qual é a folga da relação (Relationship Float).</p>
+<p>O P6 permite mais de uma relação entre o mesmo par de atividades, desde que sejam de tipos diferentes. É isso que viabiliza o par II + TT do exemplo, também chamado de lógica em escada quando aplicado a uma sequência de serviços paralelos.</p>
+<h3>Lendo as relações no Gantt</h3>
+<p>No Gantt, as linhas de relação podem ser exibidas com cores e estilos distintos: relações direcionadoras em linha contínua, relações não direcionadoras em linha pontilhada, e relações críticas em vermelho. Ler essas linhas é a forma mais rápida de entender por que uma atividade está onde está. Uma atividade cuja relação direcionadora é uma TT com o data book, e não a TI esperada, revela de imediato um problema de lógica.</p>
+<h3>Rastreando a lógica</h3>
+<p>O recurso Trace Logic mostra as predecessoras e sucessoras de uma atividade em um painel separado, com o número de níveis que se quiser, e permite seguir a cadeia de relações direcionadoras até o início do projeto. Combinado com as colunas de relação direcionadora, ele é a ferramenta mais prática para revisar a lógica com as equipes de engenharia, suprimento e construção.</p>
+<h3>Progresso e relações: as opções de cálculo</h3>
+<p>Depois que a obra começa, as relações passam a interagir com o progresso real. Se uma sucessora começou antes do término da predecessora TI, ela está fora de sequência. A opção escolhida em Schedule Options define o que acontece com o trabalho remanescente:</p>
+<ul>
+<li><strong>Retained Logic</strong>: a duração remanescente da sucessora só continua depois que a predecessora termina. A relação original é respeitada;</li>
+<li><strong>Progress Override</strong>: a relação é ignorada para a atividade já iniciada, e o remanescente continua a partir da data de dados;</li>
+<li><strong>Actual Dates</strong>: opção intermediária, que considera as datas reais das atividades em andamento no cálculo das demais.</li>
+</ul>
+<p>Com relações II e TT bem modeladas, boa parte das atividades fora de sequência desaparece, porque a sobreposição real já estava prevista na lógica. Um cronograma com muitas atividades fora de sequência normalmente indica que relações TI foram usadas onde deveria haver II com TT.</p>
+<h2>Limites de referência para auditoria</h2>
+<p>A avaliação de 14 pontos da DCMA, referência em auditoria de cronogramas, estabelece limites diretamente ligados às relações:</p>
+<ul>
+<li><strong>Relações TI</strong>: pelo menos 90% de todas as relações;</li>
+<li><strong>Leads (defasagens negativas)</strong>: zero;</li>
+<li><strong>Lags (defasagens positivas)</strong>: no máximo 5% das relações;</li>
+<li><strong>Lógica faltante</strong>: no máximo 5% das atividades sem predecessora ou sem sucessora, excluindo os marcos de início e término.</li>
+</ul>
+<p>Esses limites não são leis da física, mas um bom termômetro. Um cronograma com 30% de relações II é, quase sempre, um cronograma em que a sobreposição foi usada para encaixar datas, e não para representar o método construtivo.</p>
+<h2>Checklist para revisar as relações do seu cronograma</h2>
+<ul>
+<li>Filtre as relações por tipo e calcule o percentual de TI. Abaixo de 90%, revise as relações II e TT uma a uma;</li>
+<li>Liste todas as relações II e verifique se cada uma tem a TT correspondente ou uma justificativa para não ter;</li>
+<li>Liste todas as relações IT e confirme que nenhuma é uma TI com predecessora e sucessora trocadas;</li>
+<li>Liste as relações com defasagem e transforme em atividade toda espera maior do que alguns dias ou que precise ser atualizada;</li>
+<li>Elimine as defasagens negativas, substituindo-as por relações II com defasagem positiva ou por atividades divididas;</li>
+<li>Confira o calendário usado para contar as defasagens nas opções de cálculo e se ele é coerente com o tipo de espera;</li>
+<li>Para cada atividade crítica, confirme no Gantt ou no Trace Logic qual relação é direcionadora e se ela faz sentido no método construtivo.</li>
+</ul>
+<h2>Conclusão</h2>
+<p>Os quatro tipos de relação são simples de definir e difíceis de usar bem. A relação TI deve ser a regra; a II, sempre com a TT correspondente, representa o trabalho em paralelo; a TT isolada amarra atividades que acompanham outra até o fim; e a IT fica reservada aos raros casos em que um evento futuro encerra algo em andamento. As defasagens, no P6, são tempos fixos contados em um calendário escolhido, e esperas relevantes merecem virar atividades.</p>
+<p>O Primavera P6 oferece todos os recursos para modelar, ler e auditar essas relações: tipos e defasagens por ligação, indicação de relação direcionadora, folga da relação, rastreamento de lógica e opções de cálculo para o progresso real. O que ele não faz é escolher o tipo certo. Essa decisão é do planejador, e é ela que determina se o caminho crítico mostrado na tela é o mesmo que vai governar a obra.</p>
