@@ -1,5 +1,12 @@
 [
   {
+    "arquivo": "13-lags-no-cronograma-primavera-p6.html",
+    "titulo": "Lags no cronograma do Primavera P6: a espera que vira atividade e a que esconde problema",
+    "subtitulo": "Quando a defasagem é legítima, quando a espera deve virar atividade, por que eliminar os leads, o calendário do lag no P6, o comportamento com o progresso real e um roteiro de auditoria.",
+    "data": "2026-12-14 09:00:00",
+    "foto": "/imagens/blog/lags-no-cronograma-primavera-p6.jpg"
+  },
+  {
     "arquivo": "12-tipos-de-relacao-no-primavera-p6.html",
     "titulo": "Os 4 tipos de relação no P6 (TI, II, TT e IT): quando usar cada um e quando não usar",
     "subtitulo": "Como cada relação entra no cálculo do caminho crítico, exemplos de obra, o par II + TT, defasagens e calendário do lag no Primavera P6 e os limites de auditoria da DCMA.",

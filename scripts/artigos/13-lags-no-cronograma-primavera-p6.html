@@ -1,0 +1,106 @@
+<p>Uma defasagem (lag) parece inofensiva: um número ao lado da relação, alguns dias de espera entre uma atividade e outra. Mas é justamente por ser discreta que ela é um dos pontos mais frágeis de um cronograma. A defasagem não aparece como barra no Gantt, não recebe avanço, não tem responsável e não entra nos relatórios de progresso. Quando ela representa uma espera real e curta, cumpre bem o seu papel. Quando ela esconde trabalho, aprovação, fornecimento ou um ajuste de data, o cronograma continua calculando sem erros, mas deixa de mostrar onde está o risco.</p>
+<p>Este artigo trata das defasagens no Primavera P6: o que elas significam no cálculo, quando uma espera deve virar atividade, por que as defasagens negativas (leads) devem ser eliminadas, como o calendário da defasagem altera as datas, como elas se comportam depois que a obra começa e como auditá-las. Ele continua o artigo sobre os quatro tipos de relação, em que a defasagem apareceu como parte de cada ligação.</p>
+<h2>Resumo: lags no cronograma em 7 pontos</h2>
+<ol>
+<li>A defasagem é um tempo fixo dentro da relação: não tem duração própria, avanço, recurso nem responsável.</li>
+<li>Espera física longa ou que precisa ser acompanhada (cura, aprovação, licença, fornecimento) deve ser modelada como atividade.</li>
+<li>Defasagem aceitável é curta, inerente à relação e estável: frente mínima de trabalho, deslocamento de equipe, liberação de área.</li>
+<li>Defasagem negativa (lead) antecipa uma atividade com base em uma suposição sobre o futuro e deve ser eliminada.</li>
+<li>No P6, o calendário usado para contar a defasagem é definido nas opções de cálculo e pode mudar as datas em vários dias.</li>
+<li>Depois que a obra começa, a defasagem é recalculada a partir das datas reais da predecessora, e o atraso escondido nela só aparece quando ela termina.</li>
+<li>As referências de auditoria mais usadas aceitam no máximo 5% de relações com defasagem e nenhuma defasagem negativa.</li>
+</ol>
+<h2>O que a defasagem faz no cálculo</h2>
+<p>A defasagem desloca a restrição criada pela relação. Em uma relação Término-Início com defasagem de 13 dias, a sucessora só pode começar 13 dias depois do término da predecessora. Em uma relação Início-Início com defasagem de 5 dias, a sucessora só pode começar 5 dias depois do início da predecessora. Na passada de ida do método do caminho crítico, a defasagem é somada à data da predecessora; na passada de volta, é subtraída da data da sucessora.</p>
+<p>Isso significa que, para o algoritmo, a defasagem se comporta como uma atividade sem nome, com duração fixa e sem folga própria. Se ela está no caminho crítico, cada dia dela é um dia do prazo do projeto. A diferença está em tudo o que o algoritmo não vê: uma atividade pode ser atualizada, ter a duração reestimada, receber recursos, aparecer em filtros e relatórios e ser cobrada de alguém. A defasagem não tem nada disso.</p>
+<p>No P6, a defasagem é sempre um tempo, nunca um percentual da predecessora. Ela é gravada em horas e exibida na unidade de duração configurada. Se a duração da predecessora for alterada de 30 para 60 dias, uma defasagem Início-Início de 5 dias continua com 5 dias, mesmo que a frente mínima de trabalho que ela representava tenha mudado.</p>
+<h2>A espera que vira atividade</h2>
+<p>O exemplo da imagem deste artigo é a montagem de uma peneira vibratória em uma usina de beneficiamento. A fundação da peneira é executada de 01/03 a 02/04. A estrutura metálica só pode ser montada depois que o concreto atingir a resistência especificada. Há duas formas de modelar essa espera:</p>
+<ul>
+<li><strong>Como defasagem:</strong> a fundação (CON-300) é predecessora da montagem da estrutura (CON-320) com uma relação TI de +13 dias. A estrutura começa em 21/04. No Gantt, aparece um vazio entre as duas barras;</li>
+<li><strong>Como atividade:</strong> entre a fundação (CON-400) e a estrutura (CON-420) existe a atividade "Aguardar cura do concreto" (CON-410), com 13 dias e relações TI simples. As datas são as mesmas: a estrutura também começa em 21/04.</li>
+</ul>
+<p>O resultado do cálculo é idêntico, mas o cronograma não é. Com a cura como atividade:</p>
+<ul>
+<li>A espera aparece no Gantt, na lista de atividades e no caminho crítico com nome e código, e qualquer pessoa que leia o cronograma entende por que a estrutura começa em 21/04;</li>
+<li>A cura pode ser atualizada. Se o rompimento dos corpos de prova mostrar que a resistência foi atingida antes, a atividade é encerrada e a estrutura antecipa. Se o resultado não for satisfatório, a duração remanescente aumenta e o atraso fica registrado no lugar certo;</li>
+<li>A cura pode ter calendário próprio. O concreto cura no fim de semana, e a atividade pode usar um calendário de sete dias, enquanto a fundação e a estrutura seguem o calendário de cinco dias da obra. Com 14 dias corridos de cura a partir de 02/04, a cura termina em 16/04 e a estrutura começa em 19/04, dois dias úteis antes do que no modelo com 13 dias úteis. Uma defasagem não oferece essa flexibilidade: todas as defasagens do projeto são contadas no mesmo calendário, definido nas opções de cálculo;</li>
+<li>A espera pode receber faixa de incerteza em uma análise de risco de prazo e entra nos filtros e relatórios de atividades críticas.</li>
+</ul>
+<p>A regra prática: toda espera longa, toda espera que depende de um evento verificável e toda espera que alguém precisa acompanhar vira atividade. Cura, secagem, aprovação de projeto pelo cliente, emissão de licença, mobilização, prazo de resposta de fornecedor e transporte são exemplos típicos.</p>
+<h2>A defasagem que esconde atividades</h2>
+<p>O uso mais perigoso da defasagem é substituir uma sequência de trabalho real. No exemplo, o pedido de compra do motovibrador da peneira (SUP-600) é emitido até 05/03, e a montagem do motovibrador (CON-620) está ligada a ele por uma relação TI de +55 dias, começando em 21/05. Dentro desses 55 dias estão a fabricação pelo fornecedor, a inspeção de fábrica, o transporte e o recebimento no canteiro, todos invisíveis.</p>
+<p>As consequências são previsíveis:</p>
+<ul>
+<li><strong>O atraso só aparece no fim.</strong> Depois que o pedido é emitido, o P6 conta os 55 dias a partir do término real do pedido. Se o fornecedor atrasar a fabricação em março, o cronograma continua mostrando a montagem em 21/05 até o dia em que a defasagem acaba e o equipamento não chegou. Não há atividade para receber uma duração remanescente maior;</li>
+<li><strong>Não existe interface para cobrar.</strong> A equipe de suprimento não tem uma atividade de fabricação para acompanhar, o fornecedor não tem um marco de inspeção para cumprir e a construção não sabe quando deve preparar a frente de montagem;</li>
+<li><strong>As datas deixam de refletir o fornecimento.</strong> Se o fornecimento real levar 45 dias, a montagem poderia começar 10 dias antes, e o cronograma não mostra essa oportunidade. Se levar 70, a montagem já está atrasada, e o cronograma também não mostra.</li>
+</ul>
+<p>O modelo correto substitui a defasagem por atividades: fabricação, inspeção de fábrica, transporte e recebimento, cada uma com duração estimada, responsável e, quando possível, datas informadas pelo próprio fornecedor no acompanhamento. Em equipamentos críticos, os marcos de entrega do fornecedor passam a ser os pontos de controle mais importantes do cronograma de suprimento.</p>
+<h2>A defasagem que esconde uma data</h2>
+<p>Outro uso que deve ser identificado na revisão é a defasagem criada para fazer uma atividade "cair" em uma data desejada. O planejador precisa que a montagem comece em determinada semana, e em vez de modelar o motivo (uma liberação de área, uma parada de manutenção, um marco contratual), acrescenta uma defasagem com o número de dias que falta para chegar lá.</p>
+<p>Esse tipo de defasagem é uma restrição de data disfarçada. Ela não tem justificativa técnica e fica errada assim que a predecessora muda de data: se a predecessora atrasar, a sucessora atrasa junto, mesmo que a data desejada continuasse válida; se a predecessora adiantar, a sucessora adianta, mesmo que a área ainda não esteja liberada. O tratamento correto é modelar o evento real, normalmente como um marco ligado à atividade, ou, se for de fato uma data imposta, usar uma restrição explícita e documentada.</p>
+<h2>Defasagem negativa: o lead</h2>
+<p>Uma defasagem negativa faz a sucessora começar antes do término da predecessora em uma relação TI. No exemplo, o projeto de fabricação dos chutes (ENG-500) termina em 09/04, e a fabricação dos chutes e suportes (FAB-510) está ligada a ele por uma relação TI de −10 dias, começando em 26/03.</p>
+<p>A intenção é legítima: a fábrica pode começar antes de todo o projeto estar emitido. O problema é a forma. A relação diz que a fabricação começa 10 dias antes de o projeto terminar, o que é uma previsão sobre o futuro, e não uma condição verificável. Se a emissão do projeto atrasar no início e recuperar no fim, a fabricação continua presa ao término, mesmo sem ter recebido nenhum desenho. Além disso, a relação TI com lead aparece, na leitura do Gantt, como uma linha que volta no tempo, o que dificulta a revisão da lógica.</p>
+<p>As alternativas são melhores em todos os casos:</p>
+<ul>
+<li><strong>Dividir a predecessora</strong> em lotes de emissão (por exemplo, chutes no primeiro lote e suportes no segundo) e ligar a fabricação de cada item ao lote correspondente com relações TI simples;</li>
+<li><strong>Usar o par II + TT</strong>, com defasagem positiva no início e no término, quando a fabricação acompanha a emissão do projeto;</li>
+<li><strong>Criar um marco de liberação</strong> ("desenhos de fabricação dos chutes liberados") que represente o evento real de que a fábrica precisa.</li>
+</ul>
+<p>As referências de auditoria são diretas nesse ponto: o limite para defasagens negativas é zero.</p>
+<h2>A defasagem que funciona</h2>
+<p>Nem toda defasagem é um problema. Ela é adequada quando representa uma espera curta, inerente à própria relação e estável ao longo do projeto. O exemplo da imagem é a montagem de bandejas e eletrocalhas (CON-700) e o lançamento de cabos (CON-710), ligados por uma relação II de +5 dias e uma relação TT de +5 dias. Os 5 dias do início representam a frente mínima de bandejas montadas para começar a puxar cabos; os 5 dias do término representam o tempo para lançar o último trecho depois que a última bandeja é montada.</p>
+<p>Essa defasagem não esconde trabalho de outra equipe, não depende de terceiros e não precisaria ser acompanhada separadamente. Ainda assim, ela tem dois cuidados:</p>
+<ul>
+<li><strong>Revisar quando a duração mudar.</strong> Como o P6 não trabalha com defasagem percentual, uma reestimativa da montagem de bandejas de 29 para 50 dias não altera os 5 dias. Se a produtividade cair, a frente mínima pode levar mais tempo para se formar;</li>
+<li><strong>Lembrar que ela mede tempo, não produção.</strong> Depois que a montagem de bandejas começa, o P6 conta os 5 dias a partir do início real, independentemente de quanto foi montado. Se a montagem começar e parar no segundo dia, o cronograma continuará indicando que o lançamento pode começar no sexto dia. Quem atualiza o cronograma precisa verificar se a frente existe de fato.</li>
+</ul>
+<p>Outros exemplos de defasagem aceitável: tempo de deslocamento de uma equipe entre frentes, intervalo de segurança entre a desmontagem de um andaime e a liberação da área, prazo curto de liberação de uma permissão de trabalho que se repete em toda a obra.</p>
+<h2>O calendário da defasagem no Primavera P6</h2>
+<p>Uma defasagem de 7 dias só tem significado quando se sabe em que calendário ela é contada. No P6, essa escolha está nas opções de cálculo do projeto (Schedule Options), no campo "Calendar for Scheduling Relationship Lag", com quatro opções:</p>
+<ul>
+<li><strong>Predecessor Activity Calendar</strong>: a defasagem é contada no calendário da predecessora;</li>
+<li><strong>Successor Activity Calendar</strong>: é contada no calendário da sucessora;</li>
+<li><strong>24 Hour Calendar</strong>: é contada em tempo corrido, incluindo noites, fins de semana e feriados;</li>
+<li><strong>Project Default Calendar</strong>: é contada no calendário padrão do projeto.</li>
+</ul>
+<p>A diferença não é pequena. Se a predecessora termina na sexta-feira, 07/05/2027, uma defasagem de 7 dias contada no calendário de 24 horas termina em 14/05. A mesma defasagem contada em um calendário de cinco dias por semana termina em 18/05, quatro dias corridos depois. Em um projeto com dezenas de defasagens no caminho crítico, a troca dessa opção pode mover a data final em semanas.</p>
+<p>Três recomendações:</p>
+<ul>
+<li>Defina a opção no início do projeto, registre a escolha na especificação de planejamento e não a altere durante a execução sem uma análise de impacto;</li>
+<li>Quando o projeto tem atividades em calendários diferentes (por exemplo, montagem em dois turnos e engenharia em horário comercial), verifique as defasagens entre atividades de calendários distintos, porque é nelas que a escolha faz diferença;</li>
+<li>Se uma espera precisa de um calendário diferente do usado para todas as defasagens, como a cura em sete dias, isso é mais um motivo para transformá-la em atividade.</li>
+</ul>
+<h2>Defasagens e progresso real</h2>
+<p>Depois da primeira atualização, a defasagem passa a ser contada a partir das datas reais da predecessora. Algumas consequências que o planejador precisa conhecer:</p>
+<ul>
+<li><strong>A defasagem não recebe avanço.</strong> Não existe "defasagem remanescente". O P6 recalcula a data da sucessora a partir da data real da predecessora e, se o resultado cair antes da data de dados, a sucessora é posicionada na data de dados;</li>
+<li><strong>Relações II usam o início real.</strong> Uma defasagem Início-Início é contada a partir do início real da predecessora, mesmo que ela esteja parada;</li>
+<li><strong>Relações TT dependem do término previsto.</strong> Enquanto a predecessora está em andamento, a defasagem é somada ao término calculado dela, que muda a cada atualização da duração remanescente;</li>
+<li><strong>Sucessoras iniciadas fora de sequência</strong> são tratadas conforme a opção Retained Logic ou Progress Override. Com Retained Logic, a defasagem continua aplicada ao trabalho remanescente da sucessora.</li>
+</ul>
+<p>Na prática, a pergunta que deve ser feita em cada atualização é: a espera representada por esta defasagem continua verdadeira? Se a resposta depende de informação que não está no cronograma, a defasagem provavelmente deveria ser uma atividade.</p>
+<h2>Como auditar as defasagens no Primavera P6</h2>
+<p>O P6 não tem uma tela única que liste todas as relações do projeto, mas há caminhos práticos para a auditoria:</p>
+<ul>
+<li><strong>Abas de predecessoras e sucessoras</strong> nos detalhes da atividade: mostram tipo, defasagem, se a relação é direcionadora (Driving) e a folga da relação, e são o lugar para revisar as atividades críticas uma a uma;</li>
+<li><strong>Colunas de relações</strong> na tabela de atividades: as colunas de predecessoras e sucessoras mostram os códigos ligados e, nas versões mais recentes, há colunas de detalhes que exibem também o tipo e a defasagem de cada relação;</li>
+<li><strong>Exportação para planilha</strong>: a exportação do projeto para Excel permite incluir as relações, com predecessora, sucessora, tipo e defasagem em uma única tabela, onde é fácil filtrar, contar e calcular os percentuais;</li>
+<li><strong>Ferramentas de análise de cronograma</strong>: softwares de diagnóstico que leem o arquivo do P6 calculam automaticamente os indicadores de auditoria e listam as relações fora do limite.</li>
+</ul>
+<p>As referências mais usadas são as da avaliação de 14 pontos da DCMA: nenhuma relação com defasagem negativa e no máximo 5% das relações com defasagem positiva. O guia de avaliação de cronogramas do GAO, órgão de auditoria do governo dos Estados Unidos, segue a mesma linha: defasagens devem ser justificadas e não podem substituir atividades.</p>
+<h2>Roteiro de revisão das defasagens</h2>
+<ol>
+<li>Exporte as relações e calcule o percentual de relações com defasagem positiva e a quantidade com defasagem negativa;</li>
+<li>Elimine todas as defasagens negativas, dividindo a predecessora em etapas, usando o par II + TT com defasagem positiva ou criando um marco de liberação;</li>
+<li>Ordene as defasagens positivas pela duração e analise primeiro as maiores e as que estão no caminho crítico ou próximas dele;</li>
+<li>Classifique cada uma: espera curta e inerente à relação (mantém), espera física ou verificável (vira atividade), trabalho de terceiros ou fornecimento (vira uma sequência de atividades) ou ajuste de data (é substituída pelo evento real ou por uma restrição documentada);</li>
+<li>Compare as defasagens Início-Início com a duração atual das predecessoras e corrija as que deixaram de representar a frente mínima de trabalho;</li>
+<li>Confira o calendário configurado para as defasagens nas opções de cálculo e se ele é coerente com as esperas que permanecem como defasagem;</li>
+<li>Recalcule o cronograma e compare a data final e o caminho crítico com a versão anterior. Mudanças grandes indicam que as defasagens escondiam parte relevante da lógica.</li>
+</ol>
+<h2>Conclusão</h2>
+<p>A defasagem é uma ferramenta legítima para representar esperas curtas e inerentes a uma relação, como a frente mínima de trabalho entre duas equipes que avançam juntas. Fora desse uso, ela passa a esconder informação: a cura que não pode ser atualizada, o fornecimento que só mostra atraso quando já é tarde, a data imposta sem justificativa e a sobreposição baseada em suposição.</p>
+<p>O Primavera P6 calcula as defasagens com precisão e oferece os recursos para controlá-las: calendário configurável, indicação de relação direcionadora, folga da relação, opções de cálculo para o progresso real e exportação para auditoria. O que transforma uma espera escondida em informação de gestão é a decisão do planejador de dar nome, duração e responsável ao que acontece entre uma atividade e outra.</p>
